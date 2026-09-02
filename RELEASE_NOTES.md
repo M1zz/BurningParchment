@@ -1,5 +1,41 @@
 # 릴리즈 노트
 
+## 1.0.9 (build 1)
+
+### App Store "이번 버전의 새로운 기능" — 한국어
+
+```
+🪵 달을 담는 항아리 선반
+선반 한 벌이 한 해입니다. 1월부터 12월까지 열두 항아리가 기본으로 놓이고, 그달에 적은 재가 저절로 그 항아리에 쌓여요. 내가 만든 항아리는 맨 위 "내 항아리" 칸에 따로 올라갑니다.
+
+💨 자리를 비운 동안의 재
+며칠 만에 돌아오면 그 사이의 시간을 어떻게 할지 물어봅니다. 그냥 날려버리거나, 의미를 적어 항아리에 담으세요.
+
+📊 재의 흐름 화면 분리
+분포 그래프와 잔불 달력이 선반에서 떨어져 나와 별도 화면으로 옮겨졌습니다. 선반은 "무엇을 담았나", 재의 흐름은 "어떻게 흘러왔나"를 보여줍니다.
+
+🛠 개선
+• 아무것도 담지 않은 항아리는 이제 정말로 비어 보입니다.
+• 1년보다 오래된 달 항아리는 프로에서 열립니다. 기록은 지워지지 않고 그대로 보관돼요.
+```
+
+### App Store "What's New" — English
+
+```
+🪵 A shelf that holds your months
+One shelf unit is one year: twelve urns, January through December, standing there from the start. Whatever you write lands in that month's urn on its own. Urns you make yourself sit on their own board up top.
+
+💨 The ash from while you were away
+Come back after a few days and the app asks what to do with that time — blow it away, or write down what it meant and keep it.
+
+📊 Ash Flow, on its own screen
+The distribution graph and ember calendar moved off the shelf into their own screen. The shelf shows what you kept; Ash Flow shows how it drifted.
+
+🛠 Improvements
+• An urn with nothing in it now truly looks empty.
+• Urns older than a year open with Pro. Nothing is deleted — it stays right where you left it.
+```
+
 ## 1.0.7 (build 1)
 
 ### App Store "이번 버전의 새로운 기능" — 한국어

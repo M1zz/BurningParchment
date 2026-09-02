@@ -6,11 +6,13 @@ import SwiftUI
 
 struct ReflectionBookView: View {
     @EnvironmentObject var reflectionManager: ReflectionManager
+    @EnvironmentObject var storeManager: StoreManager
     @Environment(\.dismiss) private var dismiss
 
     @State private var currentPage: Int = 0
     @State private var editing: DayReflection? = nil
     @State private var didInitPage: Bool = false
+    @State private var showPaywall = false
 
     /// 일자별 그룹.  오래된 → 최신 순으로 정렬.
     private var pages: [DayGroup] {
@@ -58,6 +60,11 @@ struct ReflectionBookView: View {
         .sheet(item: $editing) { item in
             ReflectionInputView(existing: item)
                 .environmentObject(reflectionManager)
+                .environmentObject(storeManager)
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+                .environmentObject(storeManager)
         }
         .onAppear {
             guard !didInitPage, !pages.isEmpty else { return }
@@ -130,8 +137,12 @@ struct ReflectionBookView: View {
                 .fill(Color(red: 0.42, green: 0.28, blue: 0.16).opacity(0.25))
                 .frame(height: 0.5)
 
-            ForEach(page.items) { item in
-                reflectionCard(item)
+            if storeManager.canViewHistory(on: page.date) {
+                ForEach(page.items) { item in
+                    reflectionCard(item)
+                }
+            } else {
+                lockedPageBody(page)
             }
         }
         .padding(22)
@@ -145,6 +156,37 @@ struct ReflectionBookView: View {
                 )
                 .shadow(color: .black.opacity(0.45), radius: 12, y: 6)
         )
+    }
+
+    /// 1년보다 오래된 페이지 — 글자는 가려두고 잠금 해제만 안내한다.
+    private func lockedPageBody(_ page: DayGroup) -> some View {
+        VStack(spacing: 12) {
+            ForEach(page.items) { item in
+                reflectionCard(item)
+                    .allowsHitTesting(false)
+                    .blur(radius: 6)
+                    .opacity(0.5)
+            }
+
+            Button {
+                showPaywall = true
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "lock.fill")
+                    Text("1년보다 오래된 페이지예요")
+                }
+                .font(.system(size: 12, weight: .semibold, design: .serif))
+                .foregroundColor(Color(red: 0.35, green: 0.22, blue: 0.10))
+                .padding(.vertical, 9)
+                .padding(.horizontal, 14)
+                .background(
+                    Capsule()
+                        .fill(Color(red: 0.95, green: 0.88, blue: 0.74).opacity(0.8))
+                        .overlay(Capsule().stroke(Color.brown.opacity(0.35), lineWidth: 1))
+                )
+            }
+            .accessibilityHint("프로로 잠금을 풀면 이 페이지를 다시 읽을 수 있어요")
+        }
     }
 
     private func reflectionCard(_ item: DayReflection) -> some View {
@@ -272,6 +314,7 @@ private struct DayGroup: Identifiable {
     NavigationStack {
         ReflectionBookView()
             .environmentObject(ReflectionManager())
+            .environmentObject(StoreManager())
             .preferredColorScheme(.dark)
     }
 }

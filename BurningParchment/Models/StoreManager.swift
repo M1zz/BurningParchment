@@ -18,6 +18,8 @@ final class StoreManager: ObservableObject {
     /// 무료 사용 한도 — 선언은 BurningParchmentSpec.monetization 의 게이트 정책 한 곳에만 있다.
     static let freeUrnLimit = BurningParchmentSpec.gate.freeLimits[BurningParchmentSpec.GateKey.urn] ?? 1
     static let freeDeadlineLimit = BurningParchmentSpec.gate.freeLimits[BurningParchmentSpec.GateKey.deadline] ?? 1
+    /// 무료로 열람 가능한 과거 기간(일).
+    static let freeHistoryDays = BurningParchmentSpec.gate.freeLimits[BurningParchmentSpec.GateKey.historyDays] ?? 365
 
     private let store: LeeoStore
     private var cancellable: AnyCancellable?
@@ -44,6 +46,22 @@ final class StoreManager: ObservableObject {
 
     func canAddDeadline(currentCount: Int) -> Bool {
         isPro || currentCount < Self.freeDeadlineLimit
+    }
+
+    // MARK: - History Gate
+    // 무료는 최근 1년치 재만 펼쳐 볼 수 있다. 그보다 오래된 재는 항아리에 그대로 남아 있고
+    // (개수·채움 높이·분포 통계에는 계속 반영된다) 내용 열람만 잠긴다.
+
+    /// 무료로 열람 가능한 가장 오래된 날짜. 이 날짜보다 앞선 재는 프로 전용.
+    static var freeHistoryCutoff: Date {
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
+        return cal.date(byAdding: .day, value: -freeHistoryDays, to: today) ?? today
+    }
+
+    /// 이 날짜의 재를 열어볼 수 있는가.
+    func canViewHistory(on date: Date) -> Bool {
+        isPro || date >= Self.freeHistoryCutoff
     }
 
     // MARK: - 구매 / 복원 (LeeoStore 로 위임)

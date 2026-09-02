@@ -9,8 +9,12 @@ class ReflectionManager: ObservableObject {
     @Published var urns: [Urn] = []
     @Published var reflections: [DayReflection] = []
 
+    /// 기록 공백을 마지막으로 정리한 날 (그 날까지는 담았거나 날려버렸다).
+    @Published private(set) var ashSweptUntil: Date? = nil
+
     private let keyReflections = "shared_reflections"
     private let keyUrns        = "shared_urns"
+    private let keySweptUntil  = "shared_ash_swept_until"
     private let sharedDefaults = UserDefaults(suiteName: "group.com.burningparchment.app")
 
     init() {
@@ -98,23 +102,84 @@ class ReflectionManager: ObservableObject {
         reflections.filter { $0.urnId == urn.id && $0.category == category }
     }
 
-    /// 한 항아리의 채움 비율 — 30개에서 가득 차는 느낌.
-    /// scattered(흘려보낸 시간)는 가벼운 먼지로 취급해 일반 재의 0.3배 가중치만 부여.
-    func fillLevel(for urn: Urn) -> Double {
-        let inUrn = reflections(in: urn)
-        let settled = inUrn.filter { $0.category != .scattered }.count
-        let scattered = inUrn.filter { $0.category == .scattered }.count
+    /// 항아리가 가득 차 보이는 재의 수. 통산은 30개, 한 달치는 20개 기준.
+    static let lifetimeUrnCapacity = 30.0
+    static let monthlyUrnCapacity  = 20.0
+
+    /// 채움 비율. scattered(흘려보낸 시간)는 가벼운 먼지라 일반 재의 0.3배 가중치만 부여.
+    private func fillLevel(of items: [DayReflection], capacity: Double) -> Double {
+        let settled = items.filter { $0.category != .scattered }.count
+        let scattered = items.filter { $0.category == .scattered }.count
         let weighted = Double(settled) + Double(scattered) * 0.3
-        return min(weighted / 30.0, 1.0)
+        return min(weighted / capacity, 1.0)
+    }
+
+    private func categoryCounts(of items: [DayReflection]) -> [ReflectionCategory: Int] {
+        var result: [ReflectionCategory: Int] = [:]
+        for r in items {
+            result[r.category, default: 0] += 1
+        }
+        return result
+    }
+
+    /// 한 항아리의 통산 채움 비율.
+    func fillLevel(for urn: Urn) -> Double {
+        fillLevel(of: reflections(in: urn), capacity: Self.lifetimeUrnCapacity)
     }
 
     /// 한 항아리에서 각 카테고리의 개수.
     func categoryCounts(for urn: Urn) -> [ReflectionCategory: Int] {
-        var result: [ReflectionCategory: Int] = [:]
-        for r in reflections(in: urn) {
-            result[r.category, default: 0] += 1
-        }
-        return result
+        categoryCounts(of: reflections(in: urn))
+    }
+
+    // MARK: - Monthly (월별 선반)
+    // 선반의 널판 한 칸이 한 달이다. 각 칸에는 그달에 재가 담긴 항아리들이 놓이고,
+    // 항아리의 채움과 색 구성도 그달 것만 반영한다.
+
+    /// 선반에 올릴 해들 — 최신 → 과거. 올해는 항상 포함하고, 재가 있는 해까지 거슬러 올라간다.
+    var ashYears: [Int] {
+        let cal = Calendar.current
+        let thisYear = cal.component(.year, from: Date())
+        let oldest = reflections.map { cal.component(.year, from: $0.date) }.min() ?? thisYear
+        return Array(stride(from: thisYear, through: min(oldest, thisYear), by: -1))
+    }
+
+    /// 한 해의 1월~12월 첫날.
+    func months(ofYear year: Int) -> [Date] {
+        let cal = Calendar.current
+        return (1...12).compactMap { cal.date(from: DateComponents(year: year, month: $0, day: 1)) }
+    }
+
+    func reflections(inMonth month: Date) -> [DayReflection] {
+        guard let interval = Calendar.current.dateInterval(of: .month, for: month) else { return [] }
+        return reflections.filter { $0.date >= interval.start && $0.date < interval.end }
+    }
+
+    func reflections(in urn: Urn, month: Date) -> [DayReflection] {
+        reflections(inMonth: month).filter { $0.urnId == urn.id }
+    }
+
+    /// 그달에 재가 담긴 항아리들 (만든 순서 유지).
+    func urns(withAshIn month: Date) -> [Urn] {
+        let ids = Set(reflections(inMonth: month).compactMap { $0.urnId })
+        return urns.filter { ids.contains($0.id) }
+    }
+
+    func fillLevel(for urn: Urn, month: Date) -> Double {
+        fillLevel(of: reflections(in: urn, month: month), capacity: Self.monthlyUrnCapacity)
+    }
+
+    func categoryCounts(for urn: Urn, month: Date) -> [ReflectionCategory: Int] {
+        categoryCounts(of: reflections(in: urn, month: month))
+    }
+
+    /// 달 항아리 — 그달에 담긴 모든 재(어느 항아리에 넣었든)를 한 항아리로 본다.
+    func fillLevel(ofMonth month: Date) -> Double {
+        fillLevel(of: reflections(inMonth: month), capacity: Self.monthlyUrnCapacity)
+    }
+
+    func categoryCounts(ofMonth month: Date) -> [ReflectionCategory: Int] {
+        categoryCounts(of: reflections(inMonth: month))
     }
 
     var totalReflectionCount: Int { reflections.count }
@@ -137,6 +202,42 @@ class ReflectionManager: ObservableObject {
         }
     }
 
+    // MARK: - Unrecorded Gap (기록 공백 회수)
+    // 며칠 앱을 안 열면 그 사이의 재는 아무 데도 담기지 않고 사라진다.
+    // 돌아왔을 때 그 구간을 통째로 "날려버릴지 / 의미를 적어 담을지" 한 번 묻고 넘어간다.
+
+    /// 이 일수 이상 비어 있어야 회수를 묻는다. 하루 이틀 건너뛴 것까지 붙잡지는 않는다.
+    static let minimumGapDays = 3
+
+    /// 지금 물어볼 만한 공백 구간. 없으면 nil.
+    var unrecordedAshGap: (start: Date, end: Date, days: Int)? {
+        let cal = Calendar.current
+        let todayStart = cal.startOfDay(for: Date())
+        guard let end = cal.date(byAdding: .day, value: -1, to: todayStart) else { return nil }
+
+        // 기준점: 마지막 회고 / 마지막 정리 / 첫 항아리 생성일 중 가장 나중.
+        var anchors: [Date] = []
+        if let last = reflections.map({ cal.startOfDay(for: $0.date) }).max() { anchors.append(last) }
+        if let swept = ashSweptUntil { anchors.append(cal.startOfDay(for: swept)) }
+        if let firstUrn = urns.map({ cal.startOfDay(for: $0.createdAt) }).min() { anchors.append(firstUrn) }
+        // 항아리도 회고도 없으면 아직 시작 전 — 물을 것이 없다.
+        guard let anchor = anchors.max() else { return nil }
+
+        guard let start = cal.date(byAdding: .day, value: 1, to: anchor), start <= end else { return nil }
+        let days = (cal.dateComponents([.day], from: start, to: end).day ?? 0) + 1
+        guard days >= Self.minimumGapDays else { return nil }
+        return (start, end, days)
+    }
+
+    /// 공백을 정리했다고 표시. 담았든 날려버렸든 다시 묻지 않는다.
+    func sweepAsh(through date: Date) {
+        let day = Calendar.current.startOfDay(for: date)
+        // 되돌아가지 않게 — 항상 앞으로만 움직인다.
+        if let current = ashSweptUntil, current >= day { return }
+        ashSweptUntil = day
+        sharedDefaults?.set(day.timeIntervalSince1970, forKey: keySweptUntil)
+    }
+
     // MARK: - Persistence
 
     private func saveReflections() {
@@ -157,6 +258,9 @@ class ReflectionManager: ObservableObject {
         if let data = sharedDefaults?.data(forKey: keyUrns),
            let decoded = try? JSONDecoder().decode([Urn].self, from: data) {
             urns = decoded.sorted { $0.createdAt < $1.createdAt }
+        }
+        if let ts = sharedDefaults?.object(forKey: keySweptUntil) as? Double {
+            ashSweptUntil = Date(timeIntervalSince1970: ts)
         }
     }
 

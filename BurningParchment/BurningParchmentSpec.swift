@@ -10,6 +10,9 @@ enum BurningParchmentSpec: LeeoAppSpec {
     enum GateKey {
         static let urn = "urn"
         static let deadline = "deadline"
+        /// 무료로 열람 가능한 과거 회고 기간(일). 이보다 오래된 재는 프로에서만 열린다.
+        /// 데이터는 지우지 않고 열람만 잠근다 — 구매하면 그대로 다시 보인다.
+        static let historyDays = "historyDays"
     }
 
     // 개인정보 처리방침·지원 페이지는 GitHub Pages(docs/)로 서비스한다.
@@ -25,7 +28,7 @@ enum BurningParchmentSpec: LeeoAppSpec {
     static let monetization = LeeoMonetization.freemium(
         LeeoPurchaseConfig(
             productIDs: ["com.burningparchment.app.pro"],
-            gate: LeeoGatePolicy(freeLimits: [GateKey.urn: 1, GateKey.deadline: 1]),
+            gate: LeeoGatePolicy(freeLimits: [GateKey.urn: 1, GateKey.deadline: 1, GateKey.historyDays: 365]),
             cacheSuiteName: "group.com.burningparchment.app"
         )
     )

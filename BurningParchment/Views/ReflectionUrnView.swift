@@ -175,7 +175,8 @@ struct SeededRNG: RandomNumberGenerator {
 
 /// 4색 입자가 섞여 쌓이는 항아리.  카테고리별 개수에 비례해 입자 수가 결정됨.
 struct MixedAshUrnVisual: View {
-    let urn: Urn
+    /// 입자 배치를 고정하는 시드. 항아리 id 든 달 문자열이든 같은 값이면 같은 그림이 나온다.
+    let seed: String
     let fillLevel: Double
     let counts: [ReflectionCategory: Int]
 
@@ -235,29 +236,35 @@ struct MixedAshUrnVisual: View {
         let interiorTop: CGFloat = size.height * 0.18
         let interiorBottom: CGFloat = size.height * 0.94
         let interiorHeight = interiorBottom - interiorTop
-        let ashTopY = interiorBottom - interiorHeight * CGFloat(max(0.04, fillLevel))
+        // 담은 재가 하나도 없으면 바닥 한 줄도 그리지 않는다 — 빈 항아리는 정말 비어 보여야 한다.
+        let hasAsh = counts.values.reduce(0, +) > 0
+        let ashTopY = hasAsh
+            ? interiorBottom - interiorHeight * CGFloat(max(0.04, fillLevel))
+            : interiorBottom
 
         ZStack {
             // 빈 안쪽
             Rectangle().fill(Color.black.opacity(0.55))
 
             // 재 베이스 (어두운 회갈색 — 입자들이 그 위에 올라감)
-            Rectangle()
-                .fill(
-                    LinearGradient(
-                        colors: [
-                            Color(red: 0.30, green: 0.22, blue: 0.16),
-                            Color(red: 0.18, green: 0.12, blue: 0.08)
-                        ],
-                        startPoint: .top, endPoint: .bottom
+            if hasAsh {
+                Rectangle()
+                    .fill(
+                        LinearGradient(
+                            colors: [
+                                Color(red: 0.30, green: 0.22, blue: 0.16),
+                                Color(red: 0.18, green: 0.12, blue: 0.08)
+                            ],
+                            startPoint: .top, endPoint: .bottom
+                        )
                     )
-                )
-                .frame(height: interiorBottom - ashTopY)
-                .offset(y: (ashTopY + interiorBottom) / 2 - size.height / 2)
+                    .frame(height: interiorBottom - ashTopY)
+                    .offset(y: (ashTopY + interiorBottom) / 2 - size.height / 2)
+            }
 
             // 4색 입자 — 카테고리별 개수에 비례 (바닥에 쌓임)
             Canvas { ctx, cSize in
-                let baseSeed = UInt64(truncatingIfNeeded: urn.id.uuidString.hashValue)
+                let baseSeed = UInt64(truncatingIfNeeded: seed.hashValue)
                 var rng = SeededRNG(seed: baseSeed == 0 ? 0xDEADBEEF : baseSeed)
 
                 let settledOrder: [ReflectionCategory] = [.forged, .accept, .missed, .stop, .uncategorized]
@@ -318,7 +325,7 @@ struct AshUrnButton: View {
             ZStack(alignment: .topTrailing) {
                 if let urn = reflectionManager.urns.first {
                     MixedAshUrnVisual(
-                        urn: urn,
+                        seed: urn.id.uuidString,
                         fillLevel: reflectionManager.fillLevel(for: urn),
                         counts: reflectionManager.categoryCounts(for: urn)
                     )
@@ -358,12 +365,15 @@ struct ReflectionUrnView: View {
 
     @State private var showInput = false
     @State private var showPaywall = false
-    @State private var selectedUrn: Urn? = nil
+    @State private var scope: AshScope? = nil
     @State private var editing: DayReflection? = nil
     @State private var showAddUrn = false
     @State private var autoOpenTriggered = false
+    /// 기록 공백 회수로 연 입력. 시트에 값을 직접 실어 보내야 첫 렌더에서 날짜가 제대로 잡힌다.
+    @State private var sweepInput: SweepRange? = nil
+    /// 시트가 닫힌 뒤 정리 여부를 판단하려고 들고 있는 같은 구간 (onDismiss 시점엔 위 값이 이미 비어 있다).
+    @State private var pendingSweep: SweepRange? = nil
 
-    private let columns = [GridItem(.flexible()), GridItem(.flexible())]
 
     var body: some View {
         ZStack {
@@ -373,12 +383,11 @@ struct ReflectionUrnView: View {
                 emptyState
             } else {
                 ScrollView {
-                    VStack(spacing: 20) {
-                        urnGrid
-                        distributionSection
-                        emberCalendar
+                    VStack(spacing: 18) {
+                        sweepPrompt
+                        urnShelf
                     }
-                    .padding(.top, 8)
+                    .padding(.top, 10)
                     .padding(.bottom, 100)
                 }
             }
@@ -391,8 +400,20 @@ struct ReflectionUrnView: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 HStack(spacing: 16) {
                     NavigationLink {
+                        AshInsightsView()
+                            .environmentObject(reflectionManager)
+                            .environmentObject(storeManager)
+                    } label: {
+                        Image(systemName: "chart.dots.scatter")
+                            .font(.system(size: 17))
+                            .foregroundColor(.orange)
+                    }
+                    .accessibilityLabel("재의 흐름 보기")
+
+                    NavigationLink {
                         ReflectionBookView()
                             .environmentObject(reflectionManager)
+                            .environmentObject(storeManager)
                     } label: {
                         Image(systemName: "book.closed.fill")
                             .font(.system(size: 17))
@@ -427,6 +448,11 @@ struct ReflectionUrnView: View {
                 .environmentObject(reflectionManager)
                 .environmentObject(storeManager)
         }
+        .sheet(item: $sweepInput, onDismiss: finishSweepIfCollected) { range in
+            ReflectionInputView(existing: nil, initialDate: range.end)
+                .environmentObject(reflectionManager)
+                .environmentObject(storeManager)
+        }
         .sheet(item: $editing) { item in
             ReflectionInputView(existing: item)
                 .environmentObject(reflectionManager)
@@ -436,9 +462,10 @@ struct ReflectionUrnView: View {
             PaywallView()
                 .environmentObject(storeManager)
         }
-        .sheet(item: $selectedUrn) { urn in
-            UrnDetailView(urn: urn) { ref in editing = ref }
+        .sheet(item: $scope) { s in
+            AshDetailView(scope: s) { ref in editing = ref }
                 .environmentObject(reflectionManager)
+                .environmentObject(storeManager)
         }
         .sheet(isPresented: $showAddUrn) {
             UrnEditView(editing: nil)
@@ -488,96 +515,566 @@ struct ReflectionUrnView: View {
         }
     }
 
-    // MARK: - Grid
+    // MARK: - Shelf (항아리 선반)
+    // 항아리 자체가 달이다. 한 해가 선반 한 벌 — 1월부터 12월까지 12개가 기본으로 놓인다.
+    // 그 위에 사용자가 직접 만든 항아리들이 자기 칸(내 항아리)에 따로 올라간다.
+    // 달 항아리는 날짜에서 저절로 생기는 것이고, 내 항아리는 직접 골라 담는 그릇이다.
 
-    private var urnGrid: some View {
-        LazyVGrid(columns: columns, spacing: 16) {
-            ForEach(reflectionManager.urns) { urn in
-                urnCell(urn)
-                    .onTapGesture { selectedUrn = urn }
-                    .dropDestination(for: String.self) { items, _ in
-                        // 드래그된 회고 ID(들)를 이 항아리로 이동
-                        var moved = false
-                        for idStr in items {
-                            guard let uuid = UUID(uuidString: idStr),
-                                  var ref = reflectionManager.reflections.first(where: { $0.id == uuid })
-                            else { continue }
-                            ref.urnId = urn.id
-                            reflectionManager.update(ref)
-                            moved = true
-                        }
-                        if moved {
-                            let gen = UINotificationFeedbackGenerator()
-                            gen.notificationOccurred(.success)
-                        }
-                        return moved
-                    } isTargeted: { _ in }
-                    .contextMenu {
-                        Button {
-                            selectedUrn = urn
-                        } label: {
-                            Label("열기", systemImage: "arrow.up.right.square")
-                        }
-                        Button(role: .destructive) {
-                            reflectionManager.deleteUrn(id: urn.id)
-                        } label: {
-                            Label("삭제", systemImage: "trash")
-                        }
-                    }
+    /// 널판 한 칸에 놓이는 자리 수.
+    private static let slotsPerBoard = 4
+    private static let jarSize = CGSize(width: 64, height: 72)
+
+    private enum ShelfItem: Identifiable {
+        case urn(Urn)
+        case month(Date)
+        case addSlot
+
+        var id: String {
+            switch self {
+            case .urn(let u):    return "urn-\(u.id.uuidString)"
+            case .month(let m):  return "month-\(m.timeIntervalSinceReferenceDate)"
+            case .addSlot:       return "add-slot"
+            }
+        }
+    }
+
+    /// 기록 공백 구간.
+    struct SweepRange: Identifiable {
+        let start: Date
+        let end: Date
+        var id: String {
+            "\(start.timeIntervalSinceReferenceDate)-\(end.timeIntervalSinceReferenceDate)"
+        }
+    }
+
+    /// 항아리 상세에서 볼 범위.
+    enum AshScope: Identifiable {
+        case urn(Urn)
+        case month(Date)
+
+        var id: String {
+            switch self {
+            case .urn(let u):   return "urn-\(u.id.uuidString)"
+            case .month(let m): return "month-\(m.timeIntervalSinceReferenceDate)"
+            }
+        }
+    }
+
+    private var calendar: Calendar { Calendar.current }
+
+    private var urnShelf: some View {
+        VStack(spacing: 20) {
+            shelfUnit {
+                myUrnBoards
+            }
+            ForEach(reflectionManager.ashYears, id: \.self) { year in
+                shelfUnit {
+                    yearBoards(year)
+                }
             }
         }
         .padding(.horizontal, 16)
     }
 
-    private func urnCell(_ urn: Urn) -> some View {
-        let count = reflectionManager.reflections(in: urn).count
-        return VStack(spacing: 8) {
-            MixedAshUrnVisual(
-                urn: urn,
-                fillLevel: reflectionManager.fillLevel(for: urn),
-                counts: reflectionManager.categoryCounts(for: urn)
-            )
-            .frame(width: 100, height: 110)
-
-            HStack(spacing: 4) {
-                Text(urn.emoji)
-                    .font(.system(size: 13))
-                Text(urn.name)
-                    .font(.system(size: 13, weight: .semibold, design: .serif))
-                    .foregroundColor(.orange.opacity(0.88))
-                    .lineLimit(1)
-            }
-            Text("\(count)개")
-                .font(.system(size: 10, design: .monospaced))
-                .foregroundColor(.gray.opacity(0.5))
+    /// 뒷판 + 양옆 기둥으로 감싼 선반 한 벌.
+    private func shelfUnit<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        HStack(spacing: 0) {
+            shelfPost
+            VStack(spacing: 0) { content() }
+            shelfPost
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 14)
-        .background(
-            RoundedRectangle(cornerRadius: 14)
-                .fill(Color.white.opacity(0.03))
-                .overlay(RoundedRectangle(cornerRadius: 14)
-                    .stroke(Color.orange.opacity(0.10), lineWidth: 1))
+        .background(shelfBackWall)
+        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .overlay(
+            RoundedRectangle(cornerRadius: 8)
+                .stroke(Color(red: 0.30, green: 0.20, blue: 0.12), lineWidth: 1)
+        )
+        .shadow(color: .black.opacity(0.55), radius: 16, y: 8)
+    }
+
+    /// 선반 뒷판 — 위가 어둡고 아래로 갈수록 옅어져 안쪽 깊이가 생긴다.
+    private var shelfBackWall: some View {
+        LinearGradient(
+            colors: [
+                Color(red: 0.13, green: 0.09, blue: 0.06),
+                Color(red: 0.09, green: 0.06, blue: 0.04)
+            ],
+            startPoint: .top, endPoint: .bottom
         )
     }
 
-    // MARK: - Distribution (재의 분포)
+    /// 양옆 기둥.
+    private var shelfPost: some View {
+        LinearGradient(
+            colors: [
+                Color(red: 0.40, green: 0.27, blue: 0.17),
+                Color(red: 0.24, green: 0.16, blue: 0.10),
+                Color(red: 0.31, green: 0.21, blue: 0.13)
+            ],
+            startPoint: .leading, endPoint: .trailing
+        )
+        .frame(width: 9)
+    }
+
+    // MARK: 내 항아리 칸
 
     @ViewBuilder
-    private var distributionSection: some View {
-        if !reflectionManager.reflections.isEmpty {
-            ReflectionDistributionView()
-                .padding(.horizontal, 16)
+    private var myUrnBoards: some View {
+        let items = reflectionManager.urns.map { ShelfItem.urn($0) } + [.addSlot]
+        let boards = stride(from: 0, to: items.count, by: Self.slotsPerBoard).map {
+            Array(items[$0 ..< min($0 + Self.slotsPerBoard, items.count)])
+        }
+        ForEach(Array(boards.enumerated()), id: \.offset) { idx, board in
+            VStack(spacing: 0) {
+                compartment(board)
+                plank(
+                    title: idx == 0 ? String(localized: "내 항아리") : "",
+                    trailing: idx == 0
+                        ? String(localized: "항아리 \(reflectionManager.urns.count)개")
+                        : "",
+                    highlighted: true,
+                    locked: false
+                )
+            }
         }
     }
 
-    // MARK: - Ember Calendar (잔불 달력)
+    // MARK: 한 해 = 선반 한 벌, 1월~12월
+
+    private func yearBoards(_ year: Int) -> some View {
+        let months = reflectionManager.months(ofYear: year)
+        let boards = stride(from: 0, to: months.count, by: Self.slotsPerBoard).map {
+            Array(months[$0 ..< min($0 + Self.slotsPerBoard, months.count)])
+        }
+        return ForEach(Array(boards.enumerated()), id: \.offset) { idx, board in
+            VStack(spacing: 0) {
+                compartment(board.map { ShelfItem.month($0) })
+                plank(
+                    title: boardTitle(year: year, months: board),
+                    trailing: String(localized: "재 \(boardAshCount(board))개"),
+                    highlighted: board.contains(where: { isCurrentMonth($0) }),
+                    locked: board.allSatisfy { isMonthLocked($0) }
+                )
+            }
+        }
+    }
+
+    private func boardTitle(year: Int, months: [Date]) -> String {
+        guard let first = months.first, let last = months.last else { return String(year) }
+        let yearFormat = DateFormatter()
+        yearFormat.locale = Locale.current
+        yearFormat.setLocalizedDateFormatFromTemplate("y")
+        let monthFormat = DateFormatter()
+        monthFormat.locale = Locale.current
+        monthFormat.setLocalizedDateFormatFromTemplate("MMM")
+        return "\(yearFormat.string(from: first)) · \(monthFormat.string(from: first)) – \(monthFormat.string(from: last))"
+    }
+
+    private func boardAshCount(_ months: [Date]) -> Int {
+        months.reduce(0) { $0 + reflectionManager.reflections(inMonth: $1).count }
+    }
+
+    private func isCurrentMonth(_ month: Date) -> Bool {
+        calendar.isDate(month, equalTo: Date(), toGranularity: .month)
+    }
+
+    private func isFutureMonth(_ month: Date) -> Bool {
+        guard let start = calendar.dateInterval(of: .month, for: Date())?.start else { return false }
+        return month > start
+    }
+
+    /// 그달의 마지막 날조차 잠겼으면 잠긴 달이다.
+    private func isMonthLocked(_ month: Date) -> Bool {
+        guard let interval = calendar.dateInterval(of: .month, for: month),
+              let lastDay = calendar.date(byAdding: .day, value: -1, to: interval.end)
+        else { return false }
+        return !storeManager.canViewHistory(on: calendar.startOfDay(for: lastDay))
+    }
+
+    // MARK: 널판과 칸
+
+    /// 널판 위 공간 — 항아리들이 놓이는 칸. 자리가 남으면 빈 채로 둔다.
+    private func compartment(_ items: [ShelfItem]) -> some View {
+        HStack(alignment: .bottom, spacing: 0) {
+            ForEach(items) { item in
+                shelfSlot(item)
+            }
+            if items.count < Self.slotsPerBoard {
+                ForEach(0 ..< (Self.slotsPerBoard - items.count), id: \.self) { _ in
+                    Color.clear.frame(maxWidth: .infinity)
+                }
+            }
+        }
+        .frame(height: Self.jarSize.height + 36, alignment: .bottom)
+        .padding(.horizontal, 6)
+    }
+
+    /// 널판 — 얇은 윗면 + 두꺼운 앞면. 앞면에 그 칸의 이름이 새겨진다.
+    private func plank(title: String, trailing: String, highlighted: Bool, locked: Bool) -> some View {
+        VStack(spacing: 0) {
+            Rectangle()
+                .fill(
+                    LinearGradient(
+                        colors: [
+                            Color(red: 0.52, green: 0.36, blue: 0.22),
+                            Color(red: 0.38, green: 0.26, blue: 0.16)
+                        ],
+                        startPoint: .top, endPoint: .bottom
+                    )
+                )
+                .frame(height: 4)
+
+            ZStack {
+                LinearGradient(
+                    colors: [
+                        Color(red: 0.30, green: 0.20, blue: 0.12),
+                        Color(red: 0.17, green: 0.11, blue: 0.07)
+                    ],
+                    startPoint: .top, endPoint: .bottom
+                )
+
+                HStack(spacing: 6) {
+                    if locked {
+                        Image(systemName: "lock.fill")
+                            .font(.system(size: 9))
+                    }
+                    Text(title)
+                        .font(.system(size: 11, weight: .semibold, design: .serif))
+                    Spacer()
+                    Text(trailing)
+                        .font(.system(size: 10, design: .monospaced))
+                        .foregroundColor(Color(red: 0.60, green: 0.44, blue: 0.26))
+                }
+                .foregroundColor(highlighted
+                    ? Color(red: 0.95, green: 0.72, blue: 0.40)
+                    : Color(red: 0.78, green: 0.58, blue: 0.34))
+                .shadow(color: .black.opacity(0.8), radius: 0.5, y: 0.5)
+                .padding(.horizontal, 12)
+            }
+            .frame(height: 24)
+        }
+        .shadow(color: .black.opacity(0.6), radius: 5, y: 4)
+    }
+
+    // MARK: 칸 안의 자리
 
     @ViewBuilder
-    private var emberCalendar: some View {
-        if !reflectionManager.reflections.isEmpty {
-            EmberCalendarView(onEdit: { editing = $0 })
-                .padding(.horizontal, 16)
+    private func shelfSlot(_ item: ShelfItem) -> some View {
+        switch item {
+        case .urn(let urn):    urnSlot(urn)
+        case .month(let m):    monthSlot(m)
+        case .addSlot:         addSlot
+        }
+    }
+
+    /// 항아리 하나가 널판에 놓인 모습 — 접지 그림자 + 그 아래 이름표.
+    private func jarOnBoard(seed: String,
+                            fillLevel: Double,
+                            counts: [ReflectionCategory: Int],
+                            locked: Bool = false,
+                            label: some View) -> some View {
+        VStack(spacing: 5) {
+            ZStack(alignment: .bottom) {
+                Ellipse()
+                    .fill(
+                        RadialGradient(
+                            colors: [Color.black.opacity(0.65), Color.black.opacity(0.0)],
+                            center: .center, startRadius: 0, endRadius: Self.jarSize.width * 0.34
+                        )
+                    )
+                    .frame(width: Self.jarSize.width * 0.94, height: 13)
+                    .offset(y: 3)
+                    .blur(radius: 2)
+
+                MixedAshUrnVisual(seed: seed, fillLevel: fillLevel, counts: counts)
+                    .frame(width: Self.jarSize.width, height: Self.jarSize.height)
+            }
+            // 잠긴 달도 어느 달인지는 읽을 수 있어야 한다 — 베일은 항아리에만 씌운다.
+            .modifier(AshLockVeil(active: locked))
+
+            label
+                .opacity(locked ? 0.5 : 1)
+        }
+        .frame(maxWidth: .infinity)
+        .contentShape(Rectangle())
+    }
+
+    /// 달 항아리 — 그달에 담긴 모든 재가 들어 있다.
+    @ViewBuilder
+    private func monthSlot(_ month: Date) -> some View {
+        let count = reflectionManager.reflections(inMonth: month).count
+        let locked = isMonthLocked(month)
+        let future = isFutureMonth(month)
+
+        let jar = jarOnBoard(
+            seed: "month-\(month.timeIntervalSinceReferenceDate)",
+            fillLevel: reflectionManager.fillLevel(ofMonth: month),
+            counts: reflectionManager.categoryCounts(ofMonth: month),
+            locked: locked,
+            label: HStack(spacing: 3) {
+                Text(monthLabel(month))
+                    .font(.system(size: 10, weight: isCurrentMonth(month) ? .bold : .regular, design: .serif))
+                if count > 0 {
+                    Text("\(count)")
+                        .font(.system(size: 9, design: .monospaced))
+                        .foregroundColor(.gray.opacity(0.45))
+                }
+            }
+            .foregroundColor(isCurrentMonth(month) ? .orange.opacity(0.95) : .orange.opacity(0.6))
+        )
+
+        if locked {
+            jar
+                .onTapGesture { showPaywall = true }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(monthLabel(month)), 잠김")
+                .accessibilityHint("프로로 잠금을 풀면 1년보다 오래된 회고도 볼 수 있어요")
+        } else if future {
+            // 아직 오지 않은 달 — 자리만 비워 둔다.
+            jar.opacity(0.28)
+        } else {
+            jar
+                .onTapGesture { scope = .month(month) }
+                .dropDestination(for: String.self) { ids, _ in
+                    // 달 항아리로 끌어다 놓으면 그 회고의 날짜를 그 달로 옮긴다.
+                    moveReflections(ids, toMonth: month)
+                } isTargeted: { _ in }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(monthLabel(month))
+                .accessibilityValue("재 \(count)개")
+        }
+    }
+
+    private func monthLabel(_ month: Date) -> String {
+        let f = DateFormatter()
+        f.locale = Locale.current
+        f.setLocalizedDateFormatFromTemplate("MMM")
+        return f.string(from: month)
+    }
+
+    /// 내가 만든 항아리 — 통산으로 담긴 재를 보여준다.
+    private func urnSlot(_ urn: Urn) -> some View {
+        let count = reflectionManager.reflections(in: urn).count
+        return jarOnBoard(
+            seed: urn.id.uuidString,
+            fillLevel: reflectionManager.fillLevel(for: urn),
+            counts: reflectionManager.categoryCounts(for: urn),
+            label: HStack(spacing: 3) {
+                Text(urn.emoji)
+                    .font(.system(size: 9))
+                Text(urn.name)
+                    .font(.system(size: 10, design: .serif))
+                    .lineLimit(1)
+                Text("\(count)")
+                    .font(.system(size: 9, design: .monospaced))
+                    .foregroundColor(.gray.opacity(0.45))
+            }
+            .foregroundColor(.orange.opacity(0.7))
+        )
+        .onTapGesture { scope = .urn(urn) }
+        .dropDestination(for: String.self) { ids, _ in
+            moveReflections(ids, toUrn: urn)
+        } isTargeted: { _ in }
+        .contextMenu {
+            Button {
+                scope = .urn(urn)
+            } label: {
+                Label("열기", systemImage: "arrow.up.right.square")
+            }
+            Button(role: .destructive) {
+                reflectionManager.deleteUrn(id: urn.id)
+            } label: {
+                Label("항아리 삭제", systemImage: "trash")
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(urn.name) 항아리")
+        .accessibilityValue("재 \(count)개")
+    }
+
+    /// 내 항아리 칸 끝의 빈 자리.
+    private var addSlot: some View {
+        VStack(spacing: 5) {
+            ZStack {
+                UrnShape()
+                    .stroke(
+                        Color.orange.opacity(0.22),
+                        style: StrokeStyle(lineWidth: 1, dash: [4, 4])
+                    )
+                    .frame(width: Self.jarSize.width, height: Self.jarSize.height)
+                Image(systemName: "plus")
+                    .font(.system(size: 16, weight: .light))
+                    .foregroundColor(.orange.opacity(0.35))
+            }
+
+            Text("빈 자리")
+                .font(.system(size: 10, design: .serif))
+                .foregroundColor(.gray.opacity(0.4))
+        }
+        .frame(maxWidth: .infinity)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            if storeManager.canAddUrn(currentCount: reflectionManager.urns.count) {
+                showAddUrn = true
+            } else {
+                showPaywall = true
+            }
+        }
+        .accessibilityLabel("빈 자리")
+        .accessibilityHint("탭하여 새 항아리 올리기")
+    }
+
+    // MARK: 드래그로 옮기기
+
+    private func moveReflections(_ ids: [String], toUrn urn: Urn) -> Bool {
+        var moved = false
+        for idStr in ids {
+            guard let uuid = UUID(uuidString: idStr),
+                  var ref = reflectionManager.reflections.first(where: { $0.id == uuid })
+            else { continue }
+            ref.urnId = urn.id
+            reflectionManager.update(ref)
+            moved = true
+        }
+        if moved { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+        return moved
+    }
+
+    /// 달 항아리로 옮기면 날짜만 그 달로 바뀐다 (같은 날짜 번호를 유지, 없으면 그달 마지막 날).
+    private func moveReflections(_ ids: [String], toMonth month: Date) -> Bool {
+        var moved = false
+        for idStr in ids {
+            guard let uuid = UUID(uuidString: idStr),
+                  var ref = reflectionManager.reflections.first(where: { $0.id == uuid }),
+                  let target = movedDate(ref.date, into: month)
+            else { continue }
+            ref.date = target
+            reflectionManager.update(ref)
+            moved = true
+        }
+        if moved { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+        return moved
+    }
+
+    private func movedDate(_ date: Date, into month: Date) -> Date? {
+        guard let range = calendar.range(of: .day, in: .month, for: month) else { return nil }
+        let day = min(calendar.component(.day, from: date), range.count)
+        var comps = calendar.dateComponents([.year, .month], from: month)
+        comps.day = day
+        return calendar.date(from: comps).map { DayReflection.normalize($0) }
+    }
+
+    // MARK: - Unrecorded Gap (모아둔 재)
+    // 앱을 며칠 안 연 사이의 시간은 아무 항아리에도 담기지 않는다.
+    // 돌아왔을 때 그 구간을 한 번에 날려버리거나, 의미를 적어 담게 한다.
+
+    @ViewBuilder
+    private var sweepPrompt: some View {
+        if let gap = reflectionManager.unrecordedAshGap {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 6) {
+                    Image(systemName: "wind")
+                        .font(.system(size: 12))
+                    Text("모아둔 재")
+                        .font(.system(size: 12, weight: .semibold))
+                }
+                .foregroundColor(.orange.opacity(0.75))
+
+                Text(gapQuestion(gap.days))
+                    .font(.system(size: 16, weight: .semibold, design: .serif))
+                    .foregroundColor(.orange.opacity(0.92))
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text("\(rangeLabel(gap)) — 아직 어느 항아리에도 담기지 않은 시간이에요.")
+                    .font(.system(size: 11))
+                    .foregroundColor(.gray.opacity(0.5))
+                    .fixedSize(horizontal: false, vertical: true)
+
+                HStack(spacing: 8) {
+                    Button {
+                        blowAwayGap(gap)
+                    } label: {
+                        HStack(spacing: 5) {
+                            Image(systemName: "wind")
+                            Text("날려버리기")
+                        }
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundColor(.gray.opacity(0.75))
+                        .padding(.vertical, 9)
+                        .frame(maxWidth: .infinity)
+                        .background(
+                            Capsule().fill(Color.white.opacity(0.05))
+                                .overlay(Capsule().stroke(Color.gray.opacity(0.28), lineWidth: 1))
+                        )
+                    }
+
+                    Button {
+                        collectGap(gap)
+                    } label: {
+                        HStack(spacing: 5) {
+                            Image(systemName: "square.and.pencil")
+                            Text("의미 적어 담기")
+                        }
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundColor(Color(red: 0.10, green: 0.07, blue: 0.05))
+                        .padding(.vertical, 9)
+                        .frame(maxWidth: .infinity)
+                        .background(Capsule().fill(Color.orange.opacity(0.9)))
+                    }
+                }
+                .padding(.top, 2)
+            }
+            .padding(14)
+            .background(
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(Color.white.opacity(0.035))
+                    .overlay(RoundedRectangle(cornerRadius: 14)
+                        .stroke(Color.orange.opacity(0.20), lineWidth: 1))
+            )
+            .padding(.horizontal, 16)
+            .transition(.opacity.combined(with: .move(edge: .top)))
+        }
+    }
+
+    /// 2주 이상은 주 단위로, 그보다 짧으면 일 단위로 묻는다.
+    private func gapQuestion(_ days: Int) -> String {
+        days >= 14
+            ? String(localized: "지난 \(days / 7)주간의 재를 어떻게 할까요?")
+            : String(localized: "지난 \(days)일간의 재를 어떻게 할까요?")
+    }
+
+    private func rangeLabel(_ gap: (start: Date, end: Date, days: Int)) -> String {
+        let f = DateFormatter()
+        f.locale = Locale.current
+        f.setLocalizedDateFormatFromTemplate("Md")
+        return "\(f.string(from: gap.start)) ~ \(f.string(from: gap.end))"
+    }
+
+    private func blowAwayGap(_ gap: (start: Date, end: Date, days: Int)) {
+        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+        withAnimation(.easeOut(duration: 0.45)) {
+            reflectionManager.sweepAsh(through: gap.end)
+        }
+    }
+
+    private func collectGap(_ gap: (start: Date, end: Date, days: Int)) {
+        let range = SweepRange(start: gap.start, end: gap.end)
+        pendingSweep = range
+        sweepInput = range
+    }
+
+    /// 공백 구간에 실제로 재가 담겼을 때만 그 구간을 정리 처리한다.
+    /// 그냥 시트를 닫았다면 다음에 다시 물어본다.
+    private func finishSweepIfCollected() {
+        guard let range = pendingSweep else { return }
+        pendingSweep = nil
+        let collected = reflectionManager.reflections.contains {
+            $0.date >= range.start && $0.date <= range.end
+        }
+        if collected {
+            withAnimation(.easeOut(duration: 0.3)) {
+                reflectionManager.sweepAsh(through: range.end)
+            }
         }
     }
 
@@ -609,6 +1106,129 @@ struct ReflectionUrnView: View {
                 }
             }
         }
+    }
+}
+
+// MARK: - Ash Insights (재의 흐름)
+// 항아리 선반과 분리된 화면. 분포 그래프와 잔불 달력만 모아서 보여준다.
+// 선반은 "무엇을 담았나", 이 화면은 "어떻게 흘러왔나"를 맡는다.
+
+struct AshInsightsView: View {
+    @EnvironmentObject var reflectionManager: ReflectionManager
+    @EnvironmentObject var storeManager: StoreManager
+
+    @State private var editing: DayReflection? = nil
+
+    var body: some View {
+        ZStack {
+            Color(red: 0.08, green: 0.06, blue: 0.04).ignoresSafeArea()
+
+            if reflectionManager.reflections.isEmpty {
+                emptyState
+            } else {
+                ScrollView {
+                    VStack(spacing: 20) {
+                        ReflectionDistributionView()
+                        EmberCalendarView(onEdit: { editing = $0 })
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 8)
+                    .padding(.bottom, 40)
+                }
+            }
+        }
+        .navigationTitle("재의 흐름")
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $editing) { item in
+            ReflectionInputView(existing: item)
+                .environmentObject(reflectionManager)
+                .environmentObject(storeManager)
+        }
+    }
+
+    private var emptyState: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "chart.dots.scatter")
+                .font(.system(size: 48))
+                .foregroundColor(.orange.opacity(0.22))
+            Text("아직 흘러간 재가 없어요")
+                .font(.system(size: 16, weight: .medium, design: .serif))
+                .foregroundColor(.gray.opacity(0.55))
+            Text("회고를 몇 개 적으면\n분포와 잔불 달력이 여기에 나타나요.")
+                .font(.system(size: 12))
+                .foregroundColor(.gray.opacity(0.4))
+                .multilineTextAlignment(.center)
+        }
+    }
+}
+
+// MARK: - History Lock (옛 재 잠금)
+// 무료는 최근 1년치 재만 펼쳐 볼 수 있다. 그보다 오래된 재는 흐릿하게 가리고 자물쇠만 남긴다.
+// 지우지는 않는다 — 항아리 개수·채움 높이·분포 통계에는 계속 반영되고, 프로를 사면 그대로 다시 보인다.
+
+/// 잠긴 옛 재를 덮는 베일. 무엇인가 쌓여 있다는 것만 보이고 내용은 읽을 수 없다.
+struct AshLockVeil: ViewModifier {
+    var active: Bool = true
+
+    func body(content: Content) -> some View {
+        if active {
+            content
+                .blur(radius: 5)
+                .opacity(0.45)
+                .overlay(
+                    Image(systemName: "lock.fill")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(.orange.opacity(0.9))
+                        .shadow(color: .black.opacity(0.7), radius: 5)
+                )
+                .contentShape(Rectangle())
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    func ashLockVeil() -> some View {
+        modifier(AshLockVeil())
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("잠긴 옛 재")
+            .accessibilityHint("프로로 잠금을 풀면 1년보다 오래된 회고도 볼 수 있어요")
+    }
+}
+
+/// 잠긴 옛 재가 몇 개인지 알려주고 페이월로 보내는 띠.
+struct LockedHistoryNotice: View {
+    let count: Int
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 12))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("1년보다 오래된 재 \(count)개")
+                        .font(.system(size: 12, weight: .semibold, design: .serif))
+                    Text("프로로 잠금을 풀면 처음부터 다시 읽을 수 있어요")
+                        .font(.system(size: 10))
+                        .foregroundColor(.gray.opacity(0.55))
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 10, weight: .semibold))
+            }
+            .foregroundColor(.orange.opacity(0.8))
+            .padding(.vertical, 10)
+            .padding(.horizontal, 12)
+            .background(
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(Color.orange.opacity(0.07))
+                    .overlay(RoundedRectangle(cornerRadius: 10)
+                        .stroke(Color.orange.opacity(0.22), lineWidth: 1))
+            )
+        }
+        .buttonStyle(.plain)
     }
 }
 
@@ -679,10 +1299,12 @@ struct ReflectionRow: View {
 
 struct EmberCalendarView: View {
     @EnvironmentObject var reflectionManager: ReflectionManager
+    @EnvironmentObject var storeManager: StoreManager
     let onEdit: (DayReflection) -> Void
 
     @State private var displayedMonth: Date
     @State private var selectedDay: Date?
+    @State private var showPaywall = false
 
     init(onEdit: @escaping (DayReflection) -> Void) {
         self.onEdit = onEdit
@@ -724,6 +1346,10 @@ struct EmberCalendarView: View {
                 .overlay(RoundedRectangle(cornerRadius: 14)
                     .stroke(Color.orange.opacity(0.10), lineWidth: 1))
         )
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+                .environmentObject(storeManager)
+        }
     }
 
     // MARK: Header
@@ -740,6 +1366,13 @@ struct EmberCalendarView: View {
         return next <= Date()
     }
 
+    /// 무료는 열람 가능한 구간이 하루라도 걸친 달까지만 되돌아갈 수 있다.
+    private var canGoPrev: Bool {
+        guard let prev = cal.date(byAdding: .month, value: -1, to: displayedMonth),
+              let end = cal.dateInterval(of: .month, for: prev)?.end else { return false }
+        return storeManager.isPro || end > StoreManager.freeHistoryCutoff
+    }
+
     private var header: some View {
         HStack {
             HStack(spacing: 6) {
@@ -754,14 +1387,22 @@ struct EmberCalendarView: View {
             Spacer()
 
             HStack(spacing: 4) {
-                Button { moveMonth(-1) } label: {
-                    Image(systemName: "chevron.left")
+                Button {
+                    // 잠긴 구간이면 되돌아가는 대신 잠금 해제를 안내한다.
+                    if canGoPrev { moveMonth(-1) } else { showPaywall = true }
+                } label: {
+                    Image(systemName: canGoPrev ? "chevron.left" : "lock.fill")
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(.orange.opacity(0.7))
+                        .foregroundColor(canGoPrev ? .orange.opacity(0.7) : .orange.opacity(0.4))
                         .frame(width: 30, height: 30)
                         .background(Circle().fill(Color.white.opacity(0.04)))
                 }
-                .accessibilityLabel("이전 달")
+                .accessibilityLabel(canGoPrev
+                    ? String(localized: "이전 달")
+                    : String(localized: "잠긴 이전 달"))
+                .accessibilityHint(canGoPrev
+                    ? ""
+                    : String(localized: "프로로 잠금을 풀면 1년보다 오래된 달도 볼 수 있어요"))
 
                 Button { moveMonth(1) } label: {
                     Image(systemName: "chevron.right")
@@ -834,8 +1475,13 @@ struct EmberCalendarView: View {
         let isToday = cal.isDateInToday(day)
         let isSelected = selectedDay.map { cal.isDate($0, inSameDayAs: day) } ?? false
         let isFuture = day > Date() && !isToday
+        let isLocked = !storeManager.canViewHistory(on: cal.startOfDay(for: day))
 
         return Button {
+            guard !isLocked else {
+                showPaywall = true
+                return
+            }
             let gen = UISelectionFeedbackGenerator()
             gen.selectionChanged()
             withAnimation(.easeInOut(duration: 0.15)) {
@@ -850,7 +1496,12 @@ struct EmberCalendarView: View {
                         : .gray.opacity(isFuture ? 0.2 : 0.5))
 
                 ZStack {
-                    if items.isEmpty {
+                    if isLocked {
+                        // 잠긴 옛 날 — 잔불 대신 자물쇠만
+                        Image(systemName: "lock.fill")
+                            .font(.system(size: 7))
+                            .foregroundColor(.orange.opacity(items.isEmpty ? 0.18 : 0.45))
+                    } else if items.isEmpty {
                         // 꺼진 재
                         Circle()
                             .fill(Color.white.opacity(isFuture ? 0.03 : 0.10))
@@ -884,7 +1535,9 @@ struct EmberCalendarView: View {
             )
         }
         .disabled(isFuture)
-        .accessibilityLabel(dayAccessibilityLabel(day, count: items.count, isToday: isToday))
+        .accessibilityLabel(isLocked
+            ? String(localized: "잠긴 날")
+            : dayAccessibilityLabel(day, count: items.count, isToday: isToday))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
@@ -923,7 +1576,9 @@ struct EmberCalendarView: View {
                     .font(.system(size: 12, weight: .medium, design: .serif))
                     .foregroundColor(.orange.opacity(0.7))
 
-                if items.isEmpty {
+                if !storeManager.canViewHistory(on: sel) {
+                    LockedHistoryNotice(count: items.count) { showPaywall = true }
+                } else if items.isEmpty {
                     Text("이 날의 재는 남아 있지 않아요")
                         .font(.system(size: 12, design: .serif))
                         .foregroundColor(.gray.opacity(0.45))
@@ -970,15 +1625,66 @@ struct EmberCalendarView: View {
     }
 }
 
-// MARK: - Urn Detail
+// MARK: - Ash Detail (항아리 열어보기)
+// 달 항아리와 내 항아리를 같은 화면으로 연다. 무엇을 열었느냐만 다르고
+// 보여주는 것(항아리 그림 · 색 구성 · 담긴 재 목록)은 같다.
 
-struct UrnDetailView: View {
+struct AshDetailView: View {
     @EnvironmentObject var reflectionManager: ReflectionManager
+    @EnvironmentObject var storeManager: StoreManager
     @Environment(\.dismiss) private var dismiss
-    let urn: Urn
+
+    let scope: ReflectionUrnView.AshScope
     var onEdit: (DayReflection) -> Void
 
     @State private var showEditUrn = false
+    @State private var showPaywall = false
+
+    private var urn: Urn? {
+        if case .urn(let u) = scope { return u }
+        return nil
+    }
+
+    private var items: [DayReflection] {
+        switch scope {
+        case .urn(let u):   return reflectionManager.reflections(in: u)
+        case .month(let m): return reflectionManager.reflections(inMonth: m)
+                                    .sorted { $0.createdAt > $1.createdAt }
+        }
+    }
+
+    private var seed: String {
+        switch scope {
+        case .urn(let u):   return u.id.uuidString
+        case .month(let m): return "month-\(m.timeIntervalSinceReferenceDate)"
+        }
+    }
+
+    private var fillLevel: Double {
+        switch scope {
+        case .urn(let u):   return reflectionManager.fillLevel(for: u)
+        case .month(let m): return reflectionManager.fillLevel(ofMonth: m)
+        }
+    }
+
+    private var counts: [ReflectionCategory: Int] {
+        switch scope {
+        case .urn(let u):   return reflectionManager.categoryCounts(for: u)
+        case .month(let m): return reflectionManager.categoryCounts(ofMonth: m)
+        }
+    }
+
+    private var navTitle: String {
+        switch scope {
+        case .urn(let u):
+            return "\(u.emoji) \(u.name)"
+        case .month(let m):
+            let f = DateFormatter()
+            f.locale = Locale.current
+            f.setLocalizedDateFormatFromTemplate("yMMMM")
+            return f.string(from: m)
+        }
+    }
 
     var body: some View {
         NavigationView {
@@ -987,39 +1693,26 @@ struct UrnDetailView: View {
 
                 ScrollView {
                     VStack(spacing: 18) {
-                        MixedAshUrnVisual(
-                            urn: urn,
-                            fillLevel: reflectionManager.fillLevel(for: urn),
-                            counts: reflectionManager.categoryCounts(for: urn)
-                        )
-                        .frame(width: 180, height: 200)
-                        .padding(.top, 8)
+                        MixedAshUrnVisual(seed: seed, fillLevel: fillLevel, counts: counts)
+                            .frame(width: 180, height: 200)
+                            .padding(.top, 8)
 
                         countsBreakdown
 
-                        let items = reflectionManager.reflections(in: urn)
                         if items.isEmpty {
-                            Text("아직 비어 있어요.")
+                            Text(emptyMessage)
                                 .font(.system(size: 13))
                                 .foregroundColor(.gray.opacity(0.5))
                                 .padding(.top, 12)
                         } else {
+                            let lockedCount = items.filter { !storeManager.canViewHistory(on: $0.date) }.count
                             VStack(spacing: 8) {
+                                if lockedCount > 0 {
+                                    LockedHistoryNotice(count: lockedCount) { showPaywall = true }
+                                        .padding(.bottom, 2)
+                                }
                                 ForEach(items) { item in
-                                    ReflectionRow(item: item, urn: urn)
-                                        .onTapGesture {
-                                            dismiss()
-                                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                                                onEdit(item)
-                                            }
-                                        }
-                                        .contextMenu {
-                                            Button(role: .destructive) {
-                                                reflectionManager.delete(id: item.id)
-                                            } label: {
-                                                Label("삭제", systemImage: "trash")
-                                            }
-                                        }
+                                    row(item)
                                 }
                             }
                             .padding(.horizontal, 16)
@@ -1028,7 +1721,7 @@ struct UrnDetailView: View {
                     .padding(.bottom, 40)
                 }
             }
-            .navigationTitle("\(urn.emoji) \(urn.name)")
+            .navigationTitle(navTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
@@ -1036,33 +1729,73 @@ struct UrnDetailView: View {
                         .foregroundColor(.gray)
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Menu {
-                        Button {
-                            showEditUrn = true
+                    if let urn {
+                        Menu {
+                            Button {
+                                showEditUrn = true
+                            } label: {
+                                Label("이름 변경", systemImage: "pencil")
+                            }
+                            Button(role: .destructive) {
+                                reflectionManager.deleteUrn(id: urn.id)
+                                dismiss()
+                            } label: {
+                                Label("항아리 삭제", systemImage: "trash")
+                            }
                         } label: {
-                            Label("이름 변경", systemImage: "pencil")
+                            Image(systemName: "ellipsis.circle")
+                                .foregroundColor(.orange)
                         }
-                        Button(role: .destructive) {
-                            reflectionManager.deleteUrn(id: urn.id)
-                            dismiss()
-                        } label: {
-                            Label("항아리 삭제", systemImage: "trash")
-                        }
-                    } label: {
-                        Image(systemName: "ellipsis.circle")
-                            .foregroundColor(.orange)
                     }
                 }
             }
         }
         .sheet(isPresented: $showEditUrn) {
-            UrnEditView(editing: urn)
-                .environmentObject(reflectionManager)
+            if let urn {
+                UrnEditView(editing: urn)
+                    .environmentObject(reflectionManager)
+            }
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+                .environmentObject(storeManager)
+        }
+    }
+
+    private var emptyMessage: String {
+        switch scope {
+        case .urn:   return String(localized: "아직 비어 있어요.")
+        case .month: return String(localized: "이 달엔 담긴 재가 없어요.")
+        }
+    }
+
+    @ViewBuilder
+    private func row(_ item: DayReflection) -> some View {
+        let itemUrn = reflectionManager.urns.first(where: { $0.id == item.urnId })
+        if storeManager.canViewHistory(on: item.date) {
+            ReflectionRow(item: item, urn: itemUrn)
+                .onTapGesture {
+                    dismiss()
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                        onEdit(item)
+                    }
+                }
+                .contextMenu {
+                    Button(role: .destructive) {
+                        reflectionManager.delete(id: item.id)
+                    } label: {
+                        Label("삭제", systemImage: "trash")
+                    }
+                }
+        } else {
+            ReflectionRow(item: item, urn: itemUrn)
+                .ashLockVeil()
+                .onTapGesture { showPaywall = true }
         }
     }
 
     private var countsBreakdown: some View {
-        let counts = reflectionManager.categoryCounts(for: urn)
+        let counts = self.counts
         return HStack(spacing: 8) {
             ForEach([ReflectionCategory.forged, .missed, .stop, .accept, .scattered], id: \.self) { cat in
                 VStack(spacing: 4) {
@@ -1211,6 +1944,8 @@ struct ReflectionInputView: View {
     @Environment(\.dismiss) private var dismiss
 
     let existing: DayReflection?
+    /// 새 회고를 과거 날짜로 시작할 때 쓰인다 (기록 공백 회수). nil 이면 오늘.
+    let initialDate: Date?
 
     @State private var text: String = ""
     @State private var keyword: String = ""
@@ -1248,8 +1983,9 @@ struct ReflectionInputView: View {
         String(localized: "배움"), String(localized: "관계"), String(localized: "실수"), String(localized: "기쁨")
     ]
 
-    init(existing: DayReflection?) {
+    init(existing: DayReflection?, initialDate: Date? = nil) {
         self.existing = existing
+        self.initialDate = initialDate
     }
 
     var body: some View {
@@ -1282,7 +2018,7 @@ struct ReflectionInputView: View {
                         stepDots
                             .padding(.top, 2)
 
-                        if existing != nil && currentStep == .text {
+                        if (existing != nil || initialDate != nil) && currentStep == .text {
                             VStack(alignment: .leading, spacing: 8) {
                                 Text("날짜")
                                     .font(.system(size: 12, weight: .medium))
@@ -1949,7 +2685,7 @@ struct ReflectionInputView: View {
                 }
             }
         } else {
-            date = Date()
+            date = initialDate ?? Date()
             if reflectionManager.urns.count == 1 {
                 selectedUrnId = reflectionManager.urns.first?.id
             } else if let first = reflectionManager.urns.first {
@@ -2271,6 +3007,9 @@ struct ClassificationGraphBackground: View {
 
 struct ReflectionDistributionView: View {
     @EnvironmentObject var reflectionManager: ReflectionManager
+    @EnvironmentObject var storeManager: StoreManager
+
+    @State private var showPaywall = false
 
     private enum Scope: String, CaseIterable {
         case all = "전체"
@@ -2305,6 +3044,9 @@ struct ReflectionDistributionView: View {
                 graph
                     .frame(height: 250)
                 caption
+                if lockedCount > 0 {
+                    LockedHistoryNotice(count: lockedCount) { showPaywall = true }
+                }
             }
         }
         .padding(14)
@@ -2314,14 +3056,23 @@ struct ReflectionDistributionView: View {
                 .overlay(RoundedRectangle(cornerRadius: 14)
                     .stroke(Color.orange.opacity(0.10), lineWidth: 1))
         )
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+                .environmentObject(storeManager)
+        }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("재의 분포")
         .accessibilityValue(accessibilitySummary)
     }
 
+    /// "전체" 범위에서 잠금 때문에 그래프에 못 올라간 옛 재의 수.
+    private var lockedCount: Int {
+        scopeFilteredReflections.count - scopedReflections.count
+    }
+
     // MARK: Data
 
-    private var scopedReflections: [DayReflection] {
+    private var scopeFilteredReflections: [DayReflection] {
         switch scope {
         case .all:
             return reflectionManager.reflections
@@ -2331,6 +3082,11 @@ struct ReflectionDistributionView: View {
             }
             return reflectionManager.reflections.filter { $0.date >= cutoff }
         }
+    }
+
+    /// 무료에서는 1년보다 오래된 재가 분포에서도 빠진다 — 열람 게이트를 우회하지 않도록.
+    private var scopedReflections: [DayReflection] {
+        scopeFilteredReflections.filter { storeManager.canViewHistory(on: $0.date) }
     }
 
     private var plotted: [PlotPoint] {

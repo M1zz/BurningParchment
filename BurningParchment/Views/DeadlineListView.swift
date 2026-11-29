@@ -106,9 +106,6 @@ struct DeadlineListView: View {
                 Image(systemName: "flag.fill")
                     .foregroundColor(.ember.opacity(0.35))
             }
-        } description: {
-            Text("+ 버튼으로 새 데드라인을 추가하세요")
-                .foregroundColor(.inkMuted.opacity(0.7))
         } actions: {
             Button("데드라인 추가") { showAdd = true }
                 .buttonStyle(.borderedProminent)

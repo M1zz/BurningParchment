@@ -604,13 +604,7 @@ struct SettingsView: View {
     /// 의견 보내기 — 첫 화면의 **맨 끝**. 갈래를 다 훑고 난 자리에 둔다(클립키보드와 같다).
     /// 버전은 LeeoKit 행들(피드백 · 리뷰 · 정책 · 버전)의 끝에 늘 보인다.
     private var feedbackGroup: some View {
-        SettingsGroup(title: String(localized: "의견 보내기"),
-                      footer: String(localized: "버그 제보와 기능 제안을 환영합니다.")) {
-            contactRow(title: String(localized: "이메일로 문의하기"), icon: "envelope", url: "mailto:leeo@kakao.com")
-            SettingsDivider()
-            contactRow(title: String(localized: "인스타그램 DM (@lee25_ios)"), icon: "paperplane",
-                       url: "https://instagram.com/lee25_ios")
-            SettingsDivider()
+        SettingsGroup(title: String(localized: "의견 보내기")) {
             // 앞으로 만들 것 — 원본은 BurningParchmentRoadmap.swift.
             NavigationLink {
                 RoadmapScreen()
@@ -645,18 +639,6 @@ struct SettingsView: View {
             SettingsRow(icon: icon, title: title) { SettingsChevron() }
         }
         .buttonStyle(.plain)
-    }
-
-    @ViewBuilder
-    private func contactRow(title: String, icon: String, url: String) -> some View {
-        if let destination = URL(string: url) {
-            Link(destination: destination) {
-                SettingsRow(icon: icon, title: title) {
-                    SettingsChevron(external: true)
-                }
-            }
-            .buttonStyle(.plain)
-        }
     }
 }
 

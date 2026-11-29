@@ -469,9 +469,6 @@ private struct LifeFirstInput: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("세어 보기")
-                    .font(.system(.title3, design: .serif).weight(.semibold))
-                    .foregroundColor(.ember.opacity(0.9))
                 Text(title)
                     .font(.system(.body, design: .serif))
                     .foregroundColor(.inkMuted.opacity(0.8))

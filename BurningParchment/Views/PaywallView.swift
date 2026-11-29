@@ -229,11 +229,13 @@ struct PaywallView: View {
             LeeoShowcase(id: "future", title: String(localized: "앞으로의 Pro 기능"),
                          detail: String(localized: "새로 생기는 Pro 기능도 모두 포함돼요"), systemImage: "sparkles", tint: .ember),
         ]
+        // Plus 장을 하나씩 이어 붙일 때는 같은 것을 한 장에 모은 'Plus 기능 전부' 를 뺀다.
+        let proWithPlus = pro.filter { $0.id != "plusAll" } + plus.filter { $0.id != "count" }
         var pages: [LeeoShowcase]
         switch selected {
         case .plus?: pages = plus
-        case .pro?:  pages = storeManager.hasPlus ? pro : pro + plus.filter { $0.id != "count" }
-        default:     pages = pro + plus.filter { $0.id != "count" }
+        case .pro?:  pages = storeManager.hasPlus ? pro : proWithPlus
+        default:     pages = proWithPlus
         }
         if let lead = reason?.showcaseID, let i = pages.firstIndex(where: { $0.id == lead }) {
             pages.insert(pages.remove(at: i), at: 0)

@@ -571,7 +571,8 @@ struct ContentView: View {
                 }
                 .padding(.bottom, 6)
                 .transition(.opacity)
-            } else if bedtimeManager.isInBlowOutWindow {
+            } else if bedtimeManager.isInBlowOutWindow, activeGuide != .firstLoop {
+                // '오늘 밤 할 두 가지' 가 떠 있으면 그 안의 '후 불어 불 끄기' 가 같은 입구다.
                 blowOutButton
                     .accessibilityHint("오늘 하루의 불을 끄고 남은 조각을 모아둡니다")
             }

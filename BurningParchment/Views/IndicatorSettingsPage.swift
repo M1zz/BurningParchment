@@ -258,11 +258,10 @@ struct SettingsDivider: View {
     }
 }
 
-/// 다음 화면으로 넘어가거나 밖으로 나가는 행의 꼬리
+/// 다음 화면으로 넘어가는 행의 꼬리
 struct SettingsChevron: View {
-    var external = false
     var body: some View {
-        Image(systemName: external ? "arrow.up.right" : "chevron.forward")
+        Image(systemName: "chevron.forward")
             .scaledFont(size: 12, weight: .semibold)
             .foregroundColor(.inkMuted.opacity(0.4))
     }

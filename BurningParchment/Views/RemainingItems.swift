@@ -434,9 +434,6 @@ struct CountSetupPage: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("세어 보기")
-                    .font(.system(.title3, design: .serif).weight(.semibold))
-                    .foregroundColor(.ember.opacity(0.9))
                 CountSetupForm(item: $item, pastYears: $pastYears, remainingYears: $remainingYears, nameEditable: nameEditable)
                 Button(action: save) {
                     Text("세어 보기")

@@ -24,7 +24,7 @@ struct FragmentCollectionView: View {
                 } else {
                     ScrollView {
                         VStack(spacing: 6) {
-                            Text("모은 조각 \(fragmentManager.fragments.count)개")
+                            Text("\(fragmentManager.fragments.count)개")
                                 .font(.system(.body, design: .serif))
                                 .foregroundColor(.inkMuted.opacity(0.7))
                                 .padding(.bottom, 12)

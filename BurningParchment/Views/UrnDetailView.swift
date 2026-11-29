@@ -116,11 +116,6 @@ struct UrnDetailView: View {
                     .scaledFont(size: 15, weight: .semibold, design: .serif)
                     .foregroundColor(.inkSoft)
 
-                Text("여기 담긴 것들은 당신이 이름을 붙이기 전까진 그냥 재예요.")
-                    .scaledFont(size: 12, design: .serif)
-                    .foregroundColor(.inkSoft)
-                    .fixedSize(horizontal: false, vertical: true)
-
                 Text(meaningQuestion)
                     .scaledFont(size: 15, weight: .medium, design: .serif)
                     .foregroundColor(.ember.opacity(0.88))

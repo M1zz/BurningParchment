@@ -304,8 +304,7 @@ struct SettingsView: View {
     // MARK: - 화면
 
     private var appearanceGroup: some View {
-        SettingsGroup(title: String(localized: "화면 테마"),
-                      footer: String(localized: "시스템 설정을 고르면 기기의 다크 모드를 그대로 따라갑니다")) {
+        SettingsGroup(title: String(localized: "화면 테마")) {
             Picker("화면 테마", selection: $appThemeRaw) {
                 ForEach(AppTheme.allCases) { theme in
                     Text(theme.label).tag(theme.rawValue)
@@ -319,8 +318,7 @@ struct SettingsView: View {
     // MARK: - 다이나믹 아일랜드
 
     private var liveActivityGroup: some View {
-        SettingsGroup(title: String(localized: "다이나믹 아일랜드"),
-                      footer: String(localized: "잠들기 전을 고르면 취침 1시간 전부터 잠금화면과 다이나믹 아일랜드에 남은 시간이 보여요. 다이나믹 아일랜드를 누르면 앱이 열려요")) {
+        SettingsGroup(footer: String(localized: "잠들기 전을 고르면 취침 1시간 전부터 잠금화면과 다이나믹 아일랜드에 남은 시간이 보여요. 다이나믹 아일랜드를 누르면 앱이 열려요")) {
             SettingsRow(icon: "capsule", title: String(localized: "다이나믹 아일랜드")) {
                 Toggle("", isOn: Binding(
                     get: { bedtimeManager.liveActivityMode != .off },

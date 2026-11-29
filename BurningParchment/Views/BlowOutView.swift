@@ -160,6 +160,20 @@ struct BlowOutView: View {
                         .background(Capsule().fill(Color.ember))
                 }
                 .padding(.top, 6)
+                // 불을 끈 김에 달빛(수면 소리 앱)의 소리를 튼다. 달빛이 없으면 App Store 의 달빛을 연다.
+                Button {
+                    let store = URL(string: "https://apps.apple.com/app/id1626715109")!
+                    UIApplication.shared.open(URL(string: "com.leeo.lullabyrecipe://handoff/play")!) { opened in
+                        if !opened { UIApplication.shared.open(store) }
+                    }
+                    dismiss()
+                } label: {
+                    Text("달빛 소리 틀고 잠들기")
+                        .scaledFont(size: 13, weight: .medium)
+                        .foregroundColor(.inkMuted.opacity(0.7))
+                        .padding(.vertical, 8)
+                        .padding(.horizontal, 12)
+                }
             } else {
                 Text(detector.availability == .unavailable
                      ? "마이크를 켜야 불을 끌 수 있어요"

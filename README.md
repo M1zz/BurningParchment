@@ -14,6 +14,7 @@
 
 iPhone · iPad
 
+<img src="docs/screenshots/marketing-ko/01-week-dark.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing-ko/02-month-light.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing-ko/03-urn-dark.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing-ko/04-flow-light.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing-ko/05-book-dark.png" width="150" alt="스크린샷">
 
 </div>
 

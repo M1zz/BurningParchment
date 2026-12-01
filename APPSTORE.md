@@ -76,7 +76,7 @@ Burn the day, keep the ash
 
 ### 키워드
 
-countdown,curfew,lights out,procrastination,night routine,unwind,late night,evening,gratitude,hours
+countdown,curfew,lights out,procrastination,night routine,unwind,late night,evening,gratitude,ritual
 
 ### 프로모션 텍스트
 
@@ -204,7 +204,7 @@ Burn the day, keep the ash
 
 ### 키워드
 
-sleep,countdown,deadline,remaining,routine,reflection,journal,lockscreen,widget,habit,curfew,timer
+sleep,countdown,deadline,routine,reflection,journal,lockscreen,widget,habit,curfew,timer,ritual
 
 ### 프로모션 텍스트
 
@@ -260,7 +260,7 @@ https://m1zz.github.io/BurningParchment/en/
 
 ### 이름
 
-Pergamino en Llamas: Tu día
+Pergamino en Llamas: dormir
 
 ### 부제
 
@@ -644,7 +644,7 @@ https://m1zz.github.io/BurningParchment/fr/
 
 ### 이름
 
-Pergamena in fiamme: riposo
+Pergamena in fiamme: dormire
 
 ### 부제
 

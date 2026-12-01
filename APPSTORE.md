@@ -460,7 +460,7 @@ https://m1zz.github.io/BurningParchment/zh-hans/
 
 ### 키워드
 
-計時器,睡眠,日記,回顧,習慣,作息,熬夜,早睡,睡眠品質,小工具,鎖定畫面,截止日期,自律,效率,正念,睡前儀式,放鬆,晚安,專注,目標,待辦,提醒,生活紀錄,夜晚,時間管理,動態島
+計時器,睡眠,日記,回顧,習慣,作息,熬夜,早睡,睡眠品質,小工具,鎖定畫面,截止日期,自律,效率,正念,睡前儀式,放鬆,晚安,專注,目標,待辦,提醒,生活紀錄,夜晚,時間管理,動態島,晚睡,就寢
 
 ### 프로모션 텍스트
 
@@ -1036,7 +1036,7 @@ https://m1zz.github.io/BurningParchment/da/
 
 ### 키워드
 
-χρονόμετρο,ημερολόγιο,συνήθειες,widget,προθεσμία,πειθαρχία,τελετουργικό,βράδυ,στόχοι,αϋπνία
+χρονόμετρο,ημερολόγιο,συνήθειες,widget,προθεσμία,πειθαρχία,τελετουργικό,βράδυ,στόχοι,αϋπνία,ρουτίνα
 
 ### 프로모션 텍스트
 
@@ -1164,7 +1164,7 @@ Hari terbakar, abu tersimpan
 
 ### 키워드
 
-timer,jurnal,kebiasaan,widget,tenggat,disiplin,ritual,malam,target,refleksi,insomnia,rutinitas
+timer,jurnal,kebiasaan,widget,tenggat,disiplin,ritual,malam,target,refleksi,insomnia,rutinitas,fokus
 
 ### 프로모션 텍스트
 
@@ -1420,7 +1420,7 @@ Dagen brinner, askan stannar
 
 ### 키워드
 
-timer,dagbok,vanor,widget,deadline,disciplin,ritual,kväll,mål,reflektion,sömnlös,rutin,sömn
+timer,dagbok,vanor,widget,deadline,disciplin,ritual,kväll,mål,reflektion,sömnlös,rutin,sömn,fokus
 
 ### 프로모션 텍스트
 

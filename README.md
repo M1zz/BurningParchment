@@ -1,3 +1,120 @@
+<!-- leeo-readme:v1 -->
+<div align="center">
+
+<img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7d/31/3a/7d313a1e-50e8-ea8b-27a3-2efddd05cd13/AppIcon-0-0-1x_U007epad-0-1-85-220.jpeg/512x512bb.jpg" width="120" alt="불타는 내인생 아이콘">
+
+# 불타는 내인생 · Burning Parchment
+
+**타는 하루, 끄는 밤, 쌓이는 재**
+
+*Burn the day, keep the ash*
+
+<a href="https://apps.apple.com/kr/app/id6758995390"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="44" alt="App Store에서 받기"></a>
+&nbsp;&nbsp;<a href="https://m1zz.github.io/BurningParchment/"><img src="https://img.shields.io/badge/소개_페이지-보기-1f6feb?style=for-the-badge" height="44" alt="소개 페이지"></a>
+
+iPhone · iPad
+
+
+</div>
+
+## 소개
+
+오늘 남은 시간이 눈앞에서 타들어갑니다.  
+불타는 내인생은 남은 시간을 숫자 대신 타오르는 양피지로 보여 주는 앱입니다. 저녁이 그냥 사라지는 걸 보고 싶지 않은 사람을 위해 만들었습니다.
+
+#### 하루 · 한 주 · 한 달 · 한 해
+
+- 일어난 순간부터 잠들 시각까지 양피지가 천천히 타들어갑니다. 이번 주, 이번 달, 올해 남은 시간도 같은 양피지로 볼 수 있습니다.
+- 마감이 있는 목표를 더하면 그 날까지 남은 시간을 함께 셉니다.
+
+#### 후 불어 끄는 하루의 끝
+
+- 잠들기 30분 전부터 타오르는 양피지에 숨을 불어 불을 끌 수 있습니다. 숨의 세기만 쓰고 아무것도 녹음하지 않습니다.
+- 불을 끄고 남은 조각은 모아 둡니다. 원할 때 조각을 뒤집어 뒷면에 한 줄을 적을 수 있습니다.
+
+#### 재로 남는 하루
+
+- 지나간 시간을 돌아보며 한 줄 회고를 남기고, 무엇에 썼는지 두 축 위에 점으로 나눕니다.
+- 회고는 주제별 항아리에 쌓이고, 회고 책에서 다시 읽을 수 있습니다.
+- 재의 흐름 화면에서는 시간이 어디로 갔는지 분포 그래프와 불씨 달력으로 보여 줍니다.
+- 한 줄 남긴 날은 재로 쌓이고, 남기지 않은 날은 바람에 날아갑니다.
+
+#### 남은 시간
+
+- 아침, 주말, 보름달, 계절, 생일, 2월 29일, 핼리 혜성처럼 박자가 다른 날들이 앞으로 몇 번 남았는지 셉니다. 박자마다 작은 양피지가 다음 한 번까지 탑니다.
+- 부모님, 아이, 친구, 연인처럼 소중한 사람과 함께할 시간을 곡선으로 보고, 함께한 하루를 한 줄씩 남겨 쌓을 수 있습니다.
+
+#### 언제나 눈앞에
+
+- 홈 화면과 잠금화면 위젯, 다이나믹 아일랜드와 잠금화면 실시간 현황에서 남은 시간을 확인합니다.
+- 라이트와 다크 테마, 추천 취침 시각, 보고 싶은 탭만 고르는 설정을 지원합니다.
+
+#### Plus와 Pro
+
+- 타오르는 양피지, 후 불어 끄는 의식, 회고, 되풀이되는 날 세기는 모두 무료입니다. 마감과 직접 세어 둘 시간은 각각 1개까지 무료입니다.
+- Plus는 불타는 자유시간, 양피지와 불꽃 테마, 조각 카드와 포스터, 회고 책 PDF, 한 해의 재 흐름, 마감 무제한, 직접 세어 둘 시간 3개를 엽니다.
+- Pro는 Plus의 모든 기능에 직접 세어 둘 시간 무제한과 앞으로 더해질 Pro 기능을 담습니다.
+- 두 가지 모두 1년 구독과 평생 한 번 구매 중에서 고를 수 있습니다. 구독은 기간이 끝나기 24시간 전까지 해지하지 않으면 자동으로 갱신되며, App Store 계정 설정에서 관리하거나 해지할 수 있습니다.
+- 이용약관(EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
+## English
+
+<details>
+<summary><b>Burning Parchment: Bedtime</b> — Burn the day, keep the ash</summary>
+
+The time you have left today burns away right in front of you.  
+Burning Parchment shows your remaining time as a sheet of parchment on fire instead of a number. It is made for anyone tired of watching their evenings simply disappear.
+
+#### DAY, WEEK, MONTH, YEAR
+
+- From the moment you wake up to bedtime, the parchment slowly burns. See what is left of this week, this month and this year the same way.
+- Add a goal with a deadline and it counts down right alongside.
+
+#### BLOW OUT THE FLAME
+
+- From 30 minutes before bedtime you can blow on the parchment to put the fire out. Only the strength of your breath is used. Nothing is recorded.
+- The piece that is left is kept for you. Flip it over and write a line on its back whenever you like.
+
+#### WHAT REMAINS AS ASH
+
+- Look back with a one-line reflection and place it on a two-axis graph of how the time was spent.
+- Reflections gather in urns you name by topic, and you can read them again in the Reflection Book.
+- Ash Flow shows where your time went with a distribution graph and an ember calendar.
+- Days you write a line about settle as ash. Days you don't blow away on the wind.
+
+#### TIME LEFT
+
+- Count how many mornings, weekends, full moons, seasons, birthdays, February 29ths and even Halley's Comets you have left. Each rhythm gets its own small parchment that burns until the next one.
+- See the time ahead with the people you love, like parents, children, friends or a partner, as a curve, and keep the days you spend together one line at a time.
+
+#### ALWAYS IN SIGHT
+
+- Check the time left from Home Screen and Lock Screen widgets, the Dynamic Island and a Live Activity.
+- Light and dark themes, suggested bedtimes, and only the tabs you want to see.
+
+#### PLUS AND PRO
+
+- The burning parchment, the blow-out ritual, reflections and counting the recurring days are all free, along with one deadline and one time of your own to count.
+- Plus unlocks burning free time, parchment and flame themes, fragment cards and posters, a PDF of your Reflection Book, a year of ash at a glance, unlimited deadlines and up to three times of your own.
+- Pro includes everything in Plus, plus unlimited times of your own and every Pro feature added later.
+- Choose a yearly subscription or a one-time lifetime purchase for either. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period, and can be managed or cancelled in your App Store account settings.
+- Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
+</details>
+
+## 만든 방식
+
+- iOS · Swift · SwiftUI
+- 지원: iPhone, iPad
+- 소개 페이지: https://m1zz.github.io/BurningParchment/
+- App Store: https://apps.apple.com/kr/app/id6758995390
+
+## 개발 노트
+
+<details>
+<summary>이전 README · 개발 기록</summary>
+
+<!-- leeo-readme:old -->
 # 🔥 불타는 양피지 (Burning Parchment)
 ## 취침시간 카운트다운 앱
 
@@ -147,3 +264,10 @@ BurningParchment/
 - [ ] 배경 사운드 (모닥불, 자연소리)
 - [ ] watchOS 컴플리케이션
 - [ ] 트리거 시간 커스터마이징 (9시 외 다른 시간)
+<!-- /leeo-readme:old -->
+
+</details>
+
+---
+
+<p align="center">만든 사람 <a href="https://github.com/M1zz">Leeo</a> · 다른 앱도 보러 오세요</p>

@@ -11,10 +11,15 @@ import LeeoKit
 
 @MainActor
 enum Moments {
+    /// 회고를 남길 때마다 허브로 가는 이벤트. docs/usage-spec.json 의 release.coreAction 과 이름을 맞춘다.
+    static let reflectionSavedEvent = "reflection_saved"
+
     /// 새 회고가 재 항아리에 담겼다 (자동 저장의 첫 저장)
     static func reflectionSaved() {
         LeeoEngagement.shared.registerSignificantEvent()
         BurningFunnel.firstReflection.reach()
+        // 핵심 행동 — 퍼널은 설치당 한 번이라 업데이트한 사람은 새 버전에서 안 잡힌다. 이것은 매번 보낸다.
+        BurningParchmentSpec.analytics.track(reflectionSavedEvent)
         announce(String(localized: "회고를 재 항아리에 담았어요", comment: "VoiceOver announcement after a new reflection is auto-saved"))
     }
 

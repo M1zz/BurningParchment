@@ -268,6 +268,9 @@ struct AshUrnButton: View {
                         .offset(x: 6, y: -2)
                 }
             }
+            // 누르는 자리는 44pt — 머리줄의 다른 단추와 같다.
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
         }
         .accessibilityLabel("재 항아리")
         .accessibilityValue("\(period.title), 재 \(count)톨")

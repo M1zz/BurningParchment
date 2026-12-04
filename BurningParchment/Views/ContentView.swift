@@ -872,12 +872,13 @@ struct ContentView: View {
     }
 
     private var headerIcons: some View {
-        HStack(spacing: 18) {
+        HStack(spacing: 0) {
             if !fragmentManager.fragments.isEmpty {
                 Button(action: { showFragments = true }) {
                     Image(systemName: "square.stack.fill")
                         .scaledFont(size: 17)
                         .foregroundColor(.ember.opacity(headerIconOpacity))
+                    .headerHitArea()
                 }
                 .accessibilityLabel("모은 조각")
                 .accessibilityValue("\(fragmentManager.fragments.count)개")
@@ -890,6 +891,7 @@ struct ContentView: View {
                 Image(systemName: showsOverview ? "rectangle.portrait" : "list.bullet")
                     .scaledFont(size: 18)
                     .foregroundColor(.ember.opacity(headerIconOpacity))
+                    .headerHitArea()
             }
             .accessibilityLabel(showsOverview ? Text("크게 보기") : Text("한눈에 보기"))
             .accessibilityHint("모든 양피지를 한 화면에 늘어놓거나 한 장씩 크게 봅니다")
@@ -902,6 +904,7 @@ struct ContentView: View {
                 Image(systemName: "flag.fill")
                     .scaledFont(size: 18)
                     .foregroundColor(.ember.opacity(headerIconOpacity))
+                    .headerHitArea()
             }
             .accessibilityLabel("데드라인")
             .accessibilityInputLabels([Text("데드라인"), Text("목표")])
@@ -916,11 +919,15 @@ struct ContentView: View {
                 Image(systemName: "gearshape.fill")
                     .scaledFont(size: 20)
                     .foregroundColor(.ember.opacity(headerIconOpacity))
+                    .headerHitArea()
             }
             .accessibilityLabel("시간 설정")
             .accessibilityHint("기상 및 취침 시간 설정")
             .accessibilityInputLabels([Text("설정"), Text("시간 설정")])
         }
+        // 단추마다 누르는 자리를 44pt 로 넓혔다 — 그만큼 늘어난 바깥 여백은 되돌려 보이는 자리는 그대로.
+        .padding(.trailing, -11)
+        .padding(.vertical, -10)
     }
 
     private func title(for period: PeriodType) -> String {
@@ -945,4 +952,11 @@ struct ContentView: View {
         .environmentObject(FragmentManager())
         .environmentObject(NightManager())
         .environmentObject(FreeTimeManager())
+}
+
+private extension View {
+    /// 머리줄 아이콘 단추의 누르는 자리 — 아이콘은 20pt 안팎이라 그대로 두면 손끝으로 누르기 어렵다.
+    func headerHitArea() -> some View {
+        frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+    }
 }

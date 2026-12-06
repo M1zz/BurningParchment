@@ -1,5 +1,182 @@
 # 릴리즈 노트
 
+## 2026.49.1
+
+### 앱스토어 (한국어)
+
+모든 양피지를 목록으로 한눈에 볼 수 있어요
+겹치던 말을 덜어 화면이 깔끔해졌어요
+입김으로 불을 끌 때 더 안정적이에요
+위쪽 단추가 더 잘 눌려요
+
+### App Store (English)
+
+See every parchment at a glance
+Tidier screens with nothing said twice
+Blowing out the flame is more reliable
+Top buttons are easier to tap
+
+### App Store (Japanese)
+
+すべての羊皮紙を一覧でひと目で見られます
+重複した説明を減らして画面がすっきりしました
+息で火を消すときの動作が安定しました
+上部のボタンが押しやすくなりました
+
+### App Store (en-GB)
+
+See every parchment at a glance
+Tidier screens with nothing said twice
+Blowing out the flame is more reliable
+Top buttons are easier to tap
+
+### App Store (Spanish)
+
+Todos los pergaminos de un vistazo
+Pantallas más limpias, sin repeticiones
+Apagar la llama soplando es más fiable
+Botones superiores más fáciles de tocar
+
+### App Store (German)
+
+Alle Pergamente auf einen Blick
+Aufgeräumtere Ansichten ohne Doppelungen
+Flamme auspusten klappt zuverlässiger
+Obere Tasten lassen sich leichter tippen
+
+### App Store (zh-Hans)
+
+可在列表中一览所有羊皮纸
+去掉重复的说明，界面更清爽
+吹气熄灭火焰更稳定
+顶部按钮更容易点按
+
+### App Store (zh-Hant)
+
+可在列表中一覽所有羊皮紙
+去掉重複的說明，畫面更清爽
+吹氣熄滅火焰更穩定
+頂端按鈕更容易點按
+
+### App Store (Russian)
+
+Все пергаменты сразу, одним списком
+Экраны стали чище, без повторов
+Задувать пламя стало надёжнее
+Кнопки вверху стало легче нажимать
+
+### App Store (French)
+
+Tous les parchemins d’un coup d’œil
+Des écrans plus clairs, sans répétitions
+Souffler la flamme est plus fiable
+Boutons du haut plus faciles à toucher
+
+### App Store (Italian)
+
+Tutte le pergamene a colpo d’occhio
+Schermate più pulite, senza ripetizioni
+Spegnere la fiamma soffiando va meglio
+Pulsanti in alto più facili da toccare
+
+### App Store (pt-BR)
+
+Todos os pergaminhos em uma lista
+Telas mais limpas, sem repetições
+Apagar a chama com um sopro ficou melhor
+Botões do topo mais fáceis de tocar
+
+### App Store (Thai)
+
+ดูกระดาษหนังทั้งหมดได้ในหน้าเดียว
+หน้าจอสะอาดตาขึ้น ไม่มีข้อความซ้ำ
+เป่าดับไฟได้เสถียรขึ้น
+ปุ่มด้านบนแตะง่ายขึ้น
+
+### App Store (Vietnamese)
+
+Xem mọi tấm giấy da trong một danh sách
+Màn hình gọn hơn, không lặp lại
+Thổi tắt lửa ổn định hơn
+Nút phía trên dễ chạm hơn
+
+### App Store (Czech)
+
+Všechny pergameny na jeden pohled
+Přehlednější obrazovky bez opakování
+Sfouknutí plamene funguje spolehlivěji
+Horní tlačítka se lépe mačkají
+
+### App Store (Danish)
+
+Alle pergamenter i ét overblik
+Enklere skærme uden gentagelser
+Det er mere stabilt at puste flammen ud
+Knapperne øverst er lettere at ramme
+
+### App Store (Greek)
+
+Όλες οι περγαμηνές με μια ματιά
+Πιο καθαρές οθόνες, χωρίς επαναλήψεις
+Το σβήσιμο της φλόγας είναι πιο σταθερό
+Τα πάνω κουμπιά πατιούνται πιο εύκολα
+
+### App Store (Finnish)
+
+Kaikki pergamentit yhdellä silmäyksellä
+Selkeämmät näkymät ilman toistoa
+Liekin puhaltaminen toimii varmemmin
+Yläreunan painikkeisiin osuu helpommin
+
+### App Store (Indonesian)
+
+Lihat semua perkamen dalam satu daftar
+Layar lebih rapi, tanpa pengulangan
+Meniup api kini lebih andal
+Tombol atas lebih mudah diketuk
+
+### App Store (Norwegian)
+
+Alle pergamentene på ett blikk
+Ryddigere skjermer uten gjentakelser
+Det er mer stabilt å blåse ut flammen
+Knappene øverst er lettere å treffe
+
+### App Store (Dutch)
+
+Alle perkamenten in één oogopslag
+Rustigere schermen zonder herhalingen
+De vlam uitblazen werkt betrouwbaarder
+Knoppen bovenaan zijn beter te raken
+
+### App Store (Polish)
+
+Wszystkie pergaminy na jednej liście
+Przejrzystsze ekrany, bez powtórzeń
+Zdmuchiwanie płomienia działa pewniej
+Górne przyciski łatwiej nacisnąć
+
+### App Store (Swedish)
+
+Alla pergament i en överblick
+Renare skärmar utan upprepningar
+Att blåsa ut lågan fungerar stabilare
+Knapparna överst är lättare att träffa
+
+### App Store (Turkish)
+
+Tüm parşömenler tek listede
+Daha sade ekranlar, tekrar yok
+Alevi üfleyerek söndürmek daha kararlı
+Üstteki düğmelere dokunmak daha kolay
+
+### App Store (Arabic)
+
+كل الرقاع في قائمة واحدة
+شاشات أوضح دون تكرار
+إطفاء اللهب بالنفخ صار أكثر ثباتًا
+الأزرار العلوية أسهل في اللمس
+
 ## 1.2.8
 
 ### 앱스토어 (한국어)

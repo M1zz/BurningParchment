@@ -45,7 +45,7 @@ extension BurningParchmentSpec {
         .init(id: "life.templates", status: .building,
               title: String(localized: "인생의 시간", comment: "Roadmap item: times of my life templates"),
               detail: String(localized: "부모님, 아이, 친구, 여행, 반려동물과 남은 시간을 곡선으로 보고 내 삶에 맞게 고쳐요.", comment: "Roadmap item detail: times of my life templates")),
-        .init(id: "main.overview", status: .building,
+        .init(id: "main.overview", status: .shipped("2026.49.1"),
               title: String(localized: "모든 양피지 한눈에 보기", comment: "Roadmap item: see every parchment at once"),
               detail: String(localized: "넘기지 않고 오늘, 이번 주, 이번 달, 올해가 얼마나 탔는지 한 화면에서 봐요.", comment: "Roadmap item detail: see every parchment at once")),
         .init(id: "siri-ai", status: .planned,

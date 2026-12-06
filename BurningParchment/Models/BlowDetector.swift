@@ -64,13 +64,17 @@ final class BlowDetector: ObservableObject, @unchecked Sendable {
             try session.setActive(true)
 
             let input = engine.inputNode
-            let format = input.outputFormat(forBus: 0)
+            // 세션을 막 바꾼 뒤의 outputFormat 은 하드웨어와 어긋날 수 있고, 그 형식으로 탭을 걸면
+            // AVAudioEngine 이 ObjC 예외를 던져 앱이 죽는다. 하드웨어 형식만 확인하고 탭 형식은 버스에 맡긴다(nil).
+            let hardware = input.inputFormat(forBus: 0)
             // 입력 장치가 없으면(일부 시뮬레이터 등) 샘플레이트가 0 으로 나온다
-            guard format.sampleRate > 0, format.channelCount > 0 else {
+            guard hardware.sampleRate > 0, hardware.channelCount > 0 else {
                 try? session.setActive(false, options: .notifyOthersOnDeactivation)
                 return .unavailable
             }
-            input.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] buffer, _ in
+            // 전화 · 이어폰 바꿈으로 엔진이 저절로 멈춰도 탭은 남는다. 남은 탭 위에 다시 걸면 죽으므로 먼저 뗀다.
+            input.removeTap(onBus: 0)
+            input.installTap(onBus: 0, bufferSize: 1024, format: nil) { [weak self] buffer, _ in
                 self?.process(buffer)
             }
             engine.prepare()

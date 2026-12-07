@@ -4,6 +4,7 @@
 
 import SwiftUI
 import Combine
+import LeeoKit
 
 // MARK: - Main View
 
@@ -40,6 +41,8 @@ struct BurningParchmentView: View {
     @EnvironmentObject var freeTimeManager: FreeTimeManager
     @EnvironmentObject var storeManager: StoreManager
     @State private var showFreeTimeEditor = false
+    /// 새 짜임: 양피지를 더 크게, 아래는 남은 시간 한 줄만. 게이지 · 시작과 끝 시각 · 퍼센트는 양피지가 이미 말한다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
     /// 초당 30번 가는 불꽃 시계. 이 화면의 상태로 두면 매 프레임 화면 전체(타이머 글 · 게이지 ·
     /// 관리자 읽기)를 다시 계산했다 — 시계를 읽는 그림은 FlameFrame 안에만 둔다.
     @State private var clock = FlameClock()
@@ -84,7 +87,7 @@ struct BurningParchmentView: View {
         GeometryReader { geo in
             let size = geo.size
             let pw = size.width - 48
-            let ph = size.height * 0.48
+            let ph = size.height * (newDesign ? 0.58 : 0.48)
             let ox = (size.width - pw) / 2
             let oy: CGFloat = 8
             let isDayPeriod = bedtimeManager.selectedPeriod == .day
@@ -108,7 +111,7 @@ struct BurningParchmentView: View {
                     extinguishedView(size: size, pw: pw, ph: ph, ox: ox, oy: oy, fragment: blownOut, charred: charred)
                 } else {
                     burningView(size: size, pw: pw, ph: ph, ox: ox, oy: oy, progress: displayProgress, charred: charred)
-                    if isDayPeriod && bedtimeManager.isInBlowOutWindow {
+                    if !newDesign && isDayPeriod && bedtimeManager.isInBlowOutWindow {
                         blowOutHint(pw: pw, ph: ph, ox: ox, oy: oy)
                     }
                 }
@@ -700,7 +703,7 @@ struct BurningParchmentView: View {
                 } else {
                     Text(bedtimeManager.periodLabel)
                         .font(.system(.footnote, design: .serif).weight(.semibold))
-                        .foregroundColor(.ember)
+                        .foregroundColor(newDesign ? .inkMuted : .ember)
 
                     Text(periodValueString)
                         .font(.system(.largeTitle, design: .serif).weight(.light))
@@ -713,6 +716,9 @@ struct BurningParchmentView: View {
                 }
             }
 
+            if newDesign {
+                if bedtimeManager.selectedPeriod == .freeTime { freeTimeStatus }
+            } else {
             // 게이지 바 — 왼쪽부터 사라지는 방향 (trailing 정렬)
             GeometryReader { geo in
                 ZStack(alignment: .trailing) {
@@ -756,6 +762,7 @@ struct BurningParchmentView: View {
                     .animation(reduceMotion ? nil : .snappy, value: Int(remaining * 100))
 
                 if bedtimeManager.selectedPeriod == .freeTime { freeTimeStatus }
+            }
             }
         }
         .padding(.bottom, 28)

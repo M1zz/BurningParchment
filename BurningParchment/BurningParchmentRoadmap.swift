@@ -17,6 +17,8 @@ import LeeoKit
 
 extension BurningParchmentSpec {
     static var roadmap: [LeeoRoadmapItem] {[
+        // 새 화면 짜임 미리 써 보기 — 스위치를 켠 사람에게만 보인다. 모두에게 낼 때 .shipped 로 옮기고 옛 짜임을 지운다.
+        .newDesign(),
         // MARK: 다음에 만들어요
         .init(id: "a11y.largetext", status: .shipped("1.2.1"),
               title: String(localized: "큰 글씨에 맞춘 화면", comment: "Roadmap item: layouts for larger text"),

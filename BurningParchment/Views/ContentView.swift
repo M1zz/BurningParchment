@@ -69,6 +69,9 @@ struct ContentView: View {
     private let swipeTip = SwipePeriodsTip()
     /// 한 장씩 크게 보지 않고 모든 양피지를 한눈에 늘어놓는다
     @AppStorage(MainLayout.storageKey) private var showsOverview = false
+    /// 새 짜임(설정 ▸ 앞으로 만들 기능 ▸ 새 디자인). 불 하나만 크게 두고, 머리 줄의 단추 다섯은 메뉴 하나로,
+    /// 저절로 뜨던 안내와 권하는 띠는 띄우지 않는다. 기본은 꺼짐이고 그때는 지금 화면 그대로다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     /// 머리 줄 아이콘의 불투명도. 대비 증가에서는 흐리게 두지 않는다.
     private var headerIconOpacity: Double { contrast == .increased ? 0.95 : 0.6 }
@@ -164,14 +167,14 @@ struct ContentView: View {
                 }
 
                 VStack(spacing: 0) {
-                    headerBar
+                    if !newDesign { headerBar }
                     // 안내는 한 번에 하나만 — 아침의 재 > 저녁의 한 줄 > 오늘 밤 할 두 가지 > 옆으로 밀기
-                    if !showsOverview, activeGuide == .swipe {
+                    if !newDesign, !showsOverview, activeGuide == .swipe {
                         TipView(swipeTip, arrowEdge: .top)
                             .tipBackground(Color.appBackgroundWarm)
                             .padding(.horizontal, 20)
                     }
-                    tomorrowIntentStrip
+                    if !newDesign { tomorrowIntentStrip }
                     if activeGuide == .firstLoop { firstLoopGuide }
                     if showsOverview {
                         ParchmentOverview(periods: pages, title: title(for:)) { period in
@@ -199,8 +202,8 @@ struct ContentView: View {
                             .environmentObject(bedtimeManager)
                             .environmentObject(nightManager)
                     }
-                    blowOutPrompt
-                    AshMorningBanner(covered: isParchmentCovered, showing: $ashBannerShowing) { openReflections(withInput: false) }
+                    if newDesign { quietBlowOutButton } else { blowOutPrompt }
+                    AshMorningBanner(covered: isParchmentCovered, showing: $ashBannerShowing, quiet: newDesign) { openReflections(withInput: false) }
                         .environmentObject(reflectionManager)
                     reflectionNudgeBanner
                     if showsOverview { Spacer().frame(height: 16) } else { pageIndicator }
@@ -232,7 +235,17 @@ struct ContentView: View {
                         }
                     }
             )
-            .toolbar(.hidden, for: .navigationBar)
+            .toolbar(newDesign ? .visible : .hidden, for: .navigationBar)
+            .toolbarBackground(.hidden, for: .navigationBar)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                if newDesign {
+                    ToolbarItem(placement: .principal) {
+                        headerTitle(font: .system(.headline, design: .serif), color: .ink)
+                    }
+                    ToolbarItem(placement: .topBarTrailing) { moreMenu }
+                }
+            }
             .navigationDestination(isPresented: $showReflections) {
                 ReflectionUrnView(autoOpenInput: autoOpenReflectionInput)
                     .environmentObject(reflectionManager)
@@ -421,7 +434,8 @@ struct ContentView: View {
     }
 
     private var wantsFirstLoopGuide: Bool {
-        !firstLoopDismissed
+        !newDesign
+            && !firstLoopDismissed
             && bedtimeManager.selectedPeriod == .day
             && bedtimeManager.isCountdownActive
             && FirstLoopGuide.isNeeded(everWrote: !reflectionManager.reflections.isEmpty,
@@ -579,6 +593,74 @@ struct ContentView: View {
         }
     }
 
+    // MARK: - 새 짜임: 단추 하나, 메뉴 하나
+
+    /// 아침 확인을 닫아 두었고 아직 답하지 않은 어젯밤이 있는가 — 다시 여는 길을 내 준다.
+    private var canReopenMorning: Bool {
+        guard NightManager.isEnabled, bedtimeManager.isCountdownActive, let last = bedtimeManager.lastNight else { return false }
+        return morningAutoShownBedtime == last.start.timeIntervalSince1970 && nightManager.isPending(last)
+    }
+
+    /// 새 짜임에서 화면에 서는 단추는 이것 하나다. 끌 수 있는 때(취침 30분 전부터, 또는 밤사이 내일의 양피지가 탈 때)에만 선다.
+    /// "어젯밤은 어땠나요?" 는 메뉴로 옮겼고, "불을 껐어요" 줄은 꺼진 양피지가 이미 말하므로 두지 않는다.
+    @ViewBuilder
+    private var quietBlowOutButton: some View {
+        if bedtimeManager.selectedPeriod == .day, !showsOverview,
+           isTomorrowBurning
+            || (bedtimeManager.isInBlowOutWindow && !(bedtimeManager.isCountdownActive && tonightFragment != nil)) {
+            Button { showBlowOut = true } label: {
+                Label("후 불어서 불 끄기", systemImage: "wind")
+                    .foregroundStyle(Color.onEmber)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .tint(.ember)
+            .padding(.bottom, 8)
+            .accessibilityHint(isTomorrowBurning ? Text("내일의 양피지에 붙은 불을 끕니다")
+                                                 : Text("오늘 하루의 불을 끄고 남은 조각을 모아둡니다"))
+        }
+    }
+
+    /// 머리 줄에 늘어서 있던 단추 다섯(모은 조각 · 한눈에 보기 · 재 항아리 · 데드라인 · 설정)을 담는다.
+    private var moreMenu: some View {
+        Menu {
+            Button { openReflections(withInput: false) } label: {
+                Label("재 항아리", systemImage: "archivebox")
+            }
+            if !fragmentManager.fragments.isEmpty {
+                Button { showFragments = true } label: {
+                    Label("모은 조각", systemImage: "square.stack")
+                }
+            }
+            Button { showDeadlines = true } label: {
+                Label("데드라인", systemImage: "flag")
+            }
+            if canReopenMorning {
+                Button {
+                    if let last = bedtimeManager.lastNight { morningCheckIn = MorningCheckIn(night: last, step: .ask) }
+                } label: {
+                    Label("어젯밤은 어땠나요?", systemImage: "sunrise")
+                }
+            }
+            Divider()
+            Button {
+                withAnimation(.easeInOut(duration: 0.2)) { showsOverview.toggle() }
+            } label: {
+                if showsOverview {
+                    Label("크게 보기", systemImage: "rectangle.portrait")
+                } else {
+                    Label("한눈에 보기", systemImage: "list.bullet")
+                }
+            }
+            Button { showSettings = true } label: {
+                Label("설정", systemImage: "gearshape")
+            }
+        } label: {
+            Label("더 보기", systemImage: "ellipsis")
+        }
+        .tint(.ink)
+    }
+
     private var blowOutButton: some View {
         Button { showBlowOut = true } label: {
             HStack(spacing: 10) {
@@ -659,7 +741,9 @@ struct ContentView: View {
     }
 
     private func evaluateReflectionNudge() {
-        guard !nudgeEvaluatedThisSession,
+        // 새 짜임은 회고를 권하는 띠를 띄우지 않는다. 쓰고 싶으면 재 항아리에서 쓴다.
+        guard !newDesign,
+              !nudgeEvaluatedThisSession,
               !showReflectionNudge,
               !ashBannerShowing,
               shouldShowReflectionNudge else { return }
@@ -831,11 +915,11 @@ struct ContentView: View {
                 // 아주 큰 글씨: 제목이 아이콘 줄에 밀려 잘리지 않도록 아이콘을 위, 제목을 아래로 둔다
                 VStack(alignment: .leading, spacing: 8) {
                     HStack { Spacer(); headerIcons }
-                    headerTitle
+                    headerTitle()
                 }
             } else {
                 HStack(alignment: .top) {
-                    headerTitle
+                    headerTitle()
                     Spacer()
                     headerIcons.padding(.top, 10)
                 }
@@ -846,11 +930,12 @@ struct ContentView: View {
         .padding(.bottom, 4)
     }
 
-    private var headerTitle: some View {
+    /// 지금 보는 기간의 이름. 지금 화면은 큰 제목(34pt), 새 짜임은 내비게이션 막대 가운데의 작은 제목이다.
+    private func headerTitle(font: Font = .system(.largeTitle, design: .serif).weight(.bold),
+                             color: Color = .ember.opacity(0.9)) -> some View {
         Text(showsOverview ? String(localized: "한눈에") : title(for: bedtimeManager.selectedPeriod))
-            // 큰 제목 스타일(34pt) — 글자 크기 설정을 따른다
-            .font(.system(.largeTitle, design: .serif).weight(.bold))
-            .foregroundColor(.ember.opacity(0.9))
+            .font(font)
+            .foregroundColor(color)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: bedtimeManager.selectedPeriod)
             .accessibilityAddTraits(.isHeader)
             .accessibilityValue(showsOverview ? Text(verbatim: "") : Text("페이지 \(currentIndex + 1) / \(pages.count)"))

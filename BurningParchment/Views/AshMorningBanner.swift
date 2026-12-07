@@ -56,6 +56,8 @@ struct AshMorningBanner: View {
     let covered: Bool
     /// 지금 떠 있는지 — 메인 화면은 안내를 한 번에 하나만 보이므로 다른 안내를 잠시 접는다
     @Binding var showing: Bool
+    /// 새 짜임: 화면에 띄우지 않는다. 날아간 날을 정리하는 셈만 조용히 한다(재 항아리가 그 날들을 다시 묻지 않게).
+    var quiet = false
     let onOpenUrn: () -> Void
 
     @EnvironmentObject var reflectionManager: ReflectionManager
@@ -159,6 +161,7 @@ struct AshMorningBanner: View {
             // 날아간 날은 정리한 것으로 — 재 항아리가 다시 묻지 않는다
             reflectionManager.sweepAsh(through: end)
         }
+        guard !quiet else { return }
         blow = 0
         withAnimation(reduceMotion ? nil : .easeOut(duration: 0.4)) { shown = m }
         if case .blown = m, !reduceMotion {

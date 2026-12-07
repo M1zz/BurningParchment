@@ -366,3 +366,21 @@ final class AshMorningTests: XCTestCase {
         XCTAssertNil(decide([], swept: day(2026, 11, 7), firstSeen: day(2026, 11, 1), now: now))
     }
 }
+
+/// Siri 로 바꾼 취침 시각이 설정 화면의 바퀴와 같은 칸(시 · 5분 단위)에 떨어지는지.
+final class SetBedtimeSlotTests: XCTestCase {
+    private func at(_ hour: Int, _ minute: Int) -> Date {
+        Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 8, hour: hour, minute: minute))!
+    }
+
+    func testMinutesSnapToFiveMinuteWheel() {
+        XCTAssertTrue(SetBedtimeIntent.slot(of: at(23, 0)) == (23, 0))
+        XCTAssertTrue(SetBedtimeIntent.slot(of: at(22, 32)) == (22, 30))
+        XCTAssertTrue(SetBedtimeIntent.slot(of: at(22, 33)) == (22, 35))
+    }
+
+    func testRoundingPastMidnightWraps() {
+        XCTAssertTrue(SetBedtimeIntent.slot(of: at(23, 58)) == (0, 0))
+        XCTAssertTrue(SetBedtimeIntent.slot(of: at(0, 58)) == (1, 0))
+    }
+}

@@ -3,11 +3,12 @@
 // 밤 9시 이후 취침시간까지 남은 시간을 양피지가 타들어가는 효과로 보여줍니다.
 
 import SwiftUI
+import AppIntents
 import LeeoKit
 
 @main
 struct BurningParchmentApp: App {
-    @StateObject private var bedtimeManager    = BedtimeManager()
+    @StateObject private var bedtimeManager: BedtimeManager
     @StateObject private var deadlineManager   = DeadlineManager()
     @StateObject private var reflectionManager = ReflectionManager()
     @StateObject private var excuseManager     = BedtimeExcuseManager()
@@ -37,6 +38,10 @@ struct BurningParchmentApp: App {
         Self.assertSpecIsReleasable()
         DebugLaunch.applyOverrides()
         #endif
+        // Siri 의 '취침 시각 바꾸기' 가 화면과 같은 매니저를 고치게 한다 (→ BedtimeIntents.swift)
+        let bedtime = BedtimeManager()
+        _bedtimeManager = StateObject(wrappedValue: bedtime)
+        AppDependencyManager.shared.add(dependency: bedtime)
     }
 
     #if DEBUG

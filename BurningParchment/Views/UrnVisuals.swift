@@ -261,7 +261,7 @@ struct AshUrnButton: View {
                 if count > 0 {
                     Text("\(count)")
                         .scaledFont(size: 9, weight: .bold)
-                        .foregroundColor(.white)
+                        .foregroundColor(.onEmber)
                         .padding(.horizontal, 4)
                         .padding(.vertical, 1)
                         .background(Capsule().fill(Color.ember))

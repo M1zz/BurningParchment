@@ -119,23 +119,15 @@ extension Color {
 
     // MARK: 강조 (불씨)
 
-    /// 예전의 `.orange` 자리. 다크에서는 SwiftUI 의 orange 를 그대로 되돌려 주므로
-    /// 기존 화면과 완전히 같다. 라이트에서는 미색 위에서 읽히도록 태운 주황으로 낮춘다.
-    /// 대비 증가에서는 다크는 더 밝게, 라이트는 더 짙게 태운다.
-    static let ember = Color(UIColor { t in
-        let high = t.accessibilityContrast == .high
-        if t.userInterfaceStyle == .dark {
-            return high ? rgb(1.0, 0.72, 0.38) : UIColor(Color.orange).resolvedColor(with: t)
-        }
-        return high ? rgb(0.52, 0.20, 0.02) : rgb(0.678, 0.302, 0.075)
-    })
+    // 글자로 쓰는 색은 에셋(Flame*.colorset)에 네 모양(라이트 · 다크 · 각 대비 증가)으로 둔다.
+    // 미색 · 검정 · 그 위 카드 어디서나 4.5:1, 대비 증가에서 7:1 을 넘는다.
 
-    /// 경고·만료처럼 붉은 강조. (불꽃 그라디언트의 빨강과는 다른 용도다)
-    static let emberDeep = Color(UIColor { t in
-        t.userInterfaceStyle == .dark
-            ? UIColor(Color.red).resolvedColor(with: t)
-            : rgb(0.604, 0.169, 0.078)
-    })
+    /// 불씨 — 앱 색. 글자 · 아이콘 · 선택 테두리. AccentColor 와 같은 값이다.
+    static let ember = Color("FlameEmber")
+
+    /// 그을음 — 경고 · 만료처럼 붉은 강조. 불씨(주황)와 밝기가 같고 색만 다홍이다.
+    /// (불꽃 그라디언트의 빨강과는 다른 용도다)
+    static let emberDeep = Color("FlameScorch")
 
     /// 배경에 깔리는 은은한 불빛. 라이트에서는 알파를 크게 낮춰 둔다 —
     /// 미색 바탕에 주황을 진하게 얹으면 화면이 탁해진다. 호출부의
@@ -155,17 +147,12 @@ extension Color {
 
     /// 강조색 위에 얹는 글자 (선택된 캡슐 안의 글자 등).
     /// 다크에서는 검정이었고, 라이트에서도 태운 주황 위라면 여전히 밝은 쪽이 낫다.
-    static let onEmber = dynamic(
-        light: rgb(0.988, 0.973, 0.945),
-        dark:  rgb(0, 0, 0)
-    )
+    /// 불씨를 꽉 채운 바탕 위의 글자는 흰색 대신 늘 이 색을 쓴다 (다크 불씨 위 흰 글자는 2.6:1 이었다).
+    static let onEmber = Color("FlameOnEmber")
 
-    /// 저장 완료 같은 긍정 신호. 미색 바탕에서는 밝은 초록이 거의 안 보이므로
+    /// 새싹 — 저장 완료 같은 긍정 신호. 미색 바탕에서는 밝은 초록이 거의 안 보이므로
     /// 라이트 쪽을 훨씬 짙게 잡는다.
-    static let successInk = dynamic(
-        light: rgb(0.106, 0.451, 0.216),
-        dark:  rgb(0.30, 0.78, 0.42)
-    )
+    static let successInk = Color("FlameSprout")
 
     /// 떠 있는 요소의 그림자. 라이트에서는 훨씬 옅어야 한다.
     static let appShadow = dynamic(

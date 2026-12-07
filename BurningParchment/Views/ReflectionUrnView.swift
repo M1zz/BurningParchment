@@ -483,12 +483,12 @@ struct ReflectionUrnView: View {
                 Button { showInput = true } label: {
                     Image(systemName: "square.and.pencil")
                         .scaledFont(size: 20, weight: .semibold)
-                        .foregroundColor(.white)
+                        .foregroundColor(.onEmber)
                         .frame(width: 56, height: 56)
                         .background(
                             Circle()
                                 .fill(LinearGradient(
-                                    colors: [Color.ember, Color(red: 0.85, green: 0.40, blue: 0.20)],
+                                    colors: [Color.ember, Color.ember.opacity(0.85)],
                                     startPoint: .topLeading, endPoint: .bottomTrailing
                                 ))
                         )

@@ -43,7 +43,7 @@ private struct ArtBadge: View {
                 Text(verbatim: text).font(.headline.weight(.heavy))
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(Color.onEmber)
         .frame(minWidth: 44, minHeight: 44)
         .padding(.horizontal, symbol == nil && text.count > 1 ? 6 : 0)
         .background(Color.ember, in: Capsule())
@@ -143,7 +143,7 @@ struct FreeTimeArt: View {
         .overlay(alignment: .topTrailing) {
             Image(systemName: "flame.fill")
                 .font(.title2)
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.onEmber)
                 .frame(width: 44, height: 44)
                 .background(Color.ember, in: Circle())
                 .offset(x: 12, y: -12)
@@ -328,7 +328,7 @@ struct PlusAllArt: View {
                         .background(ArtPaper(corner: 14))
                 }
             }
-            Image(systemName: "checkmark.seal.fill").font(.title).foregroundStyle(.green)
+            Image(systemName: "checkmark.seal.fill").font(.title).foregroundStyle(Color.successInk)
         }
         .padding(16)
     }

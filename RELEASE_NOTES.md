@@ -1,5 +1,157 @@
 # 릴리즈 노트
 
+## 2026.50.1
+
+### 앱스토어 (한국어)
+
+Siri에게 취침 시각을 바꿔 달라고 할 수 있어요
+Siri가 다음 마감과 남은 시간을 알려 줘요
+색이 더 또렷해져 글자가 잘 보여요
+
+### App Store (English)
+
+Ask Siri to change your bedtime
+Siri tells you your next deadline
+Clearer colors that are easier to read
+
+### App Store (Japanese)
+
+Siriに頼んで就寝時刻を変更できます
+Siriが次の締め切りと残り時間を教えてくれます
+色のコントラストを上げて見やすくしました
+
+### App Store (en-GB)
+
+Ask Siri to change your bedtime
+Siri tells you your next deadline
+Clearer colours that are easier to read
+
+### App Store (Spanish)
+
+Cambia tu hora de dormir con Siri
+Siri te dice cuál es tu próximo plazo
+Colores más nítidos y fáciles de leer
+
+### App Store (German)
+
+Ändere deine Schlafenszeit mit Siri
+Siri nennt dir deine nächste Deadline
+Klarere Farben für bessere Lesbarkeit
+
+### App Store (zh-Hans)
+
+可以让 Siri 帮你修改就寝时间
+Siri 会告诉你下一个截止日期和剩余时间
+颜色对比更清晰，更易阅读
+
+### App Store (zh-Hant)
+
+可以請 Siri 幫你更改就寢時間
+Siri 會告訴你下一個截止日期和剩餘時間
+顏色對比更清楚，更容易閱讀
+
+### App Store (Russian)
+
+Меняйте время сна с помощью Siri
+Siri подскажет ближайший дедлайн
+Цвета стали чётче и легче читаются
+
+### App Store (French)
+
+Changez l’heure du coucher avec Siri
+Siri vous indique la prochaine échéance
+Des couleurs plus nettes et lisibles
+
+### App Store (Italian)
+
+Cambia l’ora di dormire con Siri
+Siri ti dice la prossima scadenza
+Colori più nitidi e facili da leggere
+
+### App Store (pt-BR)
+
+Mude sua hora de dormir com a Siri
+A Siri informa o seu próximo prazo
+Cores mais nítidas e fáceis de ler
+
+### App Store (Thai)
+
+ขอให้ Siri เปลี่ยนเวลาเข้านอนได้
+Siri บอกกำหนดส่งถัดไปและเวลาที่เหลือ
+สีชัดขึ้นและอ่านง่ายขึ้น
+
+### App Store (Vietnamese)
+
+Nhờ Siri đổi giờ đi ngủ của bạn
+Siri cho biết hạn chót sắp tới
+Màu sắc rõ hơn và dễ đọc hơn
+
+### App Store (Czech)
+
+Požádejte Siri o změnu večerky
+Siri vám řekne nejbližší termín
+Zřetelnější a čitelnější barvy
+
+### App Store (Danish)
+
+Bed Siri om at ændre din sengetid
+Siri fortæller dig din næste frist
+Tydeligere farver, der er nemme at læse
+
+### App Store (Greek)
+
+Αλλάξτε την ώρα ύπνου με το Siri
+Το Siri σάς λέει την επόμενη προθεσμία
+Πιο καθαρά και ευανάγνωστα χρώματα
+
+### App Store (Finnish)
+
+Muuta nukkumaanmenoaikaa Sirillä
+Siri kertoo seuraavan määräajan
+Selkeämmät, helpommin luettavat värit
+
+### App Store (Indonesian)
+
+Minta Siri mengubah waktu tidur Anda
+Siri memberi tahu tenggat berikutnya
+Warna lebih jelas dan mudah dibaca
+
+### App Store (Norwegian)
+
+Be Siri endre leggetiden din
+Siri forteller deg neste frist
+Tydeligere farger som er lettere å lese
+
+### App Store (Dutch)
+
+Vraag Siri om je bedtijd aan te passen
+Siri vertelt je de volgende deadline
+Helderdere, beter leesbare kleuren
+
+### App Store (Polish)
+
+Poproś Siri o zmianę pory snu
+Siri poda Ci najbliższy termin
+Wyraźniejsze, czytelniejsze kolory
+
+### App Store (Swedish)
+
+Be Siri ändra din läggtid
+Siri berättar om din nästa deadline
+Tydligare färger som är lättare att läsa
+
+### App Store (Turkish)
+
+Uyku saatinizi Siri ile değiştirin
+Siri sıradaki teslim tarihinizi söyler
+Daha net ve okunaklı renkler
+
+### App Store (Arabic)
+
+اطلب من Siri تغيير موعد نومك
+Siri يخبرك بموعدك النهائي التالي
+ألوان أوضح وأسهل في القراءة
+
 ## 2026.49.1
 
 ### 앱스토어 (한국어)

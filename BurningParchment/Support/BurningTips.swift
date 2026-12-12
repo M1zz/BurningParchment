@@ -8,13 +8,19 @@
 
 import SwiftUI
 import TipKit
+import LeeoKit
 
 enum BurningTips {
     /// App.init 에서 한 번. 실패해도 팁만 안 뜰 뿐 앱은 그대로다.
     static func configure() {
         #if DEBUG
         // 스크린샷·UI 시험에서는 팁이 화면을 가리지 않게 숨긴다 (-hideTips YES)
-        if UserDefaults.standard.bool(forKey: "hideTips") { Tips.hideAllTipsForTesting() }
+        if UserDefaults.standard.bool(forKey: "hideTips") {
+            Tips.hideAllTipsForTesting()
+            // LeeoKit 의 아래쪽 카드(Siri 문구 · 새 버전)도 화면을 가리고, 그 '닫기' 가 창의 '닫기' 보다 먼저 잡힌다.
+            // 프롬프트 자리를 잡아 두어 시험 동안 뜨지 않게 한다. 본 것으로 치지 않으니 보통 실행에서는 그대로 뜬다.
+            Task { @MainActor in _ = LeeoPromptStage.shared.begin("uitest", .notice) }
+        }
         #endif
         do {
             try Tips.configure([.displayFrequency(.immediate)])

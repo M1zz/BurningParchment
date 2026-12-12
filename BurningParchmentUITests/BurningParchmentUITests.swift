@@ -55,7 +55,8 @@ final class BurningParchmentUITests: XCTestCase {
             app.navigationBars.buttons["추가"].tap()
             XCTAssertTrue(app.staticTexts["시험 제출"].waitForExistence(timeout: 5))
         }
-        app.buttons["닫기"].firstMatch.tap()
+        // 데드라인 창의 닫기 — 화면에 다른 '닫기'(카드 · 팁)가 있어도 이것을 누른다.
+        app.navigationBars["데드라인"].buttons["닫기"].tap()
 
         let settings = app.buttons["시간 설정"]
         XCTAssertTrue(settings.waitForExistence(timeout: 5))

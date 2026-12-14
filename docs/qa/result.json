@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-15",
+  "commit": "39f01af",
+  "verdict": "needs-human",
+  "passed": 5,
+  "failed": 0,
+  "bugs": [
+    {"id": "en-times-plural", "title": "영어 설정에 '1 Times of my life left' 로 수가 맞지 않는 문구", "severity": "low", "locale": "en-US", "test": "QALocale/testTourEnglish (스크린샷 확인)"},
+    {"id": "en-color-name-truncated", "title": "영어 화면과 불꽃의 빛깔 이름 'Burning Pa...' 잘림", "severity": "low", "locale": "en-US", "test": "QALocale/testTourEnglish (스크린샷 확인)"}
+  ],
+  "notChecked": [
+    "데드라인 삭제 결과(자동 시험에서 반영 안 됨, 사람 확인 필요)",
+    "후 불어 불 끄기(마이크, 취침 30분 전)",
+    "홈·잠금화면 위젯, 다이나믹 아일랜드, 실시간 현황",
+    "Plus·Pro 구매·복원·선물 코드",
+    "조각 뒤집어 쓰기, 조각 카드·포스터, 회고 책 PDF, 재의 흐름",
+    "세어 보기·소중한 사람과의 시간",
+    "데드라인 수정, 회고 분류·내일 메모 단계",
+    "버튼 전수 확인",
+    "온보딩",
+    "바깥 링크",
+    "ko·en-US 외 23개 언어"
+  ],
+  "suspects": [
+    {"id": "deadline-delete", "title": "데드라인 상세 ▸ 더 보기 ▸ 삭제를 눌러도 목록에 남음(도구 대기 탓일 수 있음)", "severity": "high", "locale": "ko", "test": "QACoreKO/testDeadlineAddPersistDelete"},
+    {"id": "overview-percent", "title": "한눈에 보기는 지난 비율, 메인은 남은 비율을 표시(라벨 없음)", "severity": "low", "locale": "ko", "test": "QALocale/testTourKorean"},
+    {"id": "deadline-never-idle", "title": "데드라인 창이 열린 동안 앱이 한 번도 쉬지 않음(배터리·발열 확인)", "severity": "low", "locale": "ko", "test": "QACoreKO/testDeadlineAddPersistDelete"}
+  ],
+  "device": "iPhone 16 Plus (실기기, 00008140-001143310113001C)",
+  "locales": ["ko", "en-US"],
+  "failures": []
+}

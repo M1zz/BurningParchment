@@ -82,7 +82,6 @@
 		CC34799D264D16214F1389AF /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 39513228BF7479E3BFEA9B8F /* LeeoKit */; };
 		CCB61A1D23DC688057EFFFC3 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D028387DE4D784C3F7DA93C /* Theme.swift */; };
 		CCBDF2B91CB414AA67F087B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AC700E65FDA28935E4EB72B5 /* Assets.xcassets */; };
-		CE85666F08836E035B7F02C5 /* BurningParchmentUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B44365C6D0FACF40AE2FB20F /* BurningParchmentUITests.swift */; };
 		CF6D6055058226ABC1B35A78 /* AshYearView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA18C9F87D3BC53327719A3C /* AshYearView.swift */; };
 		D3511E9B455D110BD7C11E3D /* LifeTemplates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CE9D82F2386631AD5CBF719 /* LifeTemplates.swift */; };
 		D3D28D4E5AF111DAAFD0915F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36C24016F79235C3EAFE2D5F /* ContentView.swift */; };
@@ -212,7 +211,6 @@
 		B0EFF58C2AEF263382D4B35C /* BlowDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlowDetector.swift; sourceTree = "<group>"; };
 		B1E46A4404E4D469BD9E3474 /* DeadlineWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeadlineWidget.swift; sourceTree = "<group>"; };
 		B246D1C85A72A7898E560054 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
-		B44365C6D0FACF40AE2FB20F /* BurningParchmentUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BurningParchmentUITests.swift; sourceTree = "<group>"; };
 		B7AA94ACC63EBE86DB495270 /* BurningFunnel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BurningFunnel.swift; sourceTree = "<group>"; };
 		B84B5CD9701830C1165EDE4C /* DayReflection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayReflection.swift; sourceTree = "<group>"; };
 		B97BDEF85A2EEB3FF38B5BAE /* LifeCountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeCountView.swift; sourceTree = "<group>"; };
@@ -238,6 +236,18 @@
 		F38200BBE7AF4BD494979324 /* BurningParchmentWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BurningParchmentWidgetsBundle.swift; sourceTree = "<group>"; };
 		F76B2F2388D907622E6AE0F6 /* FlameKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlameKind.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		AE6D412448EE041BFAE3D0E3 /* BurningParchmentUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = BurningParchmentUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		725F59C855EDA8ECB77C14A3 /* Frameworks */ = {
@@ -270,9 +280,9 @@
 		39EC316FADCCDA4DC5875847 = {
 			isa = PBXGroup;
 			children = (
+				AE6D412448EE041BFAE3D0E3 /* BurningParchmentUITests */,
 				6D84BCD1D8610908FFE6398C /* BurningParchment */,
 				F833A8D17D9382E364D430F0 /* BurningParchmentTests */,
-				8E36028345474D26E88C7E12 /* BurningParchmentUITests */,
 				B42985E66001AE4B457D8BDA /* BurningParchmentWidgets */,
 				A30D9E449576A174BEF1D89B /* Config */,
 				BF24919328B731B150CC6B15 /* Products */,
@@ -370,14 +380,6 @@
 			children = (
 			);
 			path = Extensions;
-			sourceTree = "<group>";
-		};
-		8E36028345474D26E88C7E12 /* BurningParchmentUITests */ = {
-			isa = PBXGroup;
-			children = (
-				B44365C6D0FACF40AE2FB20F /* BurningParchmentUITests.swift */,
-			);
-			path = BurningParchmentUITests;
 			sourceTree = "<group>";
 		};
 		9934137934554BDF839CE66F /* Models */ = {
@@ -538,6 +540,9 @@
 			dependencies = (
 				C7ED02B1227ABCDF4FC66CD5 /* PBXTargetDependency */,
 			);
+			fileSystemSynchronizedGroups = (
+				AE6D412448EE041BFAE3D0E3 /* BurningParchmentUITests */,
+			);
 			name = BurningParchmentUITests;
 			packageProductDependencies = (
 			);
@@ -676,7 +681,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CE85666F08836E035B7F02C5 /* BurningParchmentUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1095,7 +1099,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.72.0;
+				minimumVersion = 3.69.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

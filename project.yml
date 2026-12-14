@@ -155,6 +155,7 @@ targets:
     platform: iOS
     sources:
       - path: BurningParchmentUITests
+        type: syncedFolder
     dependencies:
       - target: BurningParchment
     settings:

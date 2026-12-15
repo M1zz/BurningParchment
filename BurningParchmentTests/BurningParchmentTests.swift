@@ -203,20 +203,22 @@ final class MonetizationTests: XCTestCase {
         let config = BurningParchmentSpec.paywall!
         let sold = Set(config.productIDs).union(config.entitlementIDs)
         let gifts = Set(config.gifts.map(\.productID))
-        XCTAssertEqual(gifts, [SM.giftProductID, SM.plusGiftProductID])
+        XCTAssertEqual(gifts, [SM.giftProductID, SM.plusGiftProductID, SM.plusYearlyGiftProductID, SM.proYearlyGiftProductID])
         XCTAssertTrue(sold.isDisjoint(with: gifts))
         XCTAssertTrue(sold.isDisjoint(with: SM.tipProductIDs))
     }
 
-    /// 선물은 판매 중인 평생 상품을 연다. Plus 묶음 열쇠는 "<번들>#<여는 상품>" 이다
-    func testGiftsGrantSoldLifetimeProducts() {
+    /// 평생 선물은 판매 중인 평생 상품을, 1년 선물은 판매 중인 연 구독을 연다. Plus 묶음 열쇠는 "<번들>#<여는 상품>" 이다
+    func testGiftsGrantSoldProducts() {
         let config = BurningParchmentSpec.paywall!
         for gift in config.gifts {
-            XCTAssertTrue(SM.lifetimeProductIDs.contains(gift.grantsProductID), gift.productID)
+            let granted = gift.term == .lifetime ? SM.lifetimeProductIDs : SM.subscriptionProductIDs
+            XCTAssertTrue(granted.contains(gift.grantsProductID), gift.productID)
             XCTAssertTrue(gift.sellsGifts)
         }
+        XCTAssertEqual(config.gifts.map(\.term), [.lifetime, .lifetime, .year, .year])
         XCTAssertEqual(SM.plusGiftPoolKey, "com.burningparchment.app#\(plus)")
-        XCTAssertEqual(config.gifts.last?.poolKey, SM.plusGiftPoolKey)
+        XCTAssertEqual(config.gifts[1].poolKey, SM.plusGiftPoolKey)
     }
 
     // MARK: 한도

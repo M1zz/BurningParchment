@@ -151,6 +151,46 @@
       "productID" : "com.burningparchment.app.tip.large",
       "referenceName" : "Tip Large",
       "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "3.99",
+      "familyShareable" : false,
+      "internalID" : "gift_plus_year",
+      "localizations" : [
+        {
+          "description" : "A gift of 불타는내인생 Plus 1 year for someone else.",
+          "displayName" : "Gift Plus 1 Year",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "다른 사람에게 보내는 불타는내인생 Plus 1년 선물",
+          "displayName" : "Plus 1년 선물",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "com.burningparchment.app.gift.plus.yearly",
+      "referenceName" : "Gift plus.yearly",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "7.99",
+      "familyShareable" : false,
+      "internalID" : "gift_pro_year",
+      "localizations" : [
+        {
+          "description" : "A gift of 불타는내인생 Pro 1 year for someone else.",
+          "displayName" : "Gift Pro 1 Year",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "다른 사람에게 보내는 불타는내인생 Pro 1년 선물",
+          "displayName" : "Pro 1년 선물",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "com.burningparchment.app.gift.pro.yearly",
+      "referenceName" : "Gift pro.yearly",
+      "type" : "Consumable"
     }
   ],
   "settings" : {

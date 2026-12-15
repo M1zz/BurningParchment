@@ -53,6 +53,22 @@ enum BurningParchmentSpec: LeeoAppSpec {
                 sellsGifts: true,
                 tierName: "Plus",
                 poolKey: StoreManager.plusGiftPoolKey
+            ),
+            // 연 구독 선물(Plus · Pro 1년). 받는 사람에게 그 연 구독의 1년 무료가 오퍼 코드로 열린다.
+            LeeoGiftConfig(
+                productID: StoreManager.plusYearlyGiftProductID,
+                grantsProductID: StoreManager.ProductID.plusYearly.rawValue,
+                containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                sellsGifts: true,
+                tierName: "Plus",
+                term: .year
+            ),
+            LeeoGiftConfig(
+                productID: StoreManager.proYearlyGiftProductID,
+                grantsProductID: StoreManager.ProductID.proYearly.rawValue,
+                containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                sellsGifts: true,
+                term: .year
             )],
             // 팁(응원). 아무것도 열지 않는다.
             tipJar: LeeoTipJarConfig(productIDs: StoreManager.tipProductIDs)

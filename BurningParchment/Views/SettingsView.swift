@@ -673,9 +673,16 @@ private struct GiftRow: View {
     /// 선물 엔진이 바뀔 때마다 다시 그리게 하는 눈금
     @State private var tick = 0
 
-    /// 보낼 수 있는 선물, 싼 것(Plus)부터. 상품이 왔거나 이미 보낸 · 준비 중인 결제가 있으면 선다.
+    /// 보낼 수 있는 선물, 싼 것부터: Plus 1년 · 평생, Pro 1년 · 평생. 처음 골라 둔 줄은 맨 끝(Pro 평생)이다.
+    /// 상품이 왔거나 이미 보낸 · 준비 중인 결제가 있으면 선다.
     private var senders: [LeeoGiftStore] {
-        storeManager.gifts.filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }.reversed()
+        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
+        func rank(_ gift: LeeoGiftStore) -> Int {
+            (gift.config.tierName == "Plus" ? 0 : 10) + (terms.firstIndex(of: gift.config.term) ?? 0)
+        }
+        return storeManager.gifts
+            .filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }
+            .sorted { rank($0) < rank($1) }
     }
 
     var body: some View {

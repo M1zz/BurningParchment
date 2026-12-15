@@ -54,6 +54,10 @@ final class StoreManager: ObservableObject {
     nonisolated static let plusGiftProductID = "com.burningparchment.app.gift.plus"
     /// Plus 선물의 오퍼 코드 묶음 열쇠 "<번들>#<여는 상품>". 허브(FeedbackHub `GiftCodePool.tierPools`)가 같은 열쇠로 채운다.
     nonisolated static let plusGiftPoolKey = "com.burningparchment.app#com.burningparchment.app.plus"
+    /// 연 구독 선물(소모성). 받은 사람에게 그 연 구독의 1년 무료가 오퍼 코드로 열린다. 값은 같은 연 구독보다 20% 싸다(2026-12-15 결정).
+    /// 묶음 열쇠는 LeeoKit 이 저절로 "<번들>#<구독 상품 ID>" 로 둔다. ⚠️ 이것도 판매 · 권한 상품에 넣지 않는다.
+    nonisolated static let plusYearlyGiftProductID = "com.burningparchment.app.gift.plus.yearly"
+    nonisolated static let proYearlyGiftProductID = "com.burningparchment.app.gift.pro.yearly"
     /// 팁(응원) 셋, 작은 것부터(소모성). 아무것도 열지 않는다. ⚠️ 이것도 판매 · 권한 상품에 넣지 않는다.
     nonisolated static let tipProductIDs = ["com.burningparchment.app.tip.small",
                                             "com.burningparchment.app.tip.medium",

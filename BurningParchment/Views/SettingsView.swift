@@ -615,7 +615,7 @@ struct SettingsView: View {
 
             // LeeoKit 의 행들(피드백·리뷰·정책 링크·버전)은 Form 용이라 테두리가 없다.
             // 행마다 같은 높이와 위쪽 구분선을 입혀 위의 행들과 맞춘다.
-            LeeoSupportSection<BurningParchmentSpec>()
+            LeeoSupportSection<BurningParchmentSpec>(showFamily: false)
                 .modifier(LeeoRowFit(fontSize: rowFontSize))
         }
     }

@@ -596,6 +596,8 @@ struct SettingsView: View {
             // 같은 개발자가 만든 다른 앱 — 목록과 소개 글은 LeeoKit(LeeoFamilyCatalog)에 있다
             LeeoFamilySettingsRow<BurningParchmentSpec>()
                 .modifier(LeeoRowFit(fontSize: rowFontSize))
+            LeeoShareAppLink<BurningParchmentSpec>()
+                .modifier(LeeoRowFit(fontSize: rowFontSize))
         }
     }
 

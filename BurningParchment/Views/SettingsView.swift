@@ -471,7 +471,7 @@ struct SettingsView: View {
     }
 
     private var proGroup: some View {
-        SettingsGroup(title: String(localized: "요금제와 응원"),
+        SettingsGroup(title: LeeoTipText.planSection,
                       footer: storeManager.hasPlus ? nil
                         : String(localized: "불타는 자유시간, 빛깔과 불꽃 종류, 조각 카드, 회고 책 PDF, 한 해의 재 흐름, 데드라인 무제한을 이용해보세요.")) {
             // 요금제 — 화면으로 넘어간다. 이미 Pro 면 지금 자리를 보러 간다.

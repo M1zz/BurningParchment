@@ -50,6 +50,7 @@ struct FragmentScrapView: View {
             }
             .shadow(color: .appShadow.opacity(0.45), radius: 8, y: 4)
         }
+        .burnPicture()
         .accessibilityHidden(true)
     }
 

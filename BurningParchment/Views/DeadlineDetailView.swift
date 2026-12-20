@@ -39,16 +39,19 @@ struct DeadlineDetailView: View {
                 let oy: CGFloat = 72  // header 아래
 
                 ZStack {
-                    if currentProgress > 0 && currentProgress < 1 {
-                        burnGlow(size: size)
+                    ZStack {
+                        if currentProgress > 0 && currentProgress < 1 {
+                            burnGlow(size: size)
+                        }
+                        particleLayer(items: ashes,  withGlow: false)
+                        parchmentLayer(pw: pw, ph: ph, progress: currentProgress)
+                            .position(x: size.width / 2, y: oy + ph / 2)
+                        if currentProgress > 0.005 && currentProgress < 0.995 {
+                            flameLayer(pw: pw, ph: ph, ox: ox, oy: oy)
+                        }
+                        particleLayer(items: embers, withGlow: true)
                     }
-                    particleLayer(items: ashes,  withGlow: false)
-                    parchmentLayer(pw: pw, ph: ph, progress: currentProgress)
-                        .position(x: size.width / 2, y: oy + ph / 2)
-                    if currentProgress > 0.005 && currentProgress < 0.995 {
-                        flameLayer(pw: pw, ph: ph, ox: ox, oy: oy)
-                    }
-                    particleLayer(items: embers, withGlow: true)
+                    .burnPicture()
 
                     VStack {
                         DeadlineHeader(deadline: deadline).equatable()

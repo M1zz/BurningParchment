@@ -28,6 +28,7 @@ struct CycleParchment: View {
                     }
                 }
             }
+            .burnPicture()
             .overlay(alignment: .bottomLeading) { label(caption(at: timeline.date)) }
         }
         .frame(height: 96)

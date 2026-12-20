@@ -29,7 +29,7 @@ private struct FlameFrame<Content: View>: View {
     var body: some View {
         // 안쪽 Canvas 는 그릴 때 시계를 읽어 의존이 잡히지 않는다 — 여기서 읽어 프레임마다 다시 그리게 한다.
         let _ = clock.phase
-        ZStack { content() }
+        ZStack { content() }.burnPicture()
     }
 }
 
@@ -50,6 +50,7 @@ struct BurningParchmentView: View {
     private var embers: [Ember] { clock.embers }
     private var ashes: [Ash] { clock.ashes }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.parchmentStyle) private var style
     @Environment(\.flameKind) private var flameKind
     @Environment(\.parchmentAnimationPaused) private var animationPaused
@@ -223,13 +224,15 @@ struct BurningParchmentView: View {
                                   fragment: ParchmentFragment, charred: NightRecord? = nil) -> some View {
         let progress = fragment.burnProgress
         return ZStack {
-            parchmentGroup(pw: pw, ph: ph, progress: progress, edgePhase: fragment.edgePhase,
-                           charred: charred?.charredFraction ?? 0)
-                .position(x: size.width / 2, y: oy + ph / 2)
-                .accessibilityHidden(true)
+            ZStack {
+                parchmentGroup(pw: pw, ph: ph, progress: progress, edgePhase: fragment.edgePhase,
+                               charred: charred?.charredFraction ?? 0)
+                    .position(x: size.width / 2, y: oy + ph / 2)
 
-            ashPileCanvas(pw: pw, ph: ph, ox: ox, oy: oy, progress: progress)
-                .accessibilityHidden(true)
+                ashPileCanvas(pw: pw, ph: ph, ox: ox, oy: oy, progress: progress)
+            }
+            .burnPicture()
+            .accessibilityHidden(true)
 
             VStack {
                 Spacer()
@@ -657,7 +660,9 @@ struct BurningParchmentView: View {
             Text("어젯밤 \(Self.durationString(record.charredSeconds)) 늦게 잠들어\n오늘 아침이 그을렸어요")
                 .font(.system(.body, design: .serif))
                 .foregroundColor(Color(red: 0.25, green: 0.15, blue: 0.07).opacity(0.85))
-                .multilineTextAlignment(.leading)
+                // 종이가 끝까지 남는 왼쪽 위에 붙인다. 글 자체는 그 언어의 방향대로.
+                .multilineTextAlignment(layoutDirection == .rightToLeft ? .trailing : .leading)
+                .environment(\.layoutDirection, layoutDirection)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(width: pw - 36, alignment: .leading)
                 .position(x: ox + pw / 2, y: oy + 44)

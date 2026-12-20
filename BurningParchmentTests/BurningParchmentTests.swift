@@ -1,6 +1,7 @@
 // BurningParchmentTests.swift
 // 앱의 핵심 판단(데드라인 진행·회고 분류·처음 온 사람 가르기·퍼널)과 계약(LeeoPreflight)을 지킨다.
 
+import SwiftUI
 import XCTest
 import LeeoKit
 @testable import BurningParchment
@@ -417,5 +418,24 @@ final class PluralTests: XCTestCase {
         }
         XCTAssertEqual(try left(1, "en"), "1 Time of my life left")
         XCTAssertEqual(try left(2, "en"), "2 Times of my life left")
+    }
+}
+
+final class BurnPictureTests: XCTestCase {
+    @MainActor
+    private func image(_ view: some View, _ direction: LayoutDirection) throws -> Data {
+        let renderer = ImageRenderer(content: view.frame(width: 200, height: 220).environment(\.layoutDirection, direction))
+        return try XCTUnwrap(renderer.uiImage?.pngData())
+    }
+
+    /// 오른쪽부터 쓰는 화면에서 도형만 좌우가 뒤집혀 탄 자리와 불꽃이 갈라지지 않는다.
+    @MainActor
+    func testBurntPaperLooksTheSameInRightToLeftLanguages() throws {
+        let shape = DiagonalBurnShape(progress: 0.4, phase: 1).fill(.brown)
+        XCTAssertNotEqual(try image(shape, .rightToLeft), try image(shape, .leftToRight), "도형은 그냥 두면 뒤집힌다")
+        XCTAssertEqual(try image(shape.burnPicture(), .rightToLeft), try image(shape.burnPicture(), .leftToRight))
+
+        let scrap = FragmentScrapView(burnProgress: 0.4, edgePhase: 1)
+        XCTAssertEqual(try image(scrap, .rightToLeft), try image(scrap, .leftToRight))
     }
 }

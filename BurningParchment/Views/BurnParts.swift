@@ -11,6 +11,15 @@ final class FrameSkip {
     func skipThisTick() -> Bool { odd.toggle(); return odd }
 }
 
+extension View {
+    /// 타는 종이는 글이 아니라 그림이라 글 방향을 따르지 않는다 — 어느 언어에서나 오른쪽 아래부터 탄다.
+    /// 아랍어 같은 오른쪽부터 쓰는 화면에서 도형(Shape)은 저절로 좌우가 뒤집히는데 Canvas 로 그린 불꽃은
+    /// 그대로라, 탄 자리와 불꽃이 반대편으로 갈라졌다. 그래서 종이와 불꽃을 한 묶음으로 여기에 태운다.
+    func burnPicture() -> some View {
+        environment(\.layoutDirection, .leftToRight)
+    }
+}
+
 // MARK: - Diagonal Burn Shape
 
 struct DiagonalBurnShape: Shape {

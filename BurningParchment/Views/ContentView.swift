@@ -114,6 +114,7 @@ struct ContentView: View {
             startRadius: 10,
             endRadius: 500
         )
+        .burnPicture()
         .ignoresSafeArea()
     }
 

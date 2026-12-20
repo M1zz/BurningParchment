@@ -62,9 +62,12 @@ struct ParchmentOverview: View {
             Spacer(minLength: 8)
 
             if let progress = info.progress {
-                Text(progress, format: .percent.precision(.fractionLength(0)))
+                // 큰 화면과 같은 말로 — 탄 만큼이 아니라 남은 만큼
+                Text("\(Int((1.0 - progress) * 100))% 남음")
                     .font(.system(.subheadline, design: .serif).weight(.semibold))
                     .foregroundColor(.ember.opacity(0.75))
+                    .lineLimit(1)
+                    .fixedSize()
             }
             Image(systemName: "chevron.forward")
                 .scaledFont(size: 11, weight: .semibold)

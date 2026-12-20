@@ -8,7 +8,7 @@
 //   -parchmentStyle <값>    classic · moonlit · celadon · dusk (@AppStorage 를 그대로 덮는다)
 //   -flameKind <값>         classic · blaze · smolder · sparkler (불꽃의 종류, 마찬가지로 덮는다)
 //   -skipNotifications YES  알림 권한 요청·예약과 실시간 현황을 건너뛴다 (스크린샷용. 새 시뮬레이터에서 멈춤도 막는다)
-//   -demoProgress 0.45      지금 이 비율만큼 탄 하루가 되도록 기상·취침 시각을 맞춘다 (깨어 있는 시간 16시간)
+//   -demoProgress 0.45      7시~23시 하루가 이 비율만큼 탄 때로 하루 시계를 옮긴다 (기상·취침은 설정 화면 스크린샷과 같은 시각)
 //                          ⚠️ 앱 그룹의 기상·취침 설정을 덮어쓴다 — 스크린샷용 시뮬레이터에서만 쓸 것
 //   -demoSchedule 7:00-23:00 기상·취침 시각을 이 값으로 덮는다 (설정 화면 스크린샷용)
 //   -period week|month|year 그 기간 페이지로 연다
@@ -50,15 +50,13 @@ enum DebugLaunch {
         }
         guard let raw = UserDefaults.standard.string(forKey: "demoProgress"),
               let progress = Double(raw) else { return }
-        let awake: TimeInterval = 16 * 3600
-        let wake = Date().addingTimeInterval(-awake * progress)
-        let bed = wake.addingTimeInterval(awake)
-        let cal = Calendar.current
         let sd = UserDefaults(suiteName: "group.com.burningparchment.app")
-        sd?.set(cal.component(.hour, from: wake), forKey: "wakeHour")
-        sd?.set(cal.component(.minute, from: wake), forKey: "wakeMinute")
-        sd?.set(cal.component(.hour, from: bed), forKey: "bedtimeHour")
-        sd?.set(cal.component(.minute, from: bed), forKey: "bedtimeMinute")
+        sd?.set(7, forKey: "wakeHour")
+        sd?.set(0, forKey: "wakeMinute")
+        sd?.set(23, forKey: "bedtimeHour")
+        sd?.set(0, forKey: "bedtimeMinute")
+        let wake = Calendar.current.date(bySettingHour: 7, minute: 0, second: 0, of: Date())!
+        BedtimeManager.clockOffset = wake.addingTimeInterval(16 * 3600 * progress).timeIntervalSinceNow
     }
 
     /// 예시 회고 글(10개)과 조각 문구(9개, 빈 칸 포함) — 스크린샷 화면이 그 언어로만 보이도록 언어마다 따로 쓴다.

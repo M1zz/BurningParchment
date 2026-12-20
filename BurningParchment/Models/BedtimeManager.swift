@@ -523,8 +523,11 @@ class BedtimeManager: ObservableObject {
         timer?.tolerance = 0.1
     }
 
+    /// 스크린샷(-demoProgress)에서만 옮긴다. 늘 0 이다.
+    static var clockOffset: TimeInterval = 0
+
     func recalculate() {
-        let now = Date()
+        let now = Date().addingTimeInterval(Self.clockOffset)
         let cal = Calendar.current
 
         var wakeComps = cal.dateComponents([.year, .month, .day], from: now)

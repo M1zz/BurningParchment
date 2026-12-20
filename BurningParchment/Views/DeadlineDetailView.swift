@@ -6,8 +6,6 @@ import Combine
 
 struct DeadlineDetailView: View {
     let deadline: Deadline
-    @EnvironmentObject var deadlineManager: DeadlineManager
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var phase: Double = 0
@@ -15,8 +13,6 @@ struct DeadlineDetailView: View {
     @State private var ashes:  [Ash]   = []
     @State private var currentProgress: Double
     @State private var currentRemaining: TimeInterval
-    @State private var showDeleteAlert = false
-    @State private var showEdit = false
 
     @AppStorage(LightFlame.storageKey) private var lightFlame = false
     @State private var frameSkip = FrameSkip()
@@ -55,7 +51,7 @@ struct DeadlineDetailView: View {
                     particleLayer(items: embers, withGlow: true)
 
                     VStack {
-                        headerBar
+                        DeadlineHeader(deadline: deadline).equatable()
                         Spacer()
                         infoSection
                     }
@@ -82,64 +78,6 @@ struct DeadlineDetailView: View {
                 }
             }
         }
-        .alert("데드라인 삭제", isPresented: $showDeleteAlert) {
-            Button("삭제", role: .destructive) {
-                deadlineManager.delete(id: deadline.id)
-                dismiss()
-            }
-            Button("취소", role: .cancel) {}
-        } message: {
-            Text("'\(deadline.title)'을(를) 삭제할까요?")
-        }
-        .sheet(isPresented: $showEdit) {
-            DeadlineFormView(editing: deadline)
-                .environmentObject(deadlineManager)
-        }
-    }
-
-    // MARK: - Header
-
-    private var headerBar: some View {
-        HStack {
-            Button { dismiss() } label: {
-                Image(systemName: "xmark")
-                    .scaledFont(size: 15, weight: .medium)
-                    .foregroundColor(.inkMuted.opacity(0.6))
-                    .padding(10)
-                    .background(Circle().fill(Color.ink.opacity(0.07)))
-            }
-            .accessibilityLabel("닫기")
-
-            Spacer()
-
-            VStack(spacing: 2) {
-                Text(deadline.emoji).scaledFont(size: 22)
-                Text(deadline.title)
-                    .scaledFont(size: 15, weight: .semibold, design: .serif)
-                    .foregroundColor(.ember.opacity(0.85))
-                    .lineLimit(1)
-            }
-
-            Spacer()
-
-            Menu {
-                Button { showEdit = true } label: {
-                    Label("수정", systemImage: "pencil")
-                }
-                Button(role: .destructive) { showDeleteAlert = true } label: {
-                    Label("삭제", systemImage: "trash")
-                }
-            } label: {
-                Image(systemName: "ellipsis")
-                    .scaledFont(size: 15, weight: .medium)
-                    .foregroundColor(.inkMuted.opacity(0.6))
-                    .padding(10)
-                    .background(Circle().fill(Color.ink.opacity(0.07)))
-            }
-            .accessibilityLabel("더 보기")
-        }
-        .padding(.horizontal, 16)
-        .padding(.top, 8)
     }
 
     // MARK: - Info Section
@@ -385,6 +323,79 @@ struct DeadlineDetailView: View {
             if ashes[i].opacity <= 0 || ashes[i].pos.y > oy + ph + 50 {
                 ashes[i] = Ash.spawn(on: pts, ox: ox, oy: oy, pw: pw, ph: ph)
             }
+        }
+    }
+}
+
+// MARK: - Header
+
+/// 닫기 · 제목 · 더 보기. 불꽃과 따로 선 뷰다 — 불꽃은 1초에 서른 번 다시 그려지는데,
+/// 메뉴가 그때마다 새로 만들어지면 '수정' · '삭제' 를 눌러도 먹지 않는다.
+private struct DeadlineHeader: View, Equatable {
+    let deadline: Deadline
+    @EnvironmentObject private var deadlineManager: DeadlineManager
+    @Environment(\.dismiss) private var dismiss
+    @State private var showDeleteAlert = false
+    @State private var showEdit = false
+
+    nonisolated static func == (a: Self, b: Self) -> Bool {
+        a.deadline.id == b.deadline.id && a.deadline.title == b.deadline.title && a.deadline.emoji == b.deadline.emoji
+            && a.deadline.startDate == b.deadline.startDate && a.deadline.targetDate == b.deadline.targetDate
+    }
+
+    var body: some View {
+        HStack {
+            Button { dismiss() } label: {
+                Image(systemName: "xmark")
+                    .scaledFont(size: 15, weight: .medium)
+                    .foregroundColor(.inkMuted.opacity(0.6))
+                    .padding(10)
+                    .background(Circle().fill(Color.ink.opacity(0.07)))
+            }
+            .accessibilityLabel("닫기")
+
+            Spacer()
+
+            VStack(spacing: 2) {
+                Text(deadline.emoji).scaledFont(size: 22)
+                Text(deadline.title)
+                    .scaledFont(size: 15, weight: .semibold, design: .serif)
+                    .foregroundColor(.ember.opacity(0.85))
+                    .lineLimit(1)
+            }
+
+            Spacer()
+
+            Menu {
+                Button { showEdit = true } label: {
+                    Label("수정", systemImage: "pencil")
+                }
+                Button(role: .destructive) { showDeleteAlert = true } label: {
+                    Label("삭제", systemImage: "trash")
+                }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .scaledFont(size: 15, weight: .medium)
+                    .foregroundColor(.inkMuted.opacity(0.6))
+                    .padding(10)
+                    .background(Circle().fill(Color.ink.opacity(0.07)))
+            }
+            .accessibilityLabel("더 보기")
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+        .alert("데드라인 삭제", isPresented: $showDeleteAlert) {
+            Button("삭제", role: .destructive) {
+                deadlineManager.delete(id: deadline.id)
+                dismiss()
+            }
+            Button("취소", role: .cancel) {}
+        } message: {
+            Text("'\(deadline.title)'을(를) 삭제할까요?")
+        }
+        .sheet(isPresented: $showEdit) {
+            DeadlineFormView(editing: deadline)
+                .environmentObject(deadlineManager)
         }
     }
 }

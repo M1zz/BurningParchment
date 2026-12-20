@@ -368,7 +368,7 @@ struct SettingsView: View {
                       footer: String(localized: "빛깔은 종이 색과 불꽃 색을, 불꽃 종류는 어떤 불로 탈지를 정해요. 둘은 따로 고를 수 있어요")) {
             VStack(alignment: .leading, spacing: 10) {
                 subheading(String(localized: "빛깔"))
-                HStack(spacing: 8) {
+                HStack(alignment: .top, spacing: 8) {
                     ForEach(ParchmentStyle.allCases) { style in
                         styleTile(style)
                     }
@@ -448,7 +448,9 @@ struct SettingsView: View {
                 Text(style.label)
                     .scaledFont(size: 11, weight: isSelected ? .semibold : .regular)
                     .foregroundColor(isSelected ? .ember : .inkMuted.opacity(0.7))
-                    .lineLimit(1)
+                    // 긴 이름(Burning Parchment)은 줄이지 않고 두 줄로. 네 칸의 종이 높이는 나란하게 위를 맞춘다
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity)

@@ -386,3 +386,36 @@ final class SetBedtimeSlotTests: XCTestCase {
         XCTAssertTrue(SetBedtimeIntent.slot(of: at(0, 58)) == (1, 0))
     }
 }
+
+/// 지운 데드라인은 앱을 다시 켜도 돌아오지 않는다.
+final class DeadlineDeletionTests: XCTestCase {
+    private let shared = UserDefaults(suiteName: "group.com.burningparchment.app")
+    private var saved: Data?
+
+    override func setUp() { saved = shared?.data(forKey: "shared_deadlines") }
+    override func tearDown() { shared?.set(saved, forKey: "shared_deadlines") }
+
+    func testDeletedDeadlineStaysDeletedAfterRelaunch() {
+        let manager = DeadlineManager()
+        let deadline = Deadline(title: "지울 데드라인", targetDate: Date().addingTimeInterval(86_400))
+        manager.add(deadline)
+        XCTAssertTrue(DeadlineManager().deadlines.contains { $0.id == deadline.id })
+
+        manager.delete(id: deadline.id)
+        XCTAssertFalse(manager.deadlines.contains { $0.id == deadline.id })
+        XCTAssertFalse(DeadlineManager().deadlines.contains { $0.id == deadline.id })
+    }
+}
+
+/// 남은 '인생의 시간' 수가 하나일 때 단수로 읽힌다 (QA: '1 Times of my life left').
+final class PluralTests: XCTestCase {
+    func testOneTimeLeftIsSingular() throws {
+        func left(_ count: Int, _ language: String) throws -> String {
+            let path = try XCTUnwrap(Bundle.main.path(forResource: language, ofType: "lproj"))
+            return String(localized: "인생의 시간 \(count)개 남았어요", bundle: try XCTUnwrap(Bundle(path: path)),
+                          locale: Locale(identifier: language))
+        }
+        XCTAssertEqual(try left(1, "en"), "1 Time of my life left")
+        XCTAssertEqual(try left(2, "en"), "2 Times of my life left")
+    }
+}

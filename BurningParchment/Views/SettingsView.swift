@@ -505,6 +505,9 @@ struct SettingsView: View {
                 .buttonStyle(.plain)
             }
 
+            // 내 회원 카드 — 등급(요금제 · 응원)이 있을 때만 선다.
+            MemberCardRow()
+
             // 개발자 응원하기(팁) — 후원 단계 배지가 줄 안에 선다. 판매 중인 팁이 있어야 선다(문구는 LeeoKit 카탈로그).
             if let tipJar = storeManager.tipJar {
                 LeeoTipJarLink<BurningParchmentSpec>(tipJar: tipJar)
@@ -671,6 +674,30 @@ private struct LeeoRowFit: ViewModifier {
 /// 여는 것은 우리 코드가 아니라 App Store 다(지침 3.1.1).
 /// ⚠️ 선물 엔진은 따로 관찰해야 한다. 상품은 앱이 뜬 뒤에 오는데 `StoreManager` 는 그 변화를 알리지 않는다.
 /// ⚠️ 문구는 LeeoKit 카탈로그(`LeeoGiftText`)에 있다.
+/// 설정 ▸ 내 회원 카드. 등급(요금제 · 응원)이 있을 때만 선다. 문구 · 카드 화면은 LeeoKit 것을 그대로 쓴다.
+private struct MemberCardRow: View {
+    @ObservedObject private var membership = LeeoMembership.shared
+
+    var body: some View {
+        if let grade = membership.grade {
+            SettingsDivider()
+            NavigationLink {
+                LeeoMemberCardView<BurningParchmentSpec>()
+            } label: {
+                SettingsRow(icon: "creditcard.fill", title: LeeoMemberCardText.entry) {
+                    HStack(spacing: 6) {
+                        Text(grade.title)
+                            .scaledFont(size: 14, weight: .semibold)
+                            .foregroundColor(.ember)
+                        SettingsChevron()
+                    }
+                }
+            }
+            .buttonStyle(.plain)
+        }
+    }
+}
+
 private struct GiftRow: View {
     @ObservedObject var storeManager: StoreManager
     @State private var showSupport = false

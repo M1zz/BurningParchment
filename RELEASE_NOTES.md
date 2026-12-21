@@ -1,5 +1,157 @@
 # 릴리즈 노트
 
+## 2026.52.1
+
+### 앱스토어 (한국어)
+
+데드라인 수정과 삭제가 다시 잘 돼요
+오른쪽에서 쓰는 언어의 화면을 바로잡았어요
+더 안정적이고 매끄럽게 다듬었어요
+
+### App Store (English)
+
+Editing and deleting deadlines works again
+Fixed the layout for right-to-left languages
+Smoother and more reliable overall
+
+### App Store (en-GB)
+
+Editing and deleting deadlines works again
+Fixed the layout for right-to-left languages
+Smoother and more reliable overall
+
+### App Store (zh-Hans)
+
+截止日期的编辑和删除恢复正常
+修正了从右向左书写语言的显示
+整体更稳定、更流畅
+
+### App Store (zh-Hant)
+
+截止日期的編輯與刪除恢復正常
+修正了由右至左書寫語言的顯示
+整體更穩定、更流暢
+
+### App Store (Japanese)
+
+締め切りの編集と削除が正しく動くようになりました
+右から左に書く言語の表示を修正しました
+全体の安定性と動きを改善しました
+
+### App Store (Russian)
+
+Изменение и удаление дедлайнов снова работают
+Исправлено отображение для языков с письмом справа налево
+Приложение стало стабильнее и плавнее
+
+### App Store (Spanish)
+
+Editar y borrar plazos vuelve a funcionar
+Corregimos la vista en idiomas de derecha a izquierda
+Más estable y fluida en general
+
+### App Store (German)
+
+Fristen bearbeiten und löschen klappt wieder
+Darstellung für Sprachen von rechts nach links korrigiert
+Insgesamt stabiler und flüssiger
+
+### App Store (French)
+
+Modifier et supprimer une échéance refonctionne
+Affichage corrigé pour les langues de droite à gauche
+Plus stable et plus fluide
+
+### App Store (Italian)
+
+Modificare ed eliminare le scadenze funziona di nuovo
+Corretta la vista per le lingue da destra a sinistra
+Più stabile e fluida in generale
+
+### App Store (pt-BR)
+
+Editar e excluir prazos voltou a funcionar
+Corrigimos a tela em idiomas da direita para a esquerda
+Mais estável e fluido no geral
+
+### App Store (Thai)
+
+แก้ไขและลบเดดไลน์ได้ตามปกติแล้ว
+แก้การแสดงผลสำหรับภาษาที่เขียนจากขวาไปซ้าย
+ทำงานเสถียรและลื่นไหลขึ้น
+
+### App Store (Vietnamese)
+
+Sửa và xóa hạn chót đã hoạt động trở lại
+Sửa hiển thị cho ngôn ngữ viết từ phải sang trái
+Ổn định và mượt mà hơn
+
+### App Store (Czech)
+
+Úpravy a mazání termínů zase fungují
+Opraveno zobrazení pro jazyky psané zprava doleva
+Celkově stabilnější a plynulejší
+
+### App Store (Danish)
+
+Du kan igen redigere og slette deadlines
+Visningen er rettet for sprog fra højre mod venstre
+Generelt mere stabil og smidig
+
+### App Store (Greek)
+
+Η επεξεργασία και η διαγραφή προθεσμιών λειτουργούν ξανά
+Διορθώθηκε η προβολή για γλώσσες από δεξιά προς τα αριστερά
+Πιο σταθερή και ομαλή λειτουργία
+
+### App Store (Finnish)
+
+Määräaikojen muokkaus ja poisto toimivat taas
+Korjattu näkymä oikealta vasemmalle kirjoitettavissa kielissä
+Vakaampi ja sujuvampi kokonaisuus
+
+### App Store (Indonesian)
+
+Mengedit dan menghapus tenggat berfungsi lagi
+Tampilan untuk bahasa kanan-ke-kiri diperbaiki
+Lebih stabil dan lancar
+
+### App Store (Norwegian Bokmål)
+
+Du kan igjen redigere og slette frister
+Visningen er rettet for språk fra høyre mot venstre
+Mer stabil og jevnere i bruk
+
+### App Store (Dutch)
+
+Deadlines bewerken en verwijderen werkt weer
+Weergave voor talen van rechts naar links verbeterd
+Stabieler en soepeler in gebruik
+
+### App Store (Polish)
+
+Edycja i usuwanie terminów znów działają
+Poprawiono widok w językach pisanych od prawej do lewej
+Stabilniejsze i płynniejsze działanie
+
+### App Store (Swedish)
+
+Det går åter att redigera och ta bort deadlines
+Visningen är rättad för språk från höger till vänster
+Stabilare och smidigare överlag
+
+### App Store (Turkish)
+
+Son tarihleri düzenleme ve silme yeniden çalışıyor
+Sağdan sola yazılan dillerde görünüm düzeltildi
+Daha kararlı ve akıcı çalışma
+
+### App Store (Arabic)
+
+تعديل المواعيد النهائية وحذفها يعمل من جديد
+تم تصحيح العرض في اللغات المكتوبة من اليمين إلى اليسار
+أداء أكثر استقرارًا وسلاسة
+
 ## 2026.50.2
 
 ### 앱스토어 (한국어)

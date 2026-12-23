@@ -332,6 +332,42 @@ final class LifeRhythmTests: XCTestCase {
     }
 }
 
+/// 남은 인생 위젯 — 얼마나 탔는지와 남은 해 · 달, 앱이 적은 것을 위젯이 그대로 읽는지.
+final class LifeSpanTests: XCTestCase {
+    private var cal: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "UTC")!
+        c.locale = Locale(identifier: "ko_KR")
+        return c
+    }
+    private func day(_ y: Int, _ m: Int, _ d: Int) -> Date { cal.date(from: DateComponents(year: y, month: m, day: d))! }
+
+    func testBurnsFromBirthToExpectancy() {
+        let span = LifeSpan(birthday: day(1980, 1, 1), expectancy: 80)
+        XCTAssertEqual(span.progress(at: day(1980, 1, 1), calendar: cal), 0)
+        XCTAssertEqual(span.burnedPercent(at: day(2020, 1, 1), calendar: cal), 50)
+        XCTAssertEqual(span.progress(at: day(2060, 1, 1), calendar: cal), 1)
+        XCTAssertEqual(span.progress(at: day(2070, 1, 1), calendar: cal), 1)
+        XCTAssertEqual(LifeSpan(birthday: day(1980, 1, 1), expectancy: 0).progress(at: day(1980, 1, 1), calendar: cal), 1)
+    }
+
+    func testRemainingTextCountsYearsAndMonthsThenDays() {
+        let span = LifeSpan(birthday: day(1980, 1, 1), expectancy: 80)
+        XCTAssertEqual(span.remainingText(at: day(2020, 2, 1), style: .full, calendar: cal), "39년 11개월")
+        XCTAssertEqual(span.remainingText(at: day(2059, 12, 22), style: .full, calendar: cal), "10일")
+    }
+
+    func testWidgetReadsWhatTheAppWrote() throws {
+        let name = "LifeSpanTests"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        XCTAssertEqual(LifeWidgetData.load(from: defaults), LifeWidgetData(span: nil, isPro: false))
+        let data = LifeWidgetData(span: LifeSpan(birthday: day(1990, 5, 10), expectancy: 83), isPro: true)
+        data.save(to: defaults)
+        XCTAssertEqual(LifeWidgetData.load(from: defaults), data)
+    }
+}
+
 final class AshMorningTests: XCTestCase {
     private var cal: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "UTC")!; return c }
     private func day(_ y: Int, _ m: Int, _ d: Int, _ h: Int = 0) -> Date { cal.date(from: DateComponents(year: y, month: m, day: d, hour: h))! }

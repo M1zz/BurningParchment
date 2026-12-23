@@ -19,6 +19,8 @@ enum PaywallReason {
     case deadline, theme, fragmentExport, bookExport, insights, freeTime
     /// 인생의 시간(세어 둔 것)을 더 만들려다 열림
     case count
+    /// 잠긴 남은 인생 위젯을 눌러 열림
+    case lifeWidget
 
     var showcaseID: String {
         switch self {
@@ -29,6 +31,7 @@ enum PaywallReason {
         case .insights:       return "insights"
         case .freeTime:       return "freeTime"
         case .count:          return "count"
+        case .lifeWidget:     return "lifeWidget"
         }
     }
 }
@@ -222,6 +225,8 @@ struct PaywallView: View {
                          detail: String(localized: "부모님, 아이, 여행처럼 세 가지 시간을 함께 세어요"), art: { CountThreeArt() }),
         ]
         let pro = [
+            LeeoShowcase(id: "lifeWidget", title: String(localized: "남은 인생 위젯"),
+                         detail: String(localized: "기대 수명까지 남은 시간을 홈 화면에서 봐요"), systemImage: "hourglass", tint: .ember),
             LeeoShowcase(id: "count", title: String(localized: "인생의 시간 무제한"),
                          detail: String(localized: "세어 보고 싶은 시간을 몇 개든 세어요"), art: { CountUnlimitedArt() }),
             LeeoShowcase(id: "plusAll", title: String(localized: "Plus 기능 전부"),

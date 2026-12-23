@@ -64,6 +64,8 @@ struct BurningParchmentApp: App {
                 // 유료가 되면 축하, 모든 사용자가 한 번은 감사를 받는다 (LeeoKit).
                 .leeoCelebrations(appName: BurningParchmentSpec.displayName)
                 .debugLaunch()
+                // 남은 인생 위젯에 나이와 요금제를 건넨다
+                .lifeWidgetSync()
                 .environmentObject(bedtimeManager)
                 .environmentObject(deadlineManager)
                 .environmentObject(reflectionManager)

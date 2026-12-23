@@ -501,7 +501,8 @@ struct LifeCountPage: View {
     private var cal: Calendar { Calendar.current }
     private var now: Date { Date() }
     private var birthday: Date { Date(timeIntervalSince1970: birthdayStamp) }
-    private var lifeEnd: Date { cal.date(byAdding: .year, value: expectancy, to: birthday) ?? now }
+    private var span: LifeSpan { LifeSpan(birthday: birthday, expectancy: expectancy) }
+    private var lifeEnd: Date { span.end() }
     private var counter: LifeCounter { LifeCounter(birthday: birthday, lifeEnd: lifeEnd) }
 
     var body: some View {
@@ -530,12 +531,7 @@ struct LifeCountPage: View {
         return (c, moment.nextTitle, today)
     }
 
-    private var burnedPercent: Int {
-        let total = lifeEnd.timeIntervalSince(birthday)
-        guard total > 0 else { return 100 }
-        return min(100, max(0, Int((now.timeIntervalSince(birthday) / total * 100).rounded())))
-    }
-
+    private var burnedPercent: Int { span.burnedPercent(at: now) }
 }
 
 /// 세어 둔 것 — 자유시간이나 직접 만든 것. 구간마다 1년에 쓰는 양이 다르다.

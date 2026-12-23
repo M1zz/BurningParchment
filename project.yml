@@ -21,7 +21,7 @@ configFiles:
 packages:
   LeeoKit:
     url: https://github.com/M1zz/LeeoKit.git
-    from: 3.95.0
+    from: 3.96.0
 
 schemes:
   BurningParchment:
@@ -116,6 +116,7 @@ targets:
           - Info.plist
       - path: BurningParchment/Models/BedtimeActivityAttributes.swift
       - path: BurningParchment/Models/Deadline.swift
+      - path: BurningParchment/Models/LifeSpan.swift
       - path: BurningParchment/Models/TimeFormat.swift
       - path: BurningParchment/Views/MiniParchmentView.swift
     info:

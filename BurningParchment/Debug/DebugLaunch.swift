@@ -31,6 +31,7 @@ enum DebugLaunch {
     static var skipNotifications: Bool { UserDefaults.standard.bool(forKey: "skipNotifications") }
 
     /// 매니저들이 만들어지기 전에(App.init) 불러야 한다.
+    @MainActor
     static func applyOverrides() {
         // 스크린샷·UI 시험: 처음 안내와 새 소식을 이미 본 것으로 둔다
         if UserDefaults.standard.bool(forKey: "skipOnboarding") {

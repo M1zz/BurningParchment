@@ -73,6 +73,8 @@ enum LiveActivityMode: String, CaseIterable, Identifiable {
     }
 }
 
+/// 화면이 바로 읽는 값이고 Siri 인텐트도 메인에서 고친다 — 메인 밖에서는 건드리지 않는다.
+@MainActor
 class BedtimeManager: ObservableObject {
     // MARK: - Published Properties
     @Published var bedtimeHour: Int {
@@ -517,7 +519,8 @@ class BedtimeManager: ObservableObject {
         timer?.invalidate()
         recalculate()
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
-            self?.recalculate()
+            // 메인 런루프에 건 타이머라 늘 메인에서 불린다
+            MainActor.assumeIsolated { self?.recalculate() }
         }
         // 1초 단위 표시라 조금 밀려도 보이지 않는다 — 시스템이 깨어나는 때에 묶을 수 있게 둔다
         timer?.tolerance = 0.1

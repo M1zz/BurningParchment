@@ -838,17 +838,17 @@ struct BurningParchmentView: View {
         return HStack(spacing: 10) {
             HStack(spacing: 4) {
                 Image(systemName: burning ? "flame.fill" : "moon.zzz")
-                    .scaledFont(size: 11)
+                    .font(.body)
                 Text(freeTimeStatusText)
-                    .font(.system(.caption, design: .serif))
+                    .font(.system(.body, design: .serif))
             }
-            .foregroundColor(burning ? .ember.opacity(0.85) : .inkMuted.opacity(0.6))
+            .foregroundColor(burning ? .ember : .inkMuted)
 
             Button { showFreeTimeEditor = true } label: {
                 Image(systemName: "slider.horizontal.3")
-                    .scaledFont(size: 12, weight: .medium)
-                    .foregroundColor(.ember.opacity(0.7))
-                    .padding(6)
+                    .font(.body)
+                    .foregroundColor(.ember)
+                    .padding(8)
                     .background(Circle().fill(Color.ember.opacity(0.08)))
             }
             .accessibilityLabel("자유시간 고치기")

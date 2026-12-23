@@ -1,10 +1,50 @@
 // FreeTimeView.swift
-// 불타는 자유시간 (프로) — 소개 카드와 자유시간을 정하는 화면.
+// 불타는 자유시간 (Plus) — 남은 시간 ▸ 자유시간 페이지, 소개 카드, 자유시간을 정하는 화면.
 //
-// 자유시간을 정하고 일주일 셈을 보는 것까지는 누구나 한다. 그 시간만 양피지가 타게 하는 건 프로.
+// 자유시간을 정하고 일주일 셈을 보는 것까지는 누구나 한다. 그 시간만 양피지가 타게 하는 건 Plus.
 // 자기 시간으로 먼저 "일주일에 나만의 시간이 이만큼뿐이구나" 를 보게 하고, 태우는 건 그다음이다.
 
 import SwiftUI
+
+// MARK: - 자유시간 페이지
+
+/// 자유시간을 어디까지 볼지 — 이번 주에 타는 양피지, 또는 평생 몇 시간 남았는지 세어 보기.
+enum FreeTimeScope: String {
+    case week, life
+
+    /// 고른 적이 없으면 이번 주. 다만 평생을 세어 둔 채 요일별 시간은 정하지 않은 사람에게는 보던 화면을 그대로 보인다.
+    static func initial(hasLifeCount: Bool, hasBlocks: Bool) -> FreeTimeScope {
+        hasLifeCount && !hasBlocks ? .life : .week
+    }
+}
+
+struct FreeTimePage<Life: View>: View {
+    let hasLifeCount: Bool
+    @ViewBuilder let life: () -> Life
+    @EnvironmentObject private var freeTimeManager: FreeTimeManager
+    @AppStorage("freeTimeScope") private var chosen: FreeTimeScope?
+
+    private var scope: Binding<FreeTimeScope> {
+        Binding(get: { chosen ?? .initial(hasLifeCount: hasLifeCount, hasBlocks: freeTimeManager.isConfigured) },
+                set: { chosen = $0 })
+    }
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Picker("자유시간", selection: scope) {
+                Text("이번 주").tag(FreeTimeScope.week)
+                Text("평생").tag(FreeTimeScope.life)
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal, 24)
+
+            switch scope.wrappedValue {
+            case .week: BurningParchmentView()
+            case .life: life()
+            }
+        }
+    }
+}
 
 // MARK: - 일주일 셈
 
@@ -160,8 +200,8 @@ struct FreeTimeIntroView: View {
                     .foregroundColor(.ember.opacity(0.9))
 
                 Text("잠자는 시간도, 일하는 시간도 빼고\n정말 나만을 위한 시간만 골라 두세요.\n그 시간이 지나갈 때만 이번 주 양피지가 타요.")
-                    .scaledFont(size: 14, design: .serif)
-                    .foregroundColor(.inkMuted.opacity(0.75))
+                    .font(.system(.body, design: .serif))
+                    .foregroundColor(.inkMuted)
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
                     .fixedSize(horizontal: false, vertical: true)
@@ -178,14 +218,14 @@ struct FreeTimeIntroView: View {
                             showPaywall = true
                         }
                         Button("자유시간 고치기", action: onEdit)
-                            .scaledFont(size: 14, design: .serif)
+                            .font(.system(.body, design: .serif))
                             .foregroundColor(.ember.opacity(0.8))
                     } else {
                         primaryButton(String(localized: "나의 자유시간 정하기"), icon: "plus", action: onEdit)
                         if !storeManager.hasPlus {
                             Text("정해 보고 셈을 보는 건 무료예요. 그 시간만 태우는 건 Plus예요.")
-                                .scaledFont(size: 11)
-                                .foregroundColor(.inkMuted.opacity(0.5))
+                                .font(.body)
+                                .foregroundColor(.inkMuted)
                                 .multilineTextAlignment(.center)
                         }
                     }

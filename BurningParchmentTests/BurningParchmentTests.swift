@@ -332,6 +332,16 @@ final class LifeRhythmTests: XCTestCase {
     }
 }
 
+/// Plus 로 파는 "불타는 자유시간" 은 고르지 않아도 먼저 보인다. 평생만 세던 사람은 보던 화면 그대로다.
+final class FreeTimeScopeTests: XCTestCase {
+    func testWeekComesFirstUnlessOnlyLifeWasCounted() {
+        XCTAssertEqual(FreeTimeScope.initial(hasLifeCount: false, hasBlocks: false), .week)
+        XCTAssertEqual(FreeTimeScope.initial(hasLifeCount: false, hasBlocks: true), .week)
+        XCTAssertEqual(FreeTimeScope.initial(hasLifeCount: true, hasBlocks: true), .week)
+        XCTAssertEqual(FreeTimeScope.initial(hasLifeCount: true, hasBlocks: false), .life)
+    }
+}
+
 /// 남은 인생 위젯 — 얼마나 탔는지와 남은 해 · 달, 앱이 적은 것을 위젯이 그대로 읽는지.
 final class LifeSpanTests: XCTestCase {
     private var cal: Calendar {

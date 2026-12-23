@@ -433,12 +433,14 @@ struct RemainingPage: View {
                 }
                 .id(newDraft)
             } else if selection == RemainingKind.freeTime {
-                if let item = items.first(where: \.isFreeTime) {
-                    CustomCountPage(item: item, selection: $selection)
-                } else {
-                    CountSetupPage(item: .freeTimeTemplate(pastYears: age, remainingYears: remainingLife,
-                                                           weeklyMinutes: freeTimeManager.weeklyMinutes),
-                                   nameEditable: false)
+                FreeTimePage(hasLifeCount: items.contains(where: \.isFreeTime)) {
+                    if let item = items.first(where: \.isFreeTime) {
+                        CustomCountPage(item: item, selection: $selection)
+                    } else {
+                        CountSetupPage(item: .freeTimeTemplate(pastYears: age, remainingYears: remainingLife,
+                                                               weeklyMinutes: freeTimeManager.weeklyMinutes),
+                                       nameEditable: false)
+                    }
                 }
             } else if let moment = LifeMoment(rawValue: selection) {
                 if birthdayStamp == 0 {

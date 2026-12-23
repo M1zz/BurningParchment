@@ -48,7 +48,6 @@ struct ContentView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.colorSchemeContrast) private var contrast
-    @Environment(\.dynamicTypeSize) private var typeSize
     /// 아이폰 듀오를 펴면 재 항아리는 양피지 옆 판에 늘 서 있다. 밀어 넣지 않는다.
     @Environment(\.foldLayout) private var fold
     /// 옆 판의 재 항아리를 회고 입력을 연 채로 다시 세울 때 올린다.
@@ -911,19 +910,17 @@ struct ContentView: View {
 
     // MARK: - Header
     private var headerBar: some View {
-        Group {
-            if typeSize.isAccessibilitySize {
-                // 아주 큰 글씨: 제목이 아이콘 줄에 밀려 잘리지 않도록 아이콘을 위, 제목을 아래로 둔다
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack { Spacer(); headerIcons }
-                    headerTitle()
-                }
-            } else {
-                HStack(alignment: .top) {
-                    headerTitle()
-                    Spacer()
-                    headerIcons.padding(.top, 10)
-                }
+        // 제목이 단추에 밀려 세로로 꺾이지 않게, 한 줄에 다 안 들어가면 단추를 위 · 제목을 아래로 둔다
+        // (화면 확대, 듀오의 한쪽, 큰 글씨, 제목이 긴 언어).
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top) {
+                headerTitle()
+                Spacer()
+                headerIcons.padding(.top, 10)
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                HStack { Spacer(); headerIcons }
+                headerTitle()
             }
         }
         .padding(.horizontal, 24)
@@ -937,6 +934,8 @@ struct ContentView: View {
         Text(showsOverview ? String(localized: "한눈에") : title(for: bedtimeManager.selectedPeriod))
             .font(font)
             .foregroundColor(color)
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: bedtimeManager.selectedPeriod)
             .accessibilityAddTraits(.isHeader)
             .accessibilityValue(showsOverview ? Text(verbatim: "") : Text("페이지 \(currentIndex + 1) / \(pages.count)"))

@@ -29,6 +29,8 @@ struct BurningParchmentApp: App {
         // 계약(BurningParchmentSpec)에 선언한 것을 전부 켠다 —
         // 사용량 기록·분석 싱크·MetricKit 크래시 진단·사용현황 스냅샷, DEBUG 에선 프리플라이트 감사까지.
         LeeoKit.bootstrap(BurningParchmentSpec.self)
+        // 새 디자인이 기본이다. 설정 ▸ 앞으로 만들 기능의 스위치를 끄면 예전 화면으로 돌아가고, 직접 끈 값이 이 기본값보다 먼저다.
+        UserDefaults.standard.register(defaults: [LeeoPreview.key("design.new"): true])
         // 크래시 루프 가드와 원격 스위치. 매니저들(@StateObject)은 body 가 처음 그려질 때 만들어지므로
         // 여기서 정한 세이프 모드가 그 시작 작업에 닿는다.
         AppLaunch.begin()

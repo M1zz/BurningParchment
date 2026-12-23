@@ -13,26 +13,26 @@ class BedtimeExcuseManager: ObservableObject {
 
     // MARK: - Queries
 
-    /// 이번 주(오늘 제외)에 기록된 변명 — 최신순
-    var thisWeekPastExcuses: [BedtimeExcuse] {
-        let cal = Calendar.current
-        let now = Date()
-        return excuses
-            .filter {
-                cal.isDate($0.date, equalTo: now, toGranularity: .weekOfYear)
-                && !cal.isDateInToday($0.date)
-            }
-            .sorted { $0.date > $1.date }
+    func excuse(onNight nightDate: Date) -> BedtimeExcuse? {
+        excuses.first { Calendar.current.isDate($0.date, inSameDayAs: nightDate) }
+    }
+
+    /// 어젯밤을 돌아보며 고른 약속 — 오늘 밤 하루만 간다
+    func promise(forBedtime bedDate: Date) -> String? {
+        guard let lastNight = Calendar.current.date(byAdding: .day, value: -1,
+                                                    to: ParchmentFragment.nightDate(ofBedtime: bedDate)),
+              let promise = excuse(onNight: lastNight)?.nextAction, !promise.isEmpty else { return nil }
+        return promise
     }
 
     // MARK: - Mutations
 
-    /// date 는 그 밤의 날짜 — 아침에 어젯밤 일을 적어도 어젯밤으로 남는다
-    func add(reason: String, nextAction: String, date: Date = Date()) {
-        let r = reason.trimmingCharacters(in: .whitespacesAndNewlines)
-        let n = nextAction.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !r.isEmpty else { return }
-        excuses.insert(BedtimeExcuse(date: date, reason: r, nextAction: n), at: 0)
+    /// 하룻밤에 하나만 남긴다 — 다시 답하면 고쳐 쓴다. nightDate 는 그 밤의 날짜다.
+    func note(_ snag: NightSnag, promise: String = "", onNight nightDate: Date) {
+        excuses.removeAll { Calendar.current.isDate($0.date, inSameDayAs: nightDate) }
+        excuses.insert(BedtimeExcuse(date: nightDate, reason: snag.label,
+                                     nextAction: promise.trimmingCharacters(in: .whitespacesAndNewlines),
+                                     snag: snag), at: 0)
         save()
     }
 

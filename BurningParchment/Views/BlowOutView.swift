@@ -1,6 +1,6 @@
 // BlowOutView.swift
 // 타고 있는 양피지에 "후" 불어 불을 끈다.
-//   취침 30분 전 ~ 취침: 오늘의 양피지 — 남은 조각을 모아 두고, 뒷면은 모은 조각에서 원할 때 적는다
+//   취침 30분 전 ~ 취침: 오늘의 양피지 — 남은 조각을 모아 두고, 이어 붙인 밤에 그날의 조각으로 붙는다
 //   취침 이후:            내일의 양피지 — 끈 자리에서 멈춘다 (그을음은 아침에 확인된 만큼만 남는다)
 
 import SwiftUI
@@ -231,7 +231,7 @@ struct BlowOutView: View {
         if let night {
             nightManager.markExtinguished(in: night, at: now)
         } else if let snap = snapshot {
-            // 뒷면은 비워 둔 채 모아둔다 — 쓰고 싶으면 모은 조각에서 뒤집어 적는다
+            // 조각만 모아둔다 — 그날의 한 줄은 회고가 맡고, 이어 붙인 밤에서 함께 보인다
             fragmentManager.add(ParchmentFragment(
                 bedtimeDate: snap.bedDate,
                 extinguishedAt: now,
@@ -240,6 +240,7 @@ struct BlowOutView: View {
                 edgePhase: snap.edgePhase
             ))
         }
+        if let bedDate = snapshot?.bedDate { bedtimeManager.fireWentOut(bedDate: bedDate) }
         if !reduceMotion { spawnSmoke() }
         withAnimation(.easeOut(duration: 0.4)) { stage = .extinguished }
         Moments.fireBlownOut(keptFragment: night == nil)

@@ -3,7 +3,6 @@
 //
 // - 기간 넘기기: 메인 화면을 좌우로 밀면 오늘 → 이번 주 → 자유시간 → 이번 달 → 올해로 넘어간다.
 //   단추가 없어서 모르는 사람이 많다. 한 번이라도 넘기면 팁은 사라진다.
-// - 조각 뒷면: 모은 조각을 누르면 뒤집어서 뒷면에 한 줄을 적을 수 있다.
 //   뒷면이 빈 조각이 있을 때만 뜬다.
 
 import SwiftUI
@@ -38,14 +37,4 @@ struct SwipePeriodsTip: Tip {
         Text("이번 주, 이번 달, 올해 남은 시간도 같은 양피지로 볼 수 있어요.", comment: "Tip message: swiping shows week, month and year")
     }
     var image: Image? { Image(systemName: "hand.draw") }
-}
-
-struct FragmentBackTip: Tip {
-    var title: Text {
-        Text("조각을 뒤집어 보세요", comment: "Tip title: tap a fragment to flip it")
-    }
-    var message: Text? {
-        Text("조각을 누르면 뒷면에 그날의 한 줄을 적을 수 있어요.", comment: "Tip message: tapping a fragment lets you write on its back")
-    }
-    var image: Image? { Image(systemName: "arrow.triangle.2.circlepath") }
 }

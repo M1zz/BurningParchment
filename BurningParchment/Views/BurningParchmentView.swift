@@ -624,9 +624,18 @@ struct BurningParchmentView: View {
             VStack(spacing: 10) {
                 Spacer()
 
-                Text("내일의 양피지")
+                Text(night.isBurning ? "내일의 양피지가 타고 있어요" : "내일의 양피지")
                     .font(.system(.title3, design: .serif).weight(.medium))
-                    .foregroundColor(.ember.opacity(0.85))
+                    .foregroundColor(.ember)
+
+                // 정한 시각을 얼마나 넘겼는지. 한참 뒤에 열었으면 자다 깬 것일 수 있어 세지 않는다.
+                if night.isBurning, case let over = Date().timeIntervalSince(night.night.start),
+                   over < NightRecord.awakeWindow {
+                    Text(verbatim: "+" + Self.durationString(over))
+                        .font(.system(.largeTitle, design: .serif).weight(.light))
+                        .monospacedDigit()
+                        .foregroundColor(.ember)
+                }
 
                 Group {
                     if night.keptBedtime {

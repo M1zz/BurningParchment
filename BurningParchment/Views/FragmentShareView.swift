@@ -1,7 +1,7 @@
 // FragmentShareView.swift
 // 모은 조각을 이미지로 꺼내 간직한다 (프로).
 //
-// 조각 한 장은 카드로, 모은 조각 전체는 포스터로. 둘 다 ImageRenderer 로 그려 공유 시트에 넘긴다.
+// 조각 한 장은 카드로, 이어 붙인 한 달은 한 장으로. 둘 다 ImageRenderer 로 그려 공유 시트에 넘긴다.
 // 이미지는 화면의 라이트/다크와 상관없이 고른 바탕으로 그린다 — 밖으로 나가는 그림은 늘 같아야 한다.
 
 import SwiftUI
@@ -45,17 +45,21 @@ enum FragmentBackdrop: String, CaseIterable, Identifiable {
 
 struct FragmentCardImage: View {
     let fragment: ParchmentFragment
+    /// 그날의 한 줄. 없으면 불을 끈 때를 적는다.
+    let line: String?
+    /// 이 조각이 붙어 있는 달 — 찢긴 모양과 그을음이 화면의 조각과 같게
+    let sheet: NightSheet
     let backdrop: FragmentBackdrop
 
     static let size = CGSize(width: 360, height: 450)
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            FragmentScrapView(fragment: fragment)
-                .frame(height: 170)
-                .padding(.top, 8)
+            piece
+                .frame(maxWidth: .infinity)
+                .frame(height: 190)
 
-            Text(fragment.isBackWritten ? fragment.phrase : fragment.longCaption)
+            Text(line ?? fragment.longCaption)
                 .font(.system(size: 21, weight: .medium, design: .serif))
                 .foregroundColor(backdrop.ink)
                 .lineSpacing(5)
@@ -82,6 +86,19 @@ struct FragmentCardImage: View {
         .environment(\.colorScheme, backdrop.colorScheme)
     }
 
+    /// 한 달 그림을 크게 그려 이 조각 자리만 남긴다
+    private var piece: some View {
+        let day = Calendar.current.component(.day, from: fragment.nightDate)
+        let width: CGFloat = 960
+        let size = CGSize(width: width, height: width / NightSheetView.aspect(rows: sheet.rows))
+        let c = NightSheetView.center(of: sheet.index(of: day), rows: sheet.rows, in: size)
+        return Color.clear.overlay {
+            NightPieceView(sheet: sheet, day: day)
+                .frame(width: size.width, height: size.height)
+                .offset(x: size.width / 2 - c.x, y: size.height / 2 - c.y)
+        }
+    }
+
     private var brandMark: some View {
         HStack(spacing: 4) {
             Image(systemName: "flame.fill")
@@ -92,99 +109,58 @@ struct FragmentCardImage: View {
     }
 }
 
-// MARK: - 모은 조각 포스터
+// MARK: - 이어 붙인 한 달
 
-struct FragmentPosterImage: View {
-    let fragments: [ParchmentFragment]
+struct NightSheetImage: View {
+    let sheet: NightSheet
     let backdrop: FragmentBackdrop
 
-    /// 포스터에 담는 최대 조각 수 (최근 것부터)
-    static let maxCount = 24
-    static let size = CGSize(width: 360, height: 640)
-
-    private var shown: [ParchmentFragment] { Array(fragments.prefix(Self.maxCount)) }
-
-    private var columnCount: Int { shown.count <= 4 ? 2 : (shown.count <= 12 ? 3 : 4) }
-
-    /// ImageRenderer 는 Lazy 컨테이너를 그리지 못하므로 줄을 직접 나눈다.
-    private var rows: [[ParchmentFragment]] {
-        stride(from: 0, to: shown.count, by: columnCount).map {
-            Array(shown[$0..<min($0 + columnCount, shown.count)])
-        }
-    }
+    static let size = CGSize(width: 360, height: 450)
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text("\(fragments.count)번의 밤을 끄고")
-                    .font(.system(size: 26, weight: .semibold, design: .serif))
-                    .foregroundColor(backdrop.ink)
-                if let range = rangeText {
-                    Text(range)
-                        .font(.system(size: 12, design: .serif))
-                        .foregroundColor(backdrop.ink.opacity(0.55))
-                }
-            }
+        VStack(alignment: .leading, spacing: 0) {
+            Text(TimeFormat.formatter("yMMMM").string(from: sheet.month))
+                .font(.system(size: 26, weight: .semibold, design: .serif))
+                .foregroundColor(backdrop.ink)
+            Text("\(sheet.keptCount)번의 밤을 이어 붙였어요")
+                .font(.system(size: 14, design: .serif))
+                .foregroundColor(backdrop.ink.opacity(0.65))
+                .padding(.top, 6)
 
-            VStack(spacing: 12) {
-                ForEach(rows.indices, id: \.self) { r in
-                    HStack(spacing: 10) {
-                        ForEach(rows[r]) { fragment in
-                            VStack(spacing: 5) {
-                                FragmentScrapView(fragment: fragment)
-                                    .aspectRatio(1.1, contentMode: .fit)
-                                // 뒷면에 적은 한 줄이 있으면 조각 밑에 작게
-                                Text(fragment.isBackWritten ? fragment.phrase : " ")
-                                    .font(.system(size: columnCount >= 4 ? 7 : 9, design: .serif))
-                                    .foregroundColor(backdrop.ink.opacity(0.7))
-                                    .lineLimit(2)
-                                    .multilineTextAlignment(.center)
-                                    .frame(maxWidth: .infinity, minHeight: 22, alignment: .top)
-                            }
-                        }
-                        // 마지막 줄이 덜 차도 조각 크기는 같게
-                        ForEach(0..<(columnCount - rows[r].count), id: \.self) { _ in
-                            Color.clear.frame(maxWidth: .infinity)
-                        }
-                    }
-                }
-            }
+            Spacer(minLength: 12)
+            NightSheetView(sheet: sheet)
+                .aspectRatio(NightSheetView.aspect(rows: sheet.rows), contentMode: .fit)
+                .padding(.horizontal, -14)
+            Spacer(minLength: 12)
 
-            Spacer(minLength: 0)
-
-            HStack {
-                Text("남은 조각을 모아 둡니다")
-                    .font(.system(size: 11, design: .serif))
-                    .foregroundColor(backdrop.ink.opacity(0.5))
-                Spacer()
-                HStack(spacing: 4) {
-                    Image(systemName: "flame.fill")
-                    Text("불타는 내인생")
-                }
-                .font(.system(size: 11, weight: .medium, design: .serif))
-                .foregroundColor(backdrop.accent.opacity(0.85))
+            HStack(spacing: 4) {
+                Image(systemName: "flame.fill")
+                Text("불타는 내인생")
             }
+            .font(.system(size: 11, weight: .medium, design: .serif))
+            .foregroundColor(backdrop.accent.opacity(0.85))
+            .frame(maxWidth: .infinity, alignment: .trailing)
         }
         .padding(28)
         .frame(width: Self.size.width, height: Self.size.height)
         .background(backdrop.background)
         .environment(\.colorScheme, backdrop.colorScheme)
     }
-
-    private var rangeText: String? {
-        guard let newest = fragments.first, let oldest = fragments.last else { return nil }
-        let f = TimeFormat.formatter("yMMMd")
-        if fragments.count == 1 { return f.string(from: newest.bedtimeDate) }
-        return "\(f.string(from: oldest.bedtimeDate)) – \(f.string(from: newest.bedtimeDate))"
-    }
 }
 
 // MARK: - 공유 시트 (미리보기 + 바탕 고르기 + 공유)
 
 struct FragmentShareSheet: View {
-    enum Content {
-        case card(ParchmentFragment)
-        case poster([ParchmentFragment])
+    enum Content: Identifiable {
+        case card(ParchmentFragment, line: String?, sheet: NightSheet)
+        case month(NightSheet)
+
+        var id: String {
+            switch self {
+            case .card(let fragment, _, _): return fragment.id.uuidString
+            case .month(let sheet):      return "\(sheet.month.timeIntervalSinceReferenceDate)"
+            }
+        }
     }
 
     let content: Content
@@ -238,7 +214,7 @@ struct FragmentShareSheet: View {
     private var shareTitle: String {
         switch content {
         case .card:   return String(localized: "조각 카드")
-        case .poster: return String(localized: "조각 포스터")
+        case .month:  return String(localized: "이어 붙인 밤")
         }
     }
 
@@ -260,10 +236,10 @@ struct FragmentShareSheet: View {
     private func render() {
         let view: AnyView
         switch content {
-        case .card(let fragment):
-            view = AnyView(FragmentCardImage(fragment: fragment, backdrop: backdrop))
-        case .poster(let fragments):
-            view = AnyView(FragmentPosterImage(fragments: fragments, backdrop: backdrop))
+        case .card(let fragment, let line, let sheet):
+            view = AnyView(FragmentCardImage(fragment: fragment, line: line, sheet: sheet, backdrop: backdrop))
+        case .month(let sheet):
+            view = AnyView(NightSheetImage(sheet: sheet, backdrop: backdrop))
         }
         let renderer = ImageRenderer(content: view.environment(\.parchmentStyle, style)
                                                    .environment(\.layoutDirection, .ofAppLanguage))

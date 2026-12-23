@@ -66,37 +66,14 @@ struct ParchmentFragment: Codable, Identifiable, Hashable {
 
     /// 새벽 1시 취침이면 달력으로는 다음 날이지만 "그날 밤"은 전날이다.
     /// 취침 시각에서 12시간을 빼면 어느 취침 설정이든 그날 밤의 날짜가 나온다.
-    var nightDate: Date {
-        Calendar.current.startOfDay(for: bedtimeDate.addingTimeInterval(-12 * 3600))
+    var nightDate: Date { Self.nightDate(ofBedtime: bedtimeDate) }
+
+    static func nightDate(ofBedtime bedtime: Date) -> Date {
+        Calendar.current.startOfDay(for: bedtime.addingTimeInterval(-12 * 3600))
     }
 
     var dateString: String {
         let f = TimeFormat.formatter("yMdE")
         return f.string(from: nightDate)
-    }
-}
-
-// MARK: - 글귀
-// 조각에 직접 쓸 말이 떠오르지 않을 때 대신 적어 주는 한 줄.
-
-enum FragmentPhrase {
-    static var all: [String] {
-        [
-            String(localized: "다 타지 않은 하루도 온전한 하루였다"),
-            String(localized: "남은 불씨는 내일의 나에게 맡긴다"),
-            String(localized: "오늘은 여기까지, 충분히 탔다"),
-            String(localized: "모든 걸 태우지 않아도 괜찮아"),
-            String(localized: "오늘의 끝은 내가 정했다"),
-            String(localized: "남겨둔 조각만큼 내일이 기다린다"),
-            String(localized: "잘 타오른 하루, 이제 식힐 시간"),
-            String(localized: "불을 끄는 것도 용기다"),
-            String(localized: "조금 남긴 하루가 더 오래 남는다"),
-            String(localized: "꺼진 불 곁에서 편히 쉬어도 된다"),
-        ]
-    }
-
-    static func random(excluding current: String? = nil) -> String {
-        let pool = all.filter { $0 != current }
-        return pool.randomElement() ?? all[0]
     }
 }

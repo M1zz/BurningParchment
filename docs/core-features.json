@@ -1,0 +1,50 @@
+{
+  "features": [
+    {
+      "id": "put-out-fire",
+      "test": "BurningParchmentTests/TonightFireTests",
+      "title": "후 불거나 위젯에서 불 끄기",
+      "steps": [
+        "취침 30분 전부터 홈 화면 위젯의 '불 끄기' 를 누른다"
+      ],
+      "expect": "위젯이 '불이 꺼졌어요' 로 바뀌고, 앱을 열면 오늘 조각이 붙어 있다"
+    },
+    {
+      "id": "evening-notice",
+      "test": "BurningParchmentTests/NightLoopTests",
+      "title": "취침 전 알림과 아침 질문",
+      "steps": [
+        "취침 시각을 정하고 알림을 켠다",
+        "불을 끄지 않고 잔다"
+      ],
+      "expect": "취침 전에 알림이 오고, 다음 날 아침 언제 잤는지 묻는다"
+    },
+    {
+      "id": "night-calendar",
+      "test": "BurningParchmentTests/NightSheetTests",
+      "title": "불을 끈 밤이 달력에 이어 붙기",
+      "steps": [
+        "불을 끄고 달력을 본다"
+      ],
+      "expect": "불을 끈 날에 조각이 붙고, 놓친 날은 빈칸으로 남는다"
+    },
+    {
+      "id": "deadline",
+      "test": "BurningParchmentTests/DeadlineDeletionTests",
+      "title": "데드라인 저장과 삭제",
+      "steps": [
+        "데드라인을 더하고 지운 뒤 앱을 다시 켠다"
+      ],
+      "expect": "지운 데드라인이 되살아나지 않는다"
+    },
+    {
+      "id": "purchase",
+      "test": "BurningParchmentTests/MonetizationTests",
+      "title": "산 요금제가 그대로 열려 있기",
+      "steps": [
+        "Plus 나 Pro 를 산 계정으로 앱을 연다"
+      ],
+      "expect": "산 기능이 잠기지 않고, 환불된 것만 닫힌다"
+    }
+  ]
+}

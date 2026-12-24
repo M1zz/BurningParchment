@@ -1,5 +1,207 @@
 # 릴리즈 노트
 
+## 2026.52.2
+
+### 앱스토어 (한국어)
+
+위젯과 알림에서 앱을 열지 않고 불을 꺼요
+폰의 움직임으로 잠든 시각을 짐작해 드려요
+불을 끈 밤들이 달력에 이어 붙어요
+잠금 화면에서 취침까지 남은 시간이 보여요
+Pro에서는 남은 인생 위젯도 볼 수 있어요
+
+### App Store (English)
+
+Put out the fire from a widget or notification
+We can estimate when you fell asleep
+Nights you kept now join up on a calendar
+See time until bedtime on your Lock Screen
+Pro adds a Life Left widget
+
+### App Store (en-GB)
+
+Put out the fire from a widget or notification
+We can estimate when you fell asleep
+Nights you kept now join up on a calendar
+See time until bedtime on your Lock Screen
+Pro adds a Life Left widget
+
+### App Store (zh-Hans)
+
+在小组件和通知里就能熄火，不必打开App
+根据手机的移动推测入睡时间
+按时熄火的夜晚会在日历上连成一片
+锁定屏幕上可以看到离就寝还有多久
+Pro 新增余生小组件
+
+### App Store (zh-Hant)
+
+在小工具和通知裡就能熄火，不必打開App
+根據手機的移動推測入睡時間
+準時熄火的夜晚會在日曆上連成一片
+鎖定畫面上可以看到離就寢還有多久
+Pro 新增餘生小工具
+
+### App Store (Japanese)
+
+ウィジェットや通知からそのまま火を消せます
+スマホの動きから眠った時刻を推測します
+火を消した夜がカレンダーでつながります
+ロック画面で就寝までの残り時間が見えます
+Proに残りの人生ウィジェットが加わりました
+
+### App Store (Russian)
+
+Гасите огонь прямо из виджета или уведомления
+Приложение подскажет, когда вы уснули
+Ночи с погашенным огнём видны в календаре
+Время до сна видно на экране блокировки
+В Pro появился виджет «Оставшаяся жизнь»
+
+### App Store (Spanish)
+
+Apaga el fuego desde un widget o una notificación
+Calculamos a qué hora te dormiste
+Tus noches cumplidas se unen en un calendario
+Mira cuánto falta para dormir en la pantalla bloqueada
+Pro incluye el widget Vida restante
+
+### App Store (German)
+
+Feuer direkt im Widget oder in der Mitteilung löschen
+Die App schätzt, wann du eingeschlafen bist
+Geschaffte Nächte fügen sich im Kalender zusammen
+Zeit bis zum Schlafen auf dem Sperrbildschirm
+Neu in Pro: Widget „Verbleibendes Leben“
+
+### App Store (French)
+
+Éteignez le feu depuis un widget ou une notification
+L’app estime l’heure de votre endormissement
+Vos nuits réussies s’assemblent sur un calendrier
+Le temps avant le coucher sur l’écran verrouillé
+Pro ajoute le widget Vie restante
+
+### App Store (Italian)
+
+Spegni il fuoco da un widget o da una notifica
+L’app stima a che ora ti sei addormentato/a
+Le notti riuscite si uniscono in un calendario
+Il tempo che manca al sonno nella schermata di blocco
+Con Pro arriva il widget Vita che resta
+
+### App Store (pt-BR)
+
+Apague o fogo direto do widget ou da notificação
+O app estima a hora em que você dormiu
+Suas noites cumpridas se juntam no calendário
+Veja quanto falta para dormir na Tela Bloqueada
+O Pro ganhou o widget Vida restante
+
+### App Store (Thai)
+
+ดับไฟได้จากวิดเจ็ตหรือการแจ้งเตือน
+ช่วยประเมินเวลาที่คุณหลับ
+คืนที่ดับไฟต่อกันเป็นผืนบนปฏิทิน
+ดูเวลาที่เหลือก่อนนอนบนหน้าจอล็อค
+Pro มีวิดเจ็ตชีวิตที่เหลือ
+
+### App Store (Vietnamese)
+
+Dập lửa ngay từ tiện ích hoặc thông báo
+Ước tính lúc bạn chìm vào giấc ngủ
+Những đêm đã dập lửa nối liền trên lịch
+Xem còn bao lâu đến giờ ngủ trên Màn hình khóa
+Pro có thêm tiện ích Quãng đời còn lại
+
+### App Store (Czech)
+
+Uhaste oheň přímo z widgetu nebo oznámení
+Aplikace odhadne, kdy jste usnuli
+Dodržené noci se spojují v kalendáři
+Čas do spánku vidíte na zamčené obrazovce
+Pro nově nabízí widget Zbývající život
+
+### App Store (Danish)
+
+Sluk ilden fra en widget eller en notifikation
+Appen anslår, hvornår du faldt i søvn
+Dine overholdte nætter samles i en kalender
+Se tiden til sengetid på låseskærmen
+Pro har fået widgetten Livet, der er tilbage
+
+### App Store (Greek)
+
+Σβήσε τη φωτιά από widget ή ειδοποίηση
+Η εφαρμογή εκτιμά πότε κοιμήθηκες
+Οι νύχτες που τήρησες ενώνονται στο ημερολόγιο
+Δες την ώρα ως τον ύπνο στην οθόνη κλειδώματος
+Στο Pro ήρθε το widget Ζωή που απομένει
+
+### App Store (Finnish)
+
+Sammuta tuli suoraan widgetistä tai ilmoituksesta
+Appi arvioi, milloin nukahdit
+Onnistuneet yöt yhdistyvät kalenterissa
+Näe aika nukkumaanmenoon lukitulla näytöllä
+Prossa on uusi Elämää jäljellä -widget
+
+### App Store (Indonesian)
+
+Padamkan api langsung dari widget atau notifikasi
+Aplikasi memperkirakan kapan kamu tertidur
+Malam yang kamu tepati menyatu di kalender
+Lihat sisa waktu tidur di Layar Terkunci
+Pro kini punya widget Sisa hidup
+
+### App Store (Norwegian Bokmål)
+
+Slukk bålet fra en widget eller et varsel
+Appen anslår når du sovnet
+Nettene du klarte, føyes sammen i en kalender
+Se tiden til leggetid på låst skjerm
+Pro har fått widgeten Livet som gjenstår
+
+### App Store (Dutch)
+
+Doof het vuur vanuit een widget of melding
+De app schat wanneer je in slaap viel
+Gelukte nachten vormen samen een kalender
+Zie de tijd tot bedtijd op je toegangsscherm
+Pro heeft nu de widget Resterend leven
+
+### App Store (Polish)
+
+Zgaś ogień prosto z widżetu lub powiadomienia
+Aplikacja oszacuje, kiedy zasnąłeś lub zasnęłaś
+Udane noce łączą się w kalendarzu
+Czas do snu widać na ekranie blokady
+W Pro jest nowy widżet Pozostałe życie
+
+### App Store (Swedish)
+
+Släck elden direkt från en widget eller notis
+Appen uppskattar när du somnade
+Nätterna du klarat fogas ihop i en kalender
+Se tiden till läggdags på låsskärmen
+Pro har fått widgeten Livet som återstår
+
+### App Store (Turkish)
+
+Ateşi widget’tan veya bildirimden söndür
+Uygulama ne zaman uyuduğunu tahmin eder
+Ateşi söndürdüğün geceler takvimde birleşir
+Uykuya kalan süre kilitli ekranda görünür
+Pro’ya Kalan ömür widget’ı eklendi
+
+### App Store (Arabic)
+
+أطفئ النار من الأداة أو الإشعار مباشرة
+يقدّر التطبيق وقت نومك
+تتصل الليالي التي التزمت بها في تقويم واحد
+ترى الوقت المتبقي للنوم على شاشة القفل
+يضيف Pro أداة ما تبقى من العمر
+
 ## 2026.52.1
 
 ### 앱스토어 (한국어)

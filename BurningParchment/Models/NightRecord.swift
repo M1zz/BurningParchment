@@ -27,6 +27,9 @@ struct NightRecord: Codable, Identifiable, Hashable {
     /// 아침에 사용자가 알려 준 잠든 시각
     var reportedSleepAt: Date?
 
+    /// 아침에 이 밤을 물어본 순간
+    var askedAt: Date?
+
     var outcome: Outcome?
     /// 확정된 그을음 — 취침 시각을 넘겨 깨어 있던 시간
     var charredSeconds: TimeInterval
@@ -45,6 +48,8 @@ struct NightRecord: Codable, Identifiable, Hashable {
 
     /// 이 정도 늦은 건 제시간으로 친다
     static let graceSeconds: TimeInterval = 600
+    /// 취침 이후 이만큼까지는 앱을 열면 아직 깨어 있는 것으로 본다. 그 뒤는 자다 깬 것일 수 있다.
+    static let awakeWindow: TimeInterval = 3 * 3600
 
     init(bedtimeDate: Date, wakeDate: Date) {
         self.id = UUID()
@@ -67,30 +72,41 @@ struct NightRecord: Codable, Identifiable, Hashable {
         return min(late, nightLength)
     }
 
-    /// 밤사이 화면에 보이는 타는 정도 — 불을 껐으면 그 자리에서 멈춘다
+    /// 불 끄는 걸 잊고 잠든 밤 — 한참이 지났으면 자고 있는 것으로 보고, 불은 저절로 꺼진 것으로 친다
+    func wentOutAlone(now: Date) -> Bool {
+        extinguishedAt == nil && now.timeIntervalSince(bedtimeDate) >= Self.awakeWindow
+    }
+
+    /// 취침 이후 깨어 있던 흔적이 있는가. 없으면 아침에 제시간에 잠든 쪽으로 먼저 묻는다.
+    var hasAwakeTrace: Bool {
+        suggestedSleepAt.map { lateSeconds(sleptAt: $0) > 0 } ?? false
+    }
+
+    /// 밤사이 화면에 보이는 타는 정도 — 불을 껐으면 그 자리에서, 잠들었으면 마지막으로 깨어 있던 자리에서 멈춘다
     func liveBurnProgress(now: Date) -> Double {
-        let end = min(extinguishedAt ?? now, now)
+        let end = min(extinguishedAt ?? (wentOutAlone(now: now) ? lastAwakeAt ?? bedtimeDate : now), now)
         return min(max(end.timeIntervalSince(bedtimeDate) / nightLength, 0), 1)
     }
 
     /// 아침 질문에 미리 채워 둘 "잠든 것 같은 시각" — 마지막으로 깨어 있던 흔적
     var suggestedSleepAt: Date? {
-        [lastAwakeAt, extinguishedAt].compactMap { $0 }.max()
+        extinguishedAt ?? lastAwakeAt
     }
 
     /// 새벽 1시 취침이면 달력으로는 다음 날이지만 "그날 밤"은 전날이다
     var nightDate: Date {
-        Calendar.current.startOfDay(for: bedtimeDate.addingTimeInterval(-12 * 3600))
+        ParchmentFragment.nightDate(ofBedtime: bedtimeDate)
     }
 }
 
 // MARK: - Manager
 
 final class NightManager: ObservableObject {
-    /// 취침 이후 내일의 양피지로 불이 옮겨붙고 아침에 잠든 시각을 확인하는 흐름 전체의 스위치.
-    /// 아직 비공개 — 꺼 두면 1.1.1 처럼 취침 전 후 불어 끄는 의식만 남는다
-    /// (취침 이후는 하트, 아침에는 식은 조각의 뒷면 쓰기만 권한다).
-    static let isEnabled = false
+    /// 취침 이후 내일의 양피지로 불이 옮겨붙고 아침에 무엇이 걸렸는지 묻는 흐름 전체의 스위치.
+    /// 끄면 취침 전 후 불어 끄는 의식만 남는다 (취침 이후는 하트).
+    static let isEnabled = true
+    /// 이만큼 잇달아 답하지 않으면 저절로 묻지 않는다. 메뉴에서는 언제든 답할 수 있다.
+    private static let patience = 3
 
     @Published private(set) var records: [NightRecord] = []
 
@@ -112,11 +128,24 @@ final class NightManager: ObservableObject {
         record(forBedtime: night.start)?.isResolved != true
     }
 
+    /// 답이 있었던 밤 — 이어 붙인 밤이 그린다
+    var answered: [NightRecord] { records.filter { $0.outcome == .reported || $0.outcome == .health } }
+
+    /// 물어봐도 답하지 않는 사람인가
+    var isTiredOfAsking: Bool {
+        let asked = records.filter { $0.askedAt != nil && $0.isResolved }.prefix(Self.patience)
+        return asked.count == Self.patience && asked.allSatisfy { $0.outcome == .unanswered }
+    }
+
+    func markAsked(_ night: DateInterval, at date: Date = Date()) {
+        update(night) { $0.askedAt = $0.askedAt ?? date }
+    }
+
     // MARK: - 밤사이 기록
 
     /// 취침 이후 앱이 켜져 있다 — 아침 질문의 기본값으로만 쓴다
     func noteAwake(in night: DateInterval, at date: Date = Date()) {
-        guard night.contains(date) else { return }
+        guard night.contains(date), date.timeIntervalSince(night.start) < NightRecord.awakeWindow else { return }
         update(night) { rec in
             guard !rec.isResolved else { return }
             if (rec.lastAwakeAt ?? .distantPast) < date { rec.lastAwakeAt = date }

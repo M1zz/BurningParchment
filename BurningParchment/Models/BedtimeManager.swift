@@ -395,7 +395,8 @@ class BedtimeManager: ObservableObject {
         sd?.set(self.wakeMinute,    forKey: "wakeMinute")
         sd?.synchronize()
 
-        requestNotificationPermission()
+        // 처음 온 사람에게는 안내가 끝난 뒤에 묻는다 — 첫 화면을 권한 창이 덮지 않게
+        if ud.bool(forKey: LaunchAudience.onboardingKey) { requestNotificationPermission() }
         reconnectLiveActivity()
         startMonitoring()
     }
@@ -661,7 +662,7 @@ class BedtimeManager: ObservableObject {
     }
 
     // MARK: - Notifications
-    private func requestNotificationPermission() {
+    func requestNotificationPermission() {
         #if DEBUG
         if DebugLaunch.skipNotifications { return }
         #endif
@@ -674,23 +675,41 @@ class BedtimeManager: ObservableObject {
         if DebugLaunch.skipNotifications { return }
         #endif
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: ["bedtime-1h"])
+        center.removePendingNotificationRequests(withIdentifiers: NightNotice.allIDs)
+        // 앱을 열었으면 지난밤의 알림은 더 볼 것이 없다
+        center.removeDeliveredNotifications(withIdentifiers: NightNotice.allIDs)
         // 원격으로 꺼 두면 예약했던 것도 지운 채로 둔다
         guard BurningFlag.bedtimeReminder.isEnabled else { return }
 
-        let notifDate = bedDate.addingTimeInterval(-3600)
-        guard notifDate > Date() else { return }
+        let notices = NightNotice.plan(
+            bedDate: bedDate, now: Date(),
+            promise: BedtimeExcuseManager().promise(forBedtime: bedDate),
+            lateSeconds: lastNight.flatMap { NightManager().record(forBedtime: $0.start)?.charredSeconds } ?? 0,
+            isOut: UserDefaults.standard.double(forKey: Self.keyFireOut) == bedDate.timeIntervalSince1970)
+        for notice in notices {
+            let content = UNMutableNotificationContent()
+            content.title = notice.title
+            content.body = notice.body
+            content.sound = notice.isQuiet ? nil : .default
+            let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: notice.date)
+            let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
+            center.add(UNNotificationRequest(identifier: notice.id, content: content, trigger: trigger))
+        }
+    }
 
-        let content = UNMutableNotificationContent()
-        content.title = String(localized: "불타는 내인생 🔥")
-        // 수고했다는 인사보다 할 일 하나 — 한 줄 남기기. 30분 전부터는 불도 끌 수 있다.
-        content.body = String(localized: "잠들기 1시간 전이에요. 오늘을 한 줄 남겨 둘까요?")
-        content.sound = .default
+    /// 어젯밤을 답해 오늘의 약속이 바뀌었다
+    func refreshNotices() {
+        guard isCountdownActive else { return }
+        scheduleNotification(bedDate: currentBedDate)
+    }
 
-        let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: notifDate)
-        let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
-        let request = UNNotificationRequest(identifier: "bedtime-1h", content: content, trigger: trigger)
-        center.add(request)
+    private static let keyFireOut = "nightNotice.fireOutBedtime"
+
+    /// 불을 껐다 — 오늘 밤에는 더 부르지 않는다
+    func fireWentOut(bedDate: Date) {
+        UserDefaults.standard.set(bedDate.timeIntervalSince1970, forKey: Self.keyFireOut)
+        UNUserNotificationCenter.current()
+            .removePendingNotificationRequests(withIdentifiers: [NightNotice.blowID, NightNotice.overID])
     }
 
     // MARK: - Live Activity

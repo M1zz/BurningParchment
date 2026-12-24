@@ -38,6 +38,7 @@ struct ContentView: View {
     @State private var showReviewGate  = false
     @State private var eventsAtVisit   = 0
     @State private var morningCheckIn: MorningCheckIn?
+    @State private var keptLastNight = false
     @State private var evaluatingMorning = false
     /// 아침 확인을 저절로 띄운 밤(취침 시각). 하룻밤에 한 번만 띄우고, 그 뒤로는 사용자가 열 때만.
     @AppStorage("morningCheckInAutoShownBedtime") private var morningAutoShownBedtime: Double = 0
@@ -63,13 +64,16 @@ struct ContentView: View {
     @State private var showOnboarding = false
     @State private var showWhatsNew = false
     @State private var greeted = false
+    @State private var onboardsUpdatedUser = false
+    /// 앱을 처음 연 날 (AshMorningBanner 가 적는다)
+    @AppStorage(AshMorning.firstSeenKey) private var firstSeenDay: Double = 0
     @AppStorage(LaunchAudience.onboardingKey) private var hasCompletedOnboarding = false
     @AppStorage(LaunchAudience.whatsNewKey) private var lastSeenWhatsNew = ""
     private let swipeTip = SwipePeriodsTip()
     /// 한 장씩 크게 보지 않고 모든 양피지를 한눈에 늘어놓는다
     @AppStorage(MainLayout.storageKey) private var showsOverview = false
     /// 새 짜임(설정 ▸ 앞으로 만들 기능 ▸ 새 디자인). 불 하나만 크게 두고, 머리 줄의 단추 다섯은 메뉴 하나로,
-    /// 저절로 뜨던 안내와 권하는 띠는 띄우지 않는다. 기본은 꺼짐이고 그때는 지금 화면 그대로다.
+    /// 저절로 뜨던 안내와 권하는 띠는 띄우지 않는다. 기본은 켜짐이고(BurningParchmentApp), 끄면 예전 화면 그대로다.
     @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     /// 머리 줄 아이콘의 불투명도. 대비 증가에서는 흐리게 두지 않는다.
@@ -196,13 +200,17 @@ struct ContentView: View {
                         // 남은 시간 페이지는 양피지 대신 세어 보기 — 자유시간도 그 한 종류다
                         RemainingPage(selection: $remainingKind)
                             .environment(\.parchmentAnimationPaused, isParchmentCovered)
+                    } else if let board = nightBoard {
+                        Button { showFragments = true } label: { board }
+                            .buttonStyle(.plain)
+                            .transition(.opacity)
                     } else {
                         BurningParchmentView()
                             .environment(\.parchmentAnimationPaused, isParchmentCovered)
                             .environmentObject(bedtimeManager)
                             .environmentObject(nightManager)
                     }
-                    if newDesign { quietBlowOutButton } else { blowOutPrompt }
+                    if newDesign { weekStrip; eveningActions } else { blowOutPrompt }
                     AshMorningBanner(covered: isParchmentCovered, showing: $ashBannerShowing, quiet: newDesign) { openReflections(withInput: false) }
                         .environmentObject(reflectionManager)
                     reflectionNudgeBanner
@@ -242,6 +250,14 @@ struct ContentView: View {
                 if newDesign {
                     ToolbarItem(placement: .principal) {
                         headerTitle(font: .system(.headline, design: .serif), color: .ink)
+                            .accessibilityIdentifier("nav.title")
+                    }
+                    // 재 항아리는 매일 저녁 쌓이는 것을 보는 자리라 메뉴에 넣지 않는다. 듀오를 펴면 이미 옆 판에 서 있다.
+                    if !fold.isUnfolded {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            AshUrnButton { openReflections(withInput: false) }
+                                .environmentObject(reflectionManager)
+                        }
                     }
                     ToolbarItem(placement: .topBarTrailing) { moreMenu }
                 }
@@ -272,10 +288,19 @@ struct ContentView: View {
         .sheet(isPresented: $showFragments) {
             FragmentCollectionView()
                 .environmentObject(fragmentManager)
+                .environmentObject(reflectionManager)
+                .environmentObject(bedtimeManager)
+                .environmentObject(nightManager)
+                .environmentObject(excuseManager)
                 .environmentObject(storeManager)
         }
-        .sheet(item: $morningCheckIn) { checkIn in
-            MorningCheckInView(checkIn: checkIn)
+        .sheet(item: $morningCheckIn, onDismiss: {
+            // 제시간에 잠든 밤의 조각이 붙는 것까지 보여 준다
+            if keptLastNight { showFragments = true }
+            keptLastNight = false
+        }) { checkIn in
+            MorningCheckInView(checkIn: checkIn) { keptLastNight = true }
+                .environmentObject(bedtimeManager)
                 .environmentObject(nightManager)
                 .environmentObject(fragmentManager)
                 .environmentObject(excuseManager)
@@ -298,6 +323,7 @@ struct ContentView: View {
                     bedtimeManager.selectedPeriod = .day
                 }
                 nudgeEvaluatedThisSession = false
+                greetByAudience()
                 noteAwakeIfNight()
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
                     evaluateReflectionNudge()
@@ -345,14 +371,14 @@ struct ContentView: View {
         .fullScreenCover(isPresented: $showOnboarding) {
             BurningOnboardingView { skipped in
                 // 처음 안내를 마친 자리 — 설정에서 다시 본 것은 세지 않는다
-                if skipped {
-                    LeeoAnalyticsCenter.track(.custom(name: "onboarding_skipped", parameters: [:]))
-                } else {
-                    LeeoAnalyticsCenter.track(.custom(name: "onboarding_completed", parameters: [:]))
-                }
+                // 업데이트로 본 사람은 이름을 나눠, 처음 온 사람의 비율이 흐려지지 않게 한다
+                let name = (onboardsUpdatedUser ? "onboarding_update_" : "onboarding_") + (skipped ? "skipped" : "completed")
+                LeeoAnalyticsCenter.track(.custom(name: name, parameters: [:]))
                 hasCompletedOnboarding = true
                 showOnboarding = false
+                bedtimeManager.requestNotificationPermission()
             }
+            .environmentObject(bedtimeManager)
             .foldConfined()
         }
         .sheet(isPresented: $showWhatsNew) {
@@ -407,13 +433,17 @@ struct ContentView: View {
                                               hasCompletedOnboarding: hasCompletedOnboarding,
                                               lastSeenWhatsNew: lastSeenWhatsNew)
         switch audience {
-        case .newcomer:
-            // 처음 온 사람에게 "새로워졌어요"는 뜻 모를 말이다 — 본 것으로만 적는다
+        case .returningNeedsOnboarding where showSettings || showDeadlines || showFragments || showBlowOut
+            || showReflections || morningCheckIn != nil:
+            // 다른 화면이 이미 떠 있으면 겹쳐 띄울 수 없다. 다음에 열 때 보여 준다.
+            // 밤이라고 미루지는 않는다 — 잘 때만 여는 사람은 영영 못 본다 (건너뛰기 한 번이면 불을 끌 수 있다)
+            greeted = false
+        case .newcomer, .returningNeedsOnboarding:
+            // 안내와 "새로워졌어요"를 잇달아 띄우지 않는다 — 새 소식은 본 것으로 적는다
             lastSeenWhatsNew = WhatsNewContent.version
+            onboardsUpdatedUser = audience == .returningNeedsOnboarding
             showOnboarding = true
         case .returningNeedsWhatsNew:
-            // 쓰던 사람은 안내가 필요 없다 (설정에서 다시 볼 수 있다)
-            hasCompletedOnboarding = true
             lastSeenWhatsNew = WhatsNewContent.version
             showWhatsNew = true
         case .returning:
@@ -540,7 +570,8 @@ struct ContentView: View {
         // 기상 30분 전부터는 "곧 기상" 화면이라 끌 것이 보이지 않는다
         if bedtimeManager.isBeforeWakeTime && bedtimeManager.remainingSeconds <= 1800 { return false }
         if fragmentManager.fragment(forBedtime: night.start) != nil { return false }
-        return nightManager.record(forBedtime: night.start)?.extinguishedAt == nil
+        let record = nightManager.record(forBedtime: night.start) ?? NightRecord(bedtimeDate: night.start, wakeDate: night.end)
+        return record.extinguishedAt == nil && !record.wentOutAlone(now: Date())
     }
 
     @ViewBuilder
@@ -549,12 +580,10 @@ struct ContentView: View {
             if isTomorrowBurning {
                 blowOutButton
                     .accessibilityHint("내일의 양피지에 붙은 불을 끕니다")
-            } else if NightManager.isEnabled, bedtimeManager.isCountdownActive, let last = bedtimeManager.lastNight,
-                      morningAutoShownBedtime == last.start.timeIntervalSince1970,
-                      nightManager.isPending(last) {
+            } else if let last = askableNight {
                 // 아침 확인을 닫아 두었다면 여기서 다시 열 수 있다. 답하지 않으면 그을음 없이 넘어간다.
                 Button {
-                    morningCheckIn = MorningCheckIn(night: last, step: .ask)
+                    morningCheckIn = MorningCheckIn(night: last)
                 } label: {
                     HStack(spacing: 8) {
                         Image(systemName: "sunrise")
@@ -574,7 +603,7 @@ struct ContentView: View {
                     HStack(spacing: 8) {
                         Image(systemName: "smoke.fill")
                             .scaledFont(size: 12)
-                        Text("불을 껐어요 · 모은 조각 보기")
+                        Text("불을 껐어요 · 이어 붙인 밤 보기")
                             .font(.system(.footnote, design: .serif).weight(.medium))
                         Image(systemName: "chevron.forward")
                             .scaledFont(size: 10, weight: .semibold)
@@ -595,49 +624,101 @@ struct ContentView: View {
 
     // MARK: - 새 짜임: 단추 하나, 메뉴 하나
 
-    /// 아침 확인을 닫아 두었고 아직 답하지 않은 어젯밤이 있는가 — 다시 여는 길을 내 준다.
-    private var canReopenMorning: Bool {
-        guard NightManager.isEnabled, bedtimeManager.isCountdownActive, let last = bedtimeManager.lastNight else { return false }
-        return morningAutoShownBedtime == last.start.timeIntervalSince1970 && nightManager.isPending(last)
+    /// 아직 답하지 않은 어젯밤. 불을 끈 밤과 앱을 쓰기 전의 밤은 묻지 않는다.
+    private var askableNight: DateInterval? {
+        guard NightManager.isEnabled, bedtimeManager.isCountdownActive, let last = bedtimeManager.lastNight,
+              nightManager.isPending(last), fragmentManager.fragment(forBedtime: last.start) == nil,
+              firstSeenDay > 0,
+              ParchmentFragment.nightDate(ofBedtime: last.start).timeIntervalSince1970 >= firstSeenDay else { return nil }
+        return last
     }
 
-    /// 새 짜임에서 화면에 서는 단추는 이것 하나다. 끌 수 있는 때(취침 30분 전부터, 또는 밤사이 내일의 양피지가 탈 때)에만 선다.
-    /// "어젯밤은 어땠나요?" 는 메뉴로 옮겼고, "불을 껐어요" 줄은 꺼진 양피지가 이미 말하므로 두지 않는다.
+    /// 불을 끈 밤에는 아침까지 이어 붙인 밤이 첫 화면이다 — 끄고 싶어지는 것은 채워진 자리다
+    private var nightBoard: NightBoardView? {
+        guard newDesign, bedtimeManager.selectedPeriod == .day else { return nil }
+        let bed = bedtimeManager.currentNight?.start ?? bedtimeManager.currentBedDate
+        guard let piece = fragmentManager.fragment(forBedtime: bed) else { return nil }
+        let nights = nightManager.answered
+        guard let week = NightWeek(fragments: fragmentManager.fragments, nights: nights, tonight: piece.nightDate) else { return nil }
+        let countdown = bedtimeManager.currentNight.map {
+            String(localized: "기상까지 \(BurningParchmentView.durationString(max($0.end.timeIntervalSince(Date()), 60)))")
+        } ?? String(localized: "취침까지 \(bedtimeManager.remainingKoreanString)")
+        return NightBoardView(
+            sheet: NightSheet(month: piece.nightDate, fragments: fragmentManager.fragments, nights: nights,
+                              tonight: piece.nightDate, mirrored: layoutDirection == .rightToLeft),
+            week: week, comfort: Comfort.line(for: piece.nightDate), newest: fragmentManager.fragments.first, isCovered: isParchmentCovered, countdown: countdown)
+    }
+
+    /// 요즘 잘 하고 있는지 — 최근 이레의 조각. 저녁에는 비어 있는 오늘 밤 자리를 말한다.
     @ViewBuilder
-    private var quietBlowOutButton: some View {
-        if bedtimeManager.selectedPeriod == .day, !showsOverview,
-           isTomorrowBurning
-            || (bedtimeManager.isInBlowOutWindow && !(bedtimeManager.isCountdownActive && tonightFragment != nil)) {
-            Button { showBlowOut = true } label: {
-                Label("후 불어서 불 끄기", systemImage: "wind")
-                    .foregroundStyle(Color.onEmber)
+    private var weekStrip: some View {
+        if bedtimeManager.selectedPeriod == .day, !showsOverview, activeGuide != .firstLoop, bedtimeManager.isCountdownActive,
+           tonightFragment == nil,
+           let week = NightWeek(fragments: fragmentManager.fragments, nights: nightManager.answered,
+                                tonight: ParchmentFragment.nightDate(ofBedtime: bedtimeManager.currentBedDate)) {
+            Button { showFragments = true } label: {
+                NightWeekStrip(week: week, isEvening: bedtimeManager.remainingSeconds <= Self.nudgeWindowSeconds)
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .tint(.ember)
-            .padding(.bottom, 8)
-            .accessibilityHint(isTomorrowBurning ? Text("내일의 양피지에 붙은 불을 끕니다")
-                                                 : Text("오늘 하루의 불을 끄고 남은 조각을 모아둡니다"))
+                .buttonStyle(.plain)
+                .padding(.bottom, 12)
         }
     }
 
-    /// 머리 줄에 늘어서 있던 단추 다섯(모은 조각 · 한눈에 보기 · 재 항아리 · 데드라인 · 설정)을 담는다.
+    /// 새 짜임에서 화면에 서는 단추는 저녁의 둘뿐이다 — 한 줄 남기기(취침 90분 전부터, 쓰면 사라진다)와
+    /// 불 끄기(취침 30분 전부터, 또는 밤사이 내일의 양피지가 탈 때). 낮에는 아무것도 서지 않는다.
+    /// "어젯밤은 어땠나요?" 는 메뉴로 옮겼고, "불을 껐어요" 줄은 꺼진 양피지가 이미 말하므로 두지 않는다.
+    @ViewBuilder
+    private var eveningActions: some View {
+        if bedtimeManager.selectedPeriod == .day, !showsOverview {
+            VStack(spacing: 10) {
+                if bedtimeManager.isCountdownActive, bedtimeManager.remainingSeconds <= Self.nudgeWindowSeconds,
+                   tonightFragment == nil, let promise = excuseManager.promise(forBedtime: bedtimeManager.currentBedDate) {
+                    VStack(spacing: 2) {
+                        Text("오늘의 약속").foregroundStyle(Color.inkMuted)
+                        Text(promise).fontWeight(.medium).foregroundStyle(Color.ink)
+                    }
+                    .font(.system(.body, design: .serif))
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
+                    .accessibilityElement(children: .combine)
+                }
+                if isReflectionTime {
+                    Button { openReflections(withInput: true) } label: {
+                        Label("오늘을 한 줄 남기기", systemImage: "square.and.pencil")
+                    }
+                    .buttonStyle(.bordered)
+                }
+                if isTomorrowBurning
+                    || (bedtimeManager.isInBlowOutWindow && !(bedtimeManager.isCountdownActive && tonightFragment != nil)) {
+                    Button { showBlowOut = true } label: {
+                        Label("후 불어서 불 끄기", systemImage: "wind")
+                            .foregroundStyle(Color.onEmber)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityHint(isTomorrowBurning ? Text("내일의 양피지에 붙은 불을 끕니다")
+                                                         : Text("오늘 하루의 불을 끄고 남은 조각을 모아둡니다"))
+                }
+            }
+            .controlSize(.large)
+            .tint(.ember)
+            .padding(.bottom, 8)
+        }
+    }
+
+    /// 머리 줄에 늘어서 있던 단추 가운데 재 항아리만 밖에 두고 나머지(이어 붙인 밤 · 한눈에 보기 · 데드라인 · 설정)를 담는다.
     private var moreMenu: some View {
         Menu {
-            Button { openReflections(withInput: false) } label: {
-                Label("재 항아리", systemImage: "archivebox")
-            }
-            if !fragmentManager.fragments.isEmpty {
+            if !fragmentManager.fragments.isEmpty || !nightManager.answered.isEmpty {
                 Button { showFragments = true } label: {
-                    Label("모은 조각", systemImage: "square.stack")
+                    Label("이어 붙인 밤", systemImage: "square.grid.3x3.fill")
                 }
             }
             Button { showDeadlines = true } label: {
                 Label("데드라인", systemImage: "flag")
             }
-            if canReopenMorning {
+            if let last = askableNight {
                 Button {
-                    if let last = bedtimeManager.lastNight { morningCheckIn = MorningCheckIn(night: last, step: .ask) }
+                    morningCheckIn = MorningCheckIn(night: last)
                 } label: {
                     Label("어젯밤은 어땠나요?", systemImage: "sunrise")
                 }
@@ -732,21 +813,22 @@ struct ContentView: View {
         }
     }
 
-    private var shouldShowReflectionNudge: Bool {
+    /// 잠들기 90분 전부터, 오늘 한 줄을 아직 안 남겼을 때
+    private var isReflectionTime: Bool {
         !reflectionManager.hasReflectionToday
-        && !isNudgeDismissedToday
         && bedtimeManager.isCountdownActive
         && bedtimeManager.remainingSeconds > 0
         && bedtimeManager.remainingSeconds < Self.nudgeWindowSeconds
     }
 
     private func evaluateReflectionNudge() {
-        // 새 짜임은 회고를 권하는 띠를 띄우지 않는다. 쓰고 싶으면 재 항아리에서 쓴다.
+        // 새 짜임은 떴다 사라지는 띠 대신 저녁에 '한 줄 남기기' 단추를 세운다(eveningActions).
         guard !newDesign,
               !nudgeEvaluatedThisSession,
               !showReflectionNudge,
               !ashBannerShowing,
-              shouldShowReflectionNudge else { return }
+              !isNudgeDismissedToday,
+              isReflectionTime else { return }
         nudgeEvaluatedThisSession = true
         withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.55, dampingFraction: 0.85)) {
             showReflectionNudge = true
@@ -772,46 +854,32 @@ struct ContentView: View {
               bedtimeManager.isCountdownActive, let night = bedtimeManager.lastNight else { return }
 
         // 옮겨붙는 흐름이 꺼져 있으면 아침에는 아무것도 띄우지 않는다 — 잠든 시각도, 조각 뒷면 쓰기도.
-        // 앱은 자기 전에 후 불어 끄는 의식까지만 맡고, 뒷면은 모은 조각에서 원할 때 쓴다.
+        // 앱은 자기 전에 후 불어 끄는 의식까지만 맡고, 그날의 한 줄은 회고에서 쓴다.
         guard NightManager.isEnabled else { return }
         // 더 지난 밤은 이제 묻지 않는다 — 앱을 며칠 안 열었어도 그 밤들은 그을음 없이 지나간다
         nightManager.closeUnanswered(before: night.start)
 
-        let key = night.start.timeIntervalSince1970
-        let autoShown = morningAutoShownBedtime == key
-        let fragment = fragmentManager.fragment(forBedtime: night.start)
-
-        if nightManager.record(forBedtime: night.start)?.isResolved == true {
-            if let fragment, !fragment.isBackWritten, !autoShown {
-                morningAutoShownBedtime = key
-                morningCheckIn = MorningCheckIn(night: night, step: .writeBack)
-            }
-            return
-        }
-
-        // 취침 전에 스스로 불을 껐다 — 확인할 것이 없다. 식은 조각의 뒷면만 권한다.
-        if let fragment, !fragment.isFellAsleep {
+        // 취침 전에 스스로 불을 껐다 — 확인할 것이 없다
+        if nightManager.isPending(night), let fragment = fragmentManager.fragment(forBedtime: night.start),
+           !fragment.isFellAsleep {
             nightManager.resolve(night, outcome: .keptBedtime)
-            if !fragment.isBackWritten, !autoShown {
-                morningAutoShownBedtime = key
-                morningCheckIn = MorningCheckIn(night: night, step: .writeBack)
-            }
             return
         }
+        guard askableNight == night else { return }
 
+        let key = night.start.timeIntervalSince1970
+        guard morningAutoShownBedtime != key else { return }
         evaluatingMorning = true
         // 건강 앱 조회는 원격으로 끌 수 있고, 세이프 모드에서는 건너뛴다 — 그때는 아침에 직접 묻는다
         let readsHealth = BurningFlag.sleepHealth.isEnabled && !AppLaunch.isSafeMode
         Task { @MainActor in
             defer { evaluatingMorning = false }
-            if readsHealth, let onset = await SleepHealth.sleepOnset(in: night) {
-                nightManager.resolve(night, outcome: .health, healthOnset: onset)
-                morningAutoShownBedtime = key
-                morningCheckIn = MorningCheckIn(night: night, step: .result)
-            } else if !autoShown {
-                morningAutoShownBedtime = key
-                morningCheckIn = MorningCheckIn(night: night, step: .ask)
-            }
+            let onset = readsHealth ? await SleepHealth.sleepOnset(in: night) : nil
+            guard onset != nil || !nightManager.isTiredOfAsking else { return }
+            morningAutoShownBedtime = key
+            nightManager.markAsked(night)
+            LeeoAnalyticsCenter.track(.custom(name: "morning_asked", parameters: [:]))
+            morningCheckIn = MorningCheckIn(night: night, sleptAt: onset)
         }
     }
 
@@ -960,14 +1028,14 @@ struct ContentView: View {
         HStack(spacing: 0) {
             if !fragmentManager.fragments.isEmpty {
                 Button(action: { showFragments = true }) {
-                    Image(systemName: "square.stack.fill")
+                    Image(systemName: "square.grid.3x3.fill")
                         .scaledFont(size: 17)
                         .foregroundColor(.ember.opacity(headerIconOpacity))
                     .headerHitArea()
                 }
-                .accessibilityLabel("모은 조각")
+                .accessibilityLabel("이어 붙인 밤")
                 .accessibilityValue("\(fragmentManager.fragments.count)개")
-                .accessibilityInputLabels([Text("모은 조각"), Text("조각")])
+                .accessibilityInputLabels([Text("이어 붙인 밤"), Text("조각")])
             }
 
             Button {

@@ -220,7 +220,8 @@ enum DebugLaunch {
     static var screen: String? { UserDefaults.standard.string(forKey: "debugScreen") }
 
     @MainActor
-    static func seedIfNeeded(reflections: ReflectionManager, fragments: FragmentManager) {
+    static func seedIfNeeded(reflections: ReflectionManager, fragments: FragmentManager,
+                             nights: NightManager, excuses: BedtimeExcuseManager) {
         guard seedDemo, !AppLaunch.isSafeMode,
               reflections.reflections.isEmpty, fragments.fragments.isEmpty else { return }
         var rng = SeededRNG(seed: 20261013)
@@ -235,13 +236,28 @@ enum DebugLaunch {
                             date: date)
         }
         let phrases = demoTexts[language]!.phrases
-        for (i, phrase) in phrases.enumerated() {
-            guard let bed = cal.date(byAdding: .day, value: -(i * 3 + 1), to: Date()) else { continue }
+        // 며칠씩 빠진 두 달 — 이어 붙인 밤에 구멍이 드문드문 보이게. -landingDemo YES 면 오늘 밤 조각도 넣어 붙는 움직임을 본다
+        let skipped: Set<Int> = [4, 7, 13, 18, 19, 26, 33, 41]
+        let first = UserDefaults.standard.bool(forKey: "landingDemo") ? 0 : 1
+        // -forgotDemo YES 면 어젯밤과 열흘 전은 불 끄는 걸 잊고 답하지도 않은 밤으로 둔다
+        let forgot: Set<Int> = UserDefaults.standard.bool(forKey: "forgotDemo") ? [1, 10] : []
+        for i in (first...50).reversed() where !skipped.contains(i) && !forgot.contains(i) {
+            let phrase = i % 3 == 0 ? phrases[i / 3 % phrases.count] : ""
+            guard let day = cal.date(byAdding: .day, value: -i, to: Date()),
+                  let bed = cal.date(bySettingHour: 23, minute: 0, second: 0, of: day) else { continue }
             fragments.add(ParchmentFragment(bedtimeDate: bed, extinguishedAt: bed.addingTimeInterval(-1200),
                                             burnProgress: Double.random(in: 0.955...0.98, using: &rng),
                                             remainingSeconds: Double.random(in: 300...1700, using: &rng),
                                             edgePhase: Double.random(in: 0...100, using: &rng),
                                             phrase: phrase))
+        }
+        for i in skipped.sorted(by: >) {
+            guard let day = cal.date(byAdding: .day, value: -i, to: Date()),
+                  let bed = cal.date(bySettingHour: 23, minute: 0, second: 0, of: day) else { continue }
+            let snag = NightSnag.allCases[i % 3]
+            nights.resolve(DateInterval(start: bed, duration: 8 * 3600), outcome: .reported,
+                           sleptAt: bed.addingTimeInterval(Double(25 + i * 7 % 60) * 60))
+            excuses.note(snag, promise: snag.promises[0], onNight: day)
         }
     }
 }
@@ -253,13 +269,15 @@ struct DebugLaunchModifier: ViewModifier {
     @EnvironmentObject var storeManager: StoreManager
     @EnvironmentObject var bedtimeManager: BedtimeManager
     @EnvironmentObject var nightManager: NightManager
+    @EnvironmentObject var excuseManager: BedtimeExcuseManager
     @EnvironmentObject var freeTimeManager: FreeTimeManager
     @State private var screen: String?
 
     func body(content: Content) -> some View {
         content
             .onAppear {
-                DebugLaunch.seedIfNeeded(reflections: reflectionManager, fragments: fragmentManager)
+                DebugLaunch.seedIfNeeded(reflections: reflectionManager, fragments: fragmentManager,
+                                         nights: nightManager, excuses: excuseManager)
                 if UserDefaults.standard.bool(forKey: "freeTimeDemo") {
                     if !freeTimeManager.isConfigured {
                         freeTimeManager.add(weekdays: [1, 2, 3, 4, 5], startMinute: 20 * 60, endMinute: 22 * 60 + 30)
@@ -284,6 +302,7 @@ struct DebugLaunchModifier: ViewModifier {
                     .environmentObject(storeManager)
                     .environmentObject(bedtimeManager)
                     .environmentObject(nightManager)
+                    .environmentObject(excuseManager)
                     .environmentObject(freeTimeManager)
             }
     }
@@ -315,10 +334,17 @@ struct DebugLaunchModifier: ViewModifier {
             }
         case "gifts":      NavigationStack { LeeoGiftPickerView<BurningParchmentSpec>(gifts: storeManager.gifts.reversed()) }
         case "fragments":  FragmentCollectionView()
-        case "poster":     FragmentShareSheet(content: .poster(fragmentManager.fragments))
+        case "nightReport":
+            NavigationStack {
+                NightReportView(mine: NightReport(records: nightManager.answered, excuses: excuseManager.excuses,
+                                                  fragments: fragmentManager.fragments))
+            }
+        case "morning":
+            if let night = bedtimeManager.lastNight { MorningCheckInView(checkIn: MorningCheckIn(night: night)) }
+        case "poster":     FragmentShareSheet(content: .month(NightSheet(month: Date(), fragments: fragmentManager.fragments, tonight: Date())))
         case "card":
             if let f = fragmentManager.fragments.first(where: \.isBackWritten) {
-                FragmentShareSheet(content: .card(f))
+                FragmentShareSheet(content: .card(f, line: f.phrase, sheet: NightSheet(month: f.nightDate, fragments: fragmentManager.fragments, tonight: Date())))
             }
         case "book":       NavigationStack { ReflectionBookView() }
         case "bookExport": BookExportSheet()

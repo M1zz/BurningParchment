@@ -22,7 +22,7 @@ struct CycleParchment: View {
             GeometryReader { geo in
                 let w = geo.size.width, h = geo.size.height
                 ZStack(alignment: .topLeading) {
-                    paper(progress: progress, phase: phase)
+                    Self.paper(progress: progress, phase: phase)
                     if progress > 0.005 && progress < 0.995 {
                         flame(w: w, h: h, progress: progress, phase: phase)
                     }
@@ -62,7 +62,7 @@ struct CycleParchment: View {
                 .padding(8)
     }
 
-    private func paper(progress: Double, phase: Double) -> some View {
+    static func paper(progress: Double, phase: Double) -> some View {
         let shape = DiagonalBurnShape(progress: progress, phase: phase)
         let t = 1.0 - progress
         return ZStack {

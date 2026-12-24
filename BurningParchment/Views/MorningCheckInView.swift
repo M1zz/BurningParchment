@@ -1,382 +1,243 @@
 // MorningCheckInView.swift
-// 아침 확인 — 어젯밤 내일의 양피지가 얼마나 그을렸는지는 여기서 정해진다.
+// 아침 확인 — 어젯밤 무엇이 걸렸는지 고르고, 오늘 바꿔 볼 하나를 고른다. 두 번 누르면 끝난다.
 //
-// 벌은 확인된 만큼만 준다.
-//   · 건강 앱 수면 기록이 있으면 잠든 시각으로 되돌린다 (묻지 않는다)
-//   · 없으면 한 번 묻는다. 기본 답은 "제시간에 잤어요" — 사용자를 믿는다
-//   · 답하지 않고 닫으면 그을음 없이 넘어간다
-// 제시간에 잠든 게 확인되면 불을 끄지 못했어도 "저절로 꺼진 조각"을 준다.
+// 불 끄는 걸 잊고 잠든 사람이 많다. 깨어 있던 흔적이 없으면 그쪽을 먼저 묻고, 늦은 이유는 접어 둔다.
+// 그을음은 답한 만큼만 남는다. 답하지 않고 닫으면 그을음 없이 넘어간다.
+// 제시간에 잠들었으면 불을 끄지 못했어도 "저절로 꺼진 조각"을 준다.
+// 고른 약속은 저녁의 첫 알림과 오늘 화면으로 돌아온다 (→ NightNotice, ContentView.eveningActions).
 
 import SwiftUI
+import LeeoKit
 
 struct MorningCheckIn: Identifiable {
-    enum Step { case ask, late, result, writeBack }
     let night: DateInterval
-    let step: Step
+    /// 건강 앱이 알려 준 잠든 시각
+    var sleptAt: Date?
     var id: Date { night.start }
 }
 
 struct MorningCheckInView: View {
     let night: DateInterval
+    /// 제시간에 잠들어 조각이 붙었다
+    let onKept: () -> Void
 
+    @EnvironmentObject var bedtimeManager:  BedtimeManager
     @EnvironmentObject var nightManager:    NightManager
     @EnvironmentObject var fragmentManager: FragmentManager
     @EnvironmentObject var excuseManager:   BedtimeExcuseManager
     @Environment(\.dismiss) private var dismiss
 
-    @State private var step: MorningCheckIn.Step
+    private let knownSleptAt: Date?
     @State private var sleptAt: Date
-    @State private var reason = ""
-    @State private var nextAction = ""
-    @State private var showsBack = false
-    @State private var connecting = false
-    @State private var healthMissing = false
+    @State private var snag: NightSnag?
+    @State private var ownPromise = ""
+    /// 늦은 이유를 펼쳤는가
+    @State private var wasLate = false
 
-    init(checkIn: MorningCheckIn) {
-        self.night = checkIn.night
-        _step = State(initialValue: checkIn.step)
-        _sleptAt = State(initialValue: checkIn.night.start.addingTimeInterval(30 * 60))
+    init(checkIn: MorningCheckIn, onKept: @escaping () -> Void = {}) {
+        night = checkIn.night
+        self.onKept = onKept
+        knownSleptAt = checkIn.sleptAt
+        _sleptAt = State(initialValue: checkIn.sleptAt ?? checkIn.night.start.addingTimeInterval(30 * 60))
     }
 
-    private var record: NightRecord? { nightManager.record(forBedtime: night.start) }
-    private var fragment: ParchmentFragment? { fragmentManager.fragment(forBedtime: night.start) }
+    private var nightDate: Date { ParchmentFragment.nightDate(ofBedtime: night.start) }
 
     /// 잠든 시각으로 고를 수 있는 범위 — 취침 시각부터 기상 시각(또는 지금)까지
     private var sleepRange: ClosedRange<Date> {
-        let end = max(min(night.end, Date()), night.start.addingTimeInterval(60))
-        return night.start...end
+        night.start...max(min(night.end, Date()), night.start.addingTimeInterval(60))
+    }
+
+    private var lateSeconds: TimeInterval {
+        NightRecord(bedtimeDate: night.start, wakeDate: night.end).lateSeconds(sleptAt: sleptAt)
     }
 
     var body: some View {
         NavigationStack {
-            ZStack {
-                Color.appBackgroundWarm.ignoresSafeArea()
-
-                ScrollView {
-                    VStack(spacing: 26) {
-                        switch step {
-                        case .ask:       askStep
-                        case .late:      lateStep
-                        case .result:    resultStep
-                        case .writeBack: writeBackStep
-                        }
-                    }
-                    .padding(.horizontal, 24)
-                    .padding(.top, 16)
-                    .padding(.bottom, 40)
-                    .animation(.easeInOut(duration: 0.25), value: step)
+            ScrollView {
+                VStack(spacing: 28) {
+                    if let snag { promiseStep(snag) } else { askStep }
                 }
-                .scrollDismissesKeyboard(.interactively)
+                .padding(.horizontal, 24)
+                .padding(.top, 16)
+                .padding(.bottom, 40)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
             }
+            .scrollDismissesKeyboard(.interactively)
+            .background(Color.appBackgroundWarm.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(step == .ask || step == .late ? String(localized: "나중에") : String(localized: "닫기")) {
-                        dismiss()
-                    }
-                    .font(.body)
-                    .foregroundColor(.inkMuted)
+                    Button("나중에") { dismiss() }
+                        .foregroundColor(.inkMuted)
                 }
             }
         }
+        .animation(.easeInOut(duration: 0.25), value: snag)
+        .animation(.easeInOut(duration: 0.25), value: wasLate)
+        .sensoryFeedback(.selection, trigger: snag)
         .onAppear {
-            if let suggested = record?.suggestedSleepAt, sleepRange.contains(suggested) {
-                sleptAt = suggested
-            }
+            let record = nightManager.record(forBedtime: night.start)
+            let guess = knownSleptAt ?? record?.suggestedSleepAt ?? sleptAt
+            wasLate = knownSleptAt != nil || record?.hasAwakeTrace == true
+            sleptAt = min(max(guess, sleepRange.lowerBound), sleepRange.upperBound)
         }
     }
 
-    // MARK: - 1. 묻기
+    // MARK: - 1. 뭐가 걸렸나
 
     private var askStep: some View {
-        VStack(spacing: 24) {
-            header(icon: "sunrise.fill",
-                   title: String(localized: "어젯밤은 어땠나요?"),
-                   subtitle: String(localized: "\(TimeFormat.short(night.start)) 이후 내일의 양피지가 탔어요.\n잠든 시각만큼만 그을음으로 남겨요."))
-
-            if let hint = awakeHint {
-                Text(hint)
-                    .font(.system(.body, design: .serif))
-                    .foregroundColor(.inkMuted.opacity(0.8))
-                    .multilineTextAlignment(.center)
-                    .padding(14)
-                    .frame(maxWidth: .infinity)
-                    .background(RoundedRectangle(cornerRadius: 12).fill(Color.ink.opacity(0.04)))
-            }
-
-            VStack(spacing: 12) {
-                primaryButton(String(localized: "제시간에 잤어요")) {
-                    nightManager.resolve(night, outcome: .reported, sleptAt: night.start)
-                    step = .result
-                }
-                secondaryButton(String(localized: "늦게 잤어요")) { step = .late }
-            }
-
-            Text("답하지 않고 닫아도 괜찮아요. 확인되지 않은 밤은 그을음 없이 넘어가요.")
-                .font(.body)
-                .foregroundColor(.inkMuted.opacity(0.7))
-                .multilineTextAlignment(.center)
-
-            if SleepHealth.isAvailable && !SleepHealth.isConnected {
-                healthCard
-            } else if healthMissing {
-                Text("건강 앱에 어젯밤 수면 기록이 없어요")
-                    .font(.body)
-                    .foregroundColor(.inkMuted.opacity(0.7))
-            }
-        }
-    }
-
-    /// 새벽까지 앱을 켜 두었거나 늦게 불을 껐던 흔적이 있으면 살짝 알려 준다. 판단은 사용자가 한다.
-    private var awakeHint: String? {
-        guard let rec = record else { return nil }
-        if let out = rec.extinguishedAt, rec.lateSeconds(sleptAt: out) > 0 {
-            return String(localized: "\(TimeFormat.short(out))에 후 불어 불을 껐어요")
-        }
-        if let seen = rec.lastAwakeAt, rec.lateSeconds(sleptAt: seen) > 0 {
-            return String(localized: "\(TimeFormat.short(seen))에 앱을 열어 본 기록이 있어요")
-        }
-        return nil
-    }
-
-    private var healthCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Label("건강 앱 수면 기록 연결", systemImage: "heart.text.square")
-                .font(.body.weight(.semibold))
-                .foregroundColor(.ember.opacity(0.9))
-            Text("연결하면 아침마다 묻지 않고, 기록된 잠든 시각으로 불을 되돌려요. 수면 기록은 읽기만 하고 기기 밖으로 보내지 않아요.")
-                .font(.body)
-                .foregroundColor(.inkMuted.opacity(0.8))
-                .fixedSize(horizontal: false, vertical: true)
-            Button {
-                connecting = true
-                Task {
-                    await SleepHealth.connect()
-                    let onset = await SleepHealth.sleepOnset(in: night)
-                    connecting = false
-                    if let onset {
-                        nightManager.resolve(night, outcome: .health, healthOnset: onset)
-                        step = .result
-                    } else {
-                        healthMissing = true
-                    }
-                }
-            } label: {
-                HStack {
-                    if connecting { ProgressView().tint(.ember) }
-                    Text("연결하기")
-                        .font(.body.weight(.medium))
-                }
-                .foregroundColor(.ember)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 12)
-                .background(Capsule().stroke(Color.ember.opacity(0.4), lineWidth: 1))
-            }
-            .disabled(connecting)
-        }
-        .padding(16)
-        .background(
-            RoundedRectangle(cornerRadius: 14)
-                .fill(Color.ink.opacity(0.03))
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.ember.opacity(0.15), lineWidth: 1))
-        )
-    }
-
-    // MARK: - 2. 늦게 잤어요
-
-    private var lateSeconds: TimeInterval {
-        record?.lateSeconds(sleptAt: sleptAt)
-            ?? NightRecord(bedtimeDate: night.start, wakeDate: night.end).lateSeconds(sleptAt: sleptAt)
-    }
-
-    private var lateStep: some View {
-        VStack(spacing: 24) {
-            header(icon: "moon.zzz.fill",
-                   title: String(localized: "몇 시쯤 잠들었나요?"),
-                   subtitle: String(localized: "대강이어도 괜찮아요"))
-
-            DatePicker("잠든 시각", selection: $sleptAt, in: sleepRange, displayedComponents: [.hourAndMinute])
-                .datePickerStyle(.wheel)
-                .labelsHidden()
-                .frame(maxWidth: .infinity)
-
-            Text(lateSeconds > 0
-                 ? String(localized: "\(BurningParchmentView.durationString(lateSeconds)) 늦게 잠들었어요. 그만큼 오늘 아침이 그을려요")
-                 : String(localized: "10분 안쪽은 제시간으로 쳐요"))
-                .font(.system(.body, design: .serif))
-                .foregroundColor(.ember.opacity(0.85))
-                .multilineTextAlignment(.center)
-
-            VStack(alignment: .leading, spacing: 16) {
-                field(title: String(localized: "무엇 때문에 늦었나요? (선택)"),
-                      placeholder: String(localized: "솔직하게 적어보세요..."), text: $reason)
-                field(title: String(localized: "오늘은 어떻게 해 볼까요? (선택)"),
-                      placeholder: String(localized: "작은 변화부터 시작해도 괜찮아요..."), text: $nextAction)
-            }
-
-            if let recent = excuseManager.thisWeekPastExcuses.first {
-                VStack(alignment: .leading, spacing: 6) {
-                    Label("이번 주에도 있었어요", systemImage: "clock.arrow.circlepath")
-                        .font(.body.weight(.medium))
-                        .foregroundColor(.ember.opacity(0.75))
-                    Text(verbatim: recent.dateString + TimeFormat.separator + recent.reason)
-                        .font(.system(.body, design: .serif))
-                        .foregroundColor(.inkMuted.opacity(0.8))
-                        .lineLimit(2)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-
-            primaryButton(String(localized: "기록하기")) {
-                nightManager.resolve(night, outcome: .reported, sleptAt: sleptAt)
-                if !reason.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    excuseManager.add(reason: reason, nextAction: nextAction,
-                                      date: record?.nightDate ?? night.start)
-                }
-                step = .result
-            }
-        }
-    }
-
-    // MARK: - 3. 결과
-
-    @ViewBuilder
-    private var resultStep: some View {
-        if let rec = record, rec.charredSeconds > 0 {
-            VStack(spacing: 20) {
-                header(icon: "flame",
-                       title: String(localized: "오늘 아침이 조금 그을렸어요"),
-                       subtitle: String(localized: "어젯밤 \(BurningParchmentView.durationString(rec.charredSeconds)) 늦게 잠들었어요.\n오늘 저녁엔 조금 일찍 불을 꺼 봐요."))
-
-                if rec.outcome == .health, let onset = rec.sleepOnset {
-                    Text("건강 앱 기록: \(TimeFormat.short(onset))에 잠들었어요")
-                        .font(.body)
-                        .foregroundColor(.inkMuted.opacity(0.8))
-                    Button {
-                        sleptAt = min(max(onset, sleepRange.lowerBound), sleepRange.upperBound)
-                        step = .late
-                    } label: {
-                        Text("기록이 틀렸나요? 직접 고치기")
-                            .font(.body.weight(.medium))
-                            .foregroundColor(.ember.opacity(0.85))
-                    }
-                }
-
-                primaryButton(String(localized: "확인")) { dismiss() }
-            }
-        } else if let fragment {
-            VStack(spacing: 20) {
-                header(icon: "moon.stars.fill",
-                       title: fragment.isFellAsleep
-                           ? String(localized: "저절로 꺼진 조각을 모았어요")
-                           : String(localized: "어젯밤 조각이 식었어요"),
-                       subtitle: fragment.isFellAsleep
-                           ? String(localized: "불을 끄지 못했어도, 제시간에 잠들었으니 불은 저절로 꺼졌어요.")
-                           : String(localized: "뒤집어서 뒷면에 한 줄을 남겨 보세요."))
-                if record?.outcome == .health, let onset = record?.sleepOnset {
-                    Text("건강 앱 기록: \(TimeFormat.short(onset))에 잠들었어요")
-                        .font(.body)
-                        .foregroundColor(.inkMuted.opacity(0.8))
-                }
-                backWriting(fragment)
-            }
-        } else {
-            ProgressView().tint(.ember)
-                .onAppear(perform: grantFellAsleepFragment)
-        }
-    }
-
-    /// 제시간에 잠든 게 확인된 밤에는 불을 끄지 못했어도 조각을 준다
-    private func grantFellAsleepFragment() {
-        guard fragment == nil, let rec = record, rec.isResolved, rec.charredSeconds == 0,
-              rec.outcome == .health || rec.outcome == .reported else { return }
-        fragmentManager.add(.fellAsleep(bedtimeDate: night.start))
-    }
-
-    // MARK: - 4. 뒷면 쓰기
-
-    @ViewBuilder
-    private var writeBackStep: some View {
-        if let fragment {
-            VStack(spacing: 20) {
-                header(icon: "moon.stars.fill",
-                       title: String(localized: "어젯밤 조각이 식었어요"),
-                       subtitle: String(localized: "뒤집어서 뒷면에 한 줄을 남겨 보세요."))
-                backWriting(fragment)
-            }
-        }
-    }
-
-    private func backWriting(_ fragment: ParchmentFragment) -> some View {
-        VStack(spacing: 20) {
-            FragmentFlipCard(fragment: fragment, showsBack: $showsBack)
-                .frame(height: 190)
-            if fragment.isBackWritten && showsBack {
-                primaryButton(String(localized: "완료")) { dismiss() }
+        VStack(spacing: 28) {
+            if wasLate {
+                title("어젯밤은 어땠나요?")
             } else {
-                FragmentBackEditor(fragment: fragment) { showsBack = true }
-                    .environmentObject(fragmentManager)
+                VStack(spacing: 10) {
+                    title("불 끄는 걸 깜빡하고 잠들었나요?")
+                    Text("괜찮아요. 제시간에 잤다면 불은 저절로 꺼지고, 어젯밤 조각도 그대로 붙어요")
+                        .font(.system(.body, design: .serif))
+                        .foregroundColor(.inkMuted)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+
+            Button { sleptOnTime() } label: {
+                Text("제시간에 잤어요").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .tint(.ember)
+            .foregroundStyle(Color.onEmber)
+
+            if wasLate { lateReasons } else {
+                Button("늦게 잤어요") { wasLate = true }
+                    .font(.body)
+                    .foregroundColor(.inkMuted)
+                    .frame(minHeight: 44)
             }
         }
+    }
+
+    private var lateReasons: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("늦게 잤다면, 뭐가 걸렸나요?")
+                .font(.system(.title3, design: .serif).weight(.medium))
+                .foregroundColor(.ink)
+
+            VStack(alignment: .leading, spacing: 4) {
+                DatePicker("잠든 시각", selection: $sleptAt, in: sleepRange, displayedComponents: .hourAndMinute)
+                    .foregroundColor(.ink)
+                Text(lateSeconds > 0
+                     ? String(localized: "\(BurningParchmentView.durationString(lateSeconds)) 넘겨 탔어요")
+                     : String(localized: "10분 안쪽은 제시간으로 쳐요"))
+                    .foregroundColor(.ember)
+            }
+            .font(.body)
+            .padding(.bottom, 4)
+
+            ForEach(NightSnag.allCases) { snag in
+                choice(snag.label, icon: snag.icon) { pick(snag) }
+            }
+        }
+    }
+
+    private func sleptOnTime() {
+        nightManager.resolve(night, outcome: .reported, sleptAt: night.start)
+        fragmentManager.add(.fellAsleep(bedtimeDate: night.start))
+        onKept()
+        finish()
+    }
+
+    private func pick(_ picked: NightSnag) {
+        guard lateSeconds > 0 else { return sleptOnTime() }
+        if let knownSleptAt, knownSleptAt == sleptAt {
+            nightManager.resolve(night, outcome: .health, healthOnset: sleptAt)
+        } else {
+            nightManager.resolve(night, outcome: .reported, sleptAt: sleptAt)
+        }
+        excuseManager.note(picked, onNight: nightDate)
+        LeeoAnalyticsCenter.track(.custom(name: "morning_answered", parameters: [:]))
+        snag = picked
+    }
+
+    private func finish() {
+        LeeoAnalyticsCenter.track(.custom(name: "morning_answered", parameters: [:]))
+        bedtimeManager.refreshNotices()
+        dismiss()
+    }
+
+    // MARK: - 2. 오늘은 뭘 바꿀까
+
+    private func promiseStep(_ snag: NightSnag) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("그런 밤도 있어요. 자책하지 않아도 돼요")
+                .font(.system(.body, design: .serif))
+                .foregroundColor(.ink)
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            title("오늘은 뭘 바꿔 볼까요?")
+            Text("고르면 오늘 저녁에 다시 알려 드려요")
+                .font(.system(.body, design: .serif))
+                .foregroundColor(.inkMuted)
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+                .padding(.bottom, 8)
+
+            ForEach(snag.promises, id: \.self) { promise in
+                choice(promise) { keep(promise, for: snag) }
+            }
+
+            TextField("직접 적기", text: $ownPromise)
+                .font(.system(.body, design: .serif))
+                .foregroundColor(.ink)
+                .submitLabel(.done)
+                .onSubmit { keep(ownPromise, for: snag) }
+                .padding(16)
+                .background(card)
+        }
+    }
+
+    private func keep(_ promise: String, for snag: NightSnag) {
+        guard !promise.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        excuseManager.note(snag, promise: promise, onNight: nightDate)
+        LeeoAnalyticsCenter.track(.custom(name: "promise_picked", parameters: [:]))
+        bedtimeManager.refreshNotices()
+        dismiss()
     }
 
     // MARK: - Parts
 
-    private func header(icon: String, title: String, subtitle: String) -> some View {
-        VStack(spacing: 10) {
-            Image(systemName: icon)
-                .scaledFont(size: 34)
-                .foregroundColor(.ember.opacity(0.7))
-            Text(title)
-                .font(.system(.title2, design: .serif).weight(.medium))
-                .foregroundColor(.ember.opacity(0.9))
-                .multilineTextAlignment(.center)
-            Text(subtitle)
-                .font(.system(.body, design: .serif))
-                .foregroundColor(.inkMuted.opacity(0.8))
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.top, 8)
+    private func title(_ text: LocalizedStringKey) -> some View {
+        Text(text)
+            .font(.system(.title2, design: .serif).weight(.semibold))
+            .foregroundColor(.ember)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .accessibilityAddTraits(.isHeader)
     }
 
-    private func primaryButton(_ title: String, action: @escaping () -> Void) -> some View {
+    private func choice(_ text: String, icon: String? = nil, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title)
-                .font(.body.weight(.semibold))
-                .foregroundColor(.onEmber)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 15)
-                .background(Capsule().fill(Color.ember))
+            HStack(spacing: 12) {
+                if let icon {
+                    Image(systemName: icon).foregroundColor(.ember).frame(width: 28)
+                }
+                Text(text)
+                    .font(.system(.body, design: .serif).weight(.medium))
+                    .foregroundColor(.ink)
+                    .multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+            }
+            .padding(16)
+            .background(card)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
     }
 
-    private func secondaryButton(_ title: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title)
-                .font(.body.weight(.medium))
-                .foregroundColor(.ember)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 15)
-                .background(Capsule().stroke(Color.ember.opacity(0.45), lineWidth: 1))
-        }
-    }
-
-    private func field(title: String, placeholder: String, text: Binding<String>) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(title)
-                .font(.body.weight(.medium))
-                .foregroundColor(.inkMuted)
-            TextField(placeholder, text: text, axis: .vertical)
-                .font(.system(.body, design: .serif))
-                .foregroundColor(.ink)
-                .lineLimit(1...4)
-                .padding(14)
-                .background(
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(Color.ink.opacity(0.04))
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.ember.opacity(0.2), lineWidth: 1))
-                )
-        }
+    private var card: some View {
+        RoundedRectangle(cornerRadius: 14).fill(Color.ink.opacity(0.05))
     }
 }

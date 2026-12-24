@@ -93,7 +93,16 @@ struct SettingsView: View {
                 .environmentObject(storeManager)
         }
         .fullScreenCover(isPresented: $showOnboarding) {
-            BurningOnboardingView { _ in showOnboarding = false }
+            BurningOnboardingView { skipped in
+                showOnboarding = false
+                guard !skipped else { return }
+                // 안내에서 고친 시각을 이 화면이 '완료' 때 옛 값으로 되돌리지 않게
+                selBedH = bedtimeManager.bedtimeHour
+                selBedM = bedtimeManager.bedtimeMinute
+                selWakeH = bedtimeManager.wakeHour
+                selWakeM = bedtimeManager.wakeMinute
+            }
+                .environmentObject(bedtimeManager)
                 .foldConfined()
         }
         .manageSubscriptionsSheet(isPresented: $showManageSubscriptions)

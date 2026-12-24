@@ -10,7 +10,7 @@ import SwiftUI
 struct FragmentScrapView: View {
     let burnProgress: Double
     let edgePhase: Double
-    /// 저절로 꺼진 조각 — 연기에 그을린 듯 전체가 한 톤 어둡다
+    /// 저절로 꺼진 조각 — 연기가 스친 듯 살짝 어둡다
     var smoked: Bool = false
     @Environment(\.parchmentStyle) private var style
 
@@ -35,8 +35,8 @@ struct FragmentScrapView: View {
                 shape.fill(style.paperGradient)
                 if smoked {
                     shape.fill(RadialGradient(
-                        colors: [Color(red: 0.25, green: 0.18, blue: 0.12).opacity(0.18),
-                                 Color(red: 0.14, green: 0.10, blue: 0.07).opacity(0.5)],
+                        colors: [Color(red: 0.25, green: 0.18, blue: 0.12).opacity(0.06),
+                                 Color(red: 0.14, green: 0.10, blue: 0.07).opacity(0.18)],
                         center: .topLeading, startRadius: 0, endRadius: 260))
                 }
                 // 타다 만 가장자리의 그을음 — 조각 안쪽으로만 번진다

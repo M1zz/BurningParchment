@@ -573,19 +573,21 @@ struct BurningParchmentView: View {
         let keptBedtime: Bool
         /// 취침 이후 후 불어 껐다
         let extinguished: Bool
-        var isBurning: Bool { !keptBedtime && !extinguished && progress > 0 }
+        /// 불 끄는 걸 잊고 잠들어 저절로 꺼졌다
+        let wentOutAlone: Bool
+        var isBurning: Bool { !keptBedtime && !extinguished && !wentOutAlone && progress > 0 }
     }
 
     private var nightState: NightState? {
         guard NightManager.isEnabled, let night = bedtimeManager.currentNight else { return nil }
         if fragmentManager.fragment(forBedtime: night.start) != nil {
-            return NightState(night: night, progress: 0, keptBedtime: true, extinguished: false)
+            return NightState(night: night, progress: 0, keptBedtime: true, extinguished: false, wentOutAlone: false)
         }
+        let now = Date()
         let record = nightManager.record(forBedtime: night.start)
-        let progress = record?.liveBurnProgress(now: Date())
-            ?? min(max(Date().timeIntervalSince(night.start) / max(night.duration, 1), 0), 1)
-        return NightState(night: night, progress: progress, keptBedtime: false,
-                          extinguished: record?.extinguishedAt != nil)
+            ?? NightRecord(bedtimeDate: night.start, wakeDate: night.end)
+        return NightState(night: night, progress: record.liveBurnProgress(now: now), keptBedtime: false,
+                          extinguished: record.extinguishedAt != nil, wentOutAlone: record.wentOutAlone(now: now))
     }
 
     /// 어젯밤 늦게 잔 게 확인돼 오늘 양피지에 남은 그을음
@@ -624,27 +626,37 @@ struct BurningParchmentView: View {
             VStack(spacing: 10) {
                 Spacer()
 
-                Text("내일의 양피지")
+                Text(night.isBurning ? "내일의 양피지가 타고 있어요" : "내일의 양피지")
                     .font(.system(.title3, design: .serif).weight(.medium))
-                    .foregroundColor(.ember.opacity(0.85))
+                    .foregroundColor(.ember)
+
+                // 정한 시각을 얼마나 넘겼는지
+                if night.isBurning {
+                    Text(verbatim: "+" + Self.durationString(Date().timeIntervalSince(night.night.start)))
+                        .font(.system(.largeTitle, design: .serif).weight(.light))
+                        .monospacedDigit()
+                        .foregroundColor(.ember)
+                }
 
                 Group {
                     if night.keptBedtime {
                         Text("제시간에 불을 껐어요. 내일의 양피지는 그대로예요")
                     } else if night.extinguished {
                         Text("불을 껐어요. 좋은 꿈 꾸세요")
+                    } else if night.wentOutAlone {
+                        Text("주무시는 동안 불은 저절로 꺼졌어요")
                     } else {
                         Text("잠들면 저절로 멈춰요. 잠든 시각은 아침에 확인해서 되돌려요")
                     }
                 }
                 .font(.system(.body, design: .serif))
-                .foregroundColor(.inkMuted.opacity(0.8))
+                .foregroundColor(.inkMuted)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
                 Text("기상까지 \(Self.durationString(max(night.night.end.timeIntervalSinceNow, 60)))")
                     .font(.system(.body, design: .serif))
-                    .foregroundColor(.inkMuted.opacity(0.6))
+                    .foregroundColor(.inkMuted)
             }
             .padding(.horizontal, 32)
             .padding(.bottom, 20)
@@ -716,6 +728,7 @@ struct BurningParchmentView: View {
                         .monospacedDigit()
                         .contentTransition(.numericText(countsDown: true))
                         .animation(reduceMotion ? nil : .snappy, value: periodValueString)
+                        .accessibilityIdentifier("period.remaining")
                         .minimumScaleFactor(0.7)
                         .lineLimit(1)
                 }

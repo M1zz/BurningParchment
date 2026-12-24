@@ -21,6 +21,8 @@ enum PaywallReason {
     case count
     /// 잠긴 남은 인생 위젯을 눌러 열림
     case lifeWidget
+    /// 약속의 결과를 보려다 열림
+    case promises
 
     var showcaseID: String {
         switch self {
@@ -32,6 +34,7 @@ enum PaywallReason {
         case .freeTime:       return "freeTime"
         case .count:          return "count"
         case .lifeWidget:     return "lifeWidget"
+        case .promises:       return "promises"
         }
     }
 }
@@ -137,7 +140,7 @@ struct PaywallView: View {
 
     /// 들어온 자리의 칸. 세어 둔 것을 더 만들려던 Plus 사람은 Pro 를, 나머지는 Plus 를 먼저 본다.
     private var focus: StoreManager.Plan {
-        reason == .count && storeManager.hasPlus ? .pro : .plus
+        reason == .promises || (reason == .count && storeManager.hasPlus) ? .pro : .plus
     }
 
     private var selected: StoreManager.Plan? {
@@ -225,6 +228,8 @@ struct PaywallView: View {
                          detail: String(localized: "부모님, 아이, 여행처럼 세 가지 시간을 함께 세어요"), art: { CountThreeArt() }),
         ]
         let pro = [
+            LeeoShowcase(id: "promises", title: String(localized: "통한 약속 찾기"),
+                         detail: String(localized: "늦은 까닭마다 어떤 약속이 실제로 통했는지 보여 줘요"), systemImage: "checkmark.seal", tint: .ember),
             LeeoShowcase(id: "lifeWidget", title: String(localized: "남은 인생 위젯"),
                          detail: String(localized: "기대 수명까지 남은 시간을 홈 화면에서 봐요"), systemImage: "hourglass", tint: .ember),
             LeeoShowcase(id: "count", title: String(localized: "인생의 시간 무제한"),

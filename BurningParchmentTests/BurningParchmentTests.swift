@@ -72,15 +72,21 @@ final class LaunchAudienceTests: XCTestCase {
         XCTAssertFalse(a.showsWhatsNew)
     }
 
-    /// 안내를 끝내지 못하고 다시 연 사람은 여전히 안내를 본다 (새 소식이 아니라).
-    func testUnfinishedOnboardingStaysNewcomer() {
-        XCTAssertEqual(LaunchAudience.resolve(launchCount: 2, hasCompletedOnboarding: false,
-                                              lastSeenWhatsNew: current, current: current), .newcomer)
+    /// 쓰던 사람도 새 안내를 한 번 본다 — 새 소식을 봤든 안 봤든, 안내를 끝내지 못했든.
+    func testEveryoneSeesNewOnboardingOnce() {
+        for seen in ["", "1.0", current] {
+            let a = LaunchAudience.resolve(launchCount: 40, hasCompletedOnboarding: false,
+                                           lastSeenWhatsNew: seen, current: current)
+            XCTAssertEqual(a, .returningNeedsOnboarding)
+            XCTAssertTrue(a.showsOnboarding)
+            XCTAssertFalse(a.showsWhatsNew)
+        }
+        XCTAssertNotEqual(LaunchAudience.onboardingKey, "hasCompletedOnboarding", "예전 안내를 본 기록으로는 넘어가지 않는다")
     }
 
-    /// 예전 버전을 쓰다 업데이트한 사람 — 안내 기록은 없지만 새 소식만 본다.
-    func testUpdatedUserSeesWhatsNewOnce() {
-        XCTAssertEqual(LaunchAudience.resolve(launchCount: 40, hasCompletedOnboarding: false,
+    /// 안내를 본 뒤에는 새 소식만 한 번 본다.
+    func testAfterOnboardingOnlyWhatsNewOnce() {
+        XCTAssertEqual(LaunchAudience.resolve(launchCount: 40, hasCompletedOnboarding: true,
                                               lastSeenWhatsNew: "", current: current), .returningNeedsWhatsNew)
         XCTAssertEqual(LaunchAudience.resolve(launchCount: 41, hasCompletedOnboarding: true,
                                               lastSeenWhatsNew: current, current: current), .returning)
@@ -483,5 +489,246 @@ final class BurnPictureTests: XCTestCase {
 
         let scrap = FragmentScrapView(burnProgress: 0.4, edgePhase: 1)
         XCTAssertEqual(try image(scrap, .rightToLeft), try image(scrap, .leftToRight))
+    }
+}
+
+// MARK: - 이어 붙인 밤
+
+final class NightSheetTests: XCTestCase {
+    private let cal = Calendar.current
+
+    private func bed(_ day: Int, hour: Int = 23, month: Int = 12) -> Date {
+        cal.date(from: DateComponents(year: 2026, month: month, day: day, hour: hour))!
+    }
+
+    private func kept(_ bed: Date) -> ParchmentFragment {
+        ParchmentFragment(bedtimeDate: bed, burnProgress: 0.96, remainingSeconds: 600, edgePhase: 1)
+    }
+
+    func testNightsBecomeKeptBlankAndTonight() {
+        let sheet = NightSheet(month: bed(23), fragments: [kept(bed(20)), .fellAsleep(bedtimeDate: bed(21))],
+                               tonight: bed(23, hour: 0))
+        XCTAssertEqual(sheet.cell(of: 20), .kept)
+        XCTAssertEqual(sheet.cell(of: 21), .smoked)
+        XCTAssertEqual(sheet.cell(of: 22), .blank)
+        XCTAssertEqual(sheet.cell(of: 23), .tonight)
+        XCTAssertEqual(sheet.cell(of: 24), .blank)
+        XCTAssertEqual(sheet.keptCount, 2)
+    }
+
+    /// 앱을 쓰기 전의 날을 놓친 밤으로 태우지 않는다
+    func testDaysBeforeTheFirstPieceAreNotBurnt() {
+        let sheet = NightSheet(month: bed(23), fragments: [kept(bed(20))], tonight: bed(23, hour: 0))
+        XCTAssertEqual(sheet.cell(of: 1), .outside)
+        XCTAssertEqual(sheet.cell(of: 19), .outside)
+    }
+
+    /// 새벽에 잠드는 사람의 조각은 전날 자리에 붙는다 — 달이 바뀌는 밤도
+    func testBedtimeAfterMidnightBelongsToTheNightBefore() {
+        let sheet = NightSheet(month: bed(15, month: 11), fragments: [kept(bed(1, hour: 1))], tonight: bed(5, hour: 0))
+        XCTAssertEqual(sheet.cell(of: 30), .kept)
+    }
+
+    /// 어느 달, 어느 방향이든 날마다 제 칸이 하나씩 있다
+    func testEveryDayHasItsOwnCell() {
+        for month in 1...12 {
+            for mirrored in [false, true] {
+                let sheet = NightSheet(month: bed(1, month: month), fragments: [], tonight: bed(1, month: month), mirrored: mirrored)
+                let slots = (1...sheet.dayCount).map(sheet.index(of:))
+                XCTAssertEqual(Set(slots).count, sheet.dayCount)
+                XCTAssertEqual(sheet.cells.count % 7, 0)
+                XCTAssertTrue(slots.allSatisfy(sheet.cells.indices.contains))
+                XCTAssertEqual(slots[0] / 7, 0)
+            }
+        }
+    }
+}
+
+// MARK: - 요즘 어떤가
+
+final class NightWeekTests: XCTestCase {
+    private let cal = Calendar.current
+
+    private func week(_ days: [Int], tonight: Int = 23) -> NightWeek? {
+        // 0 이하의 날은 지난달로 넘어간다
+        func bed(_ d: Int) -> Date { cal.date(from: DateComponents(year: 2026, month: 12, day: d, hour: 23))! }
+        let pieces = days.map { ParchmentFragment(bedtimeDate: bed($0), burnProgress: 0.96, remainingSeconds: 600, edgePhase: 1) }
+        return NightWeek(fragments: pieces, nights: [], tonight: cal.startOfDay(for: bed(tonight)))
+    }
+
+    /// 오늘 밤은 아직 오지 않았으니 못한 밤으로 세지 않는다
+    func testTonightCountsOnlyOnceTheFireIsOut() {
+        let before = week([9, 20, 21, 22])!
+        XCTAssertEqual([before.kept, before.streak], [3, 3])
+        XCTAssertEqual(before.cells.last, .tonight)
+        let after = week([9, 20, 21, 22, 23])!
+        XCTAssertEqual([after.kept, after.streak], [4, 4])
+        XCTAssertEqual(after.cells.last, .kept)
+    }
+
+    /// 그 전 이레를 다 쓴 사람에게만 견준다
+    func testComparesOnlyWithAWeekThatWasLived() {
+        XCTAssertNil(week([10, 20, 21])!.previous)
+        let w = week([9, 16, 18, 20, 22])!
+        XCTAssertEqual(w.kept, 4)
+        XCTAssertEqual(w.previous, 1)
+        XCTAssertFalse(week([20, 21])!.isFull)
+        XCTAssertNil(week([]))
+    }
+
+    /// 이레에 다섯 번 지킨 사람에게 "3일째" 라고 줄여 말하지 않는다
+    func testMessagePicksTheMostEncouragingLine() {
+        XCTAssertEqual(week([9, 10, 11, 12, 13, 14, 17, 18, 20, 21, 22])!.message, String(localized: "최근 7일 중 \(5)번 지켰어요"))
+        XCTAssertEqual(week([20, 21, 22])!.message, String(localized: "\(3)일째 이어 붙이는 중이에요"))
+        XCTAssertEqual(week([9, 21, 22])!.message, String(localized: "그 전 7일보다 \(1)번 더 지켰어요"))
+        XCTAssertEqual(week([5])!.message, String(localized: "오늘 밤 한 조각부터 다시 시작해요"))
+    }
+
+    /// 불을 끄기 전에는 오늘 밤을 더한 날수를 미리 보여 준다
+    func testInvitationCountsTonightIn() {
+        XCTAssertEqual(week([20, 21, 22])!.invitation, String(localized: "오늘 밤까지 붙이면 \(4)일째예요"))
+        XCTAssertEqual(week([9, 20, 21, 22, 23])!.arrival, String(localized: "\(4)일째 이어 붙이는 중이에요"))
+        XCTAssertEqual(week([20, 22])!.invitation, String(localized: "불을 끄면 오늘 밤 조각이 여기 붙어요"))
+    }
+
+    func testMonthIsComparedUpToTheSameDay() {
+        // 11월 1 · 2 · 28일, 12월 1 · 2 · 3일. 22일까지만 견주므로 11월은 둘
+        XCTAssertEqual(week([-29, -28, -2, 1, 2, 3])!.monthGain, 1)
+        XCTAssertNil(week([-20, 1, 2, 3])!.monthGain)
+    }
+}
+
+// MARK: - 위로
+
+final class ComfortTests: XCTestCase {
+    /// 그날 밤에는 같은 말, 다음 날에는 다른 말
+    func testEachNightHasItsOwnLine() {
+        let cal = Calendar.current
+        let day = cal.date(from: DateComponents(year: 2026, month: 12, day: 28))!
+        let week = (0..<7).map { Comfort.line(for: cal.date(byAdding: .day, value: $0, to: day)!) }
+        XCTAssertEqual(Set(week).count, 7)
+        XCTAssertEqual(Comfort.line(for: day), Comfort.line(for: day.addingTimeInterval(3600)))
+    }
+}
+
+// MARK: - 통한 약속
+
+final class NightReportTests: XCTestCase {
+    private let cal = Calendar.current
+    private func bed(_ d: Int) -> Date { cal.date(from: DateComponents(year: 2026, month: 12, day: d, hour: 23))! }
+
+    private func late(_ d: Int) -> NightRecord {
+        var n = NightRecord(bedtimeDate: bed(d), wakeDate: bed(d).addingTimeInterval(8 * 3600))
+        n.outcome = .reported
+        n.charredSeconds = 2700
+        return n
+    }
+
+    /// 약속은 다음 날 밤으로 가르고, 어땠는지 모르는 밤은 세지 않는다
+    func testPromiseIsJudgedByTheNextNight() {
+        let excuses = [1, 3, 5, 7].map { BedtimeExcuse(date: bed($0), reason: "", nextAction: "폰을 거실에", snag: .phone) }
+        let kept = [2, 6].map { ParchmentFragment(bedtimeDate: bed($0), burnProgress: 0.96, remainingSeconds: 600, edgePhase: 1) }
+        let report = NightReport(records: [1, 3, 4, 5, 7].map(late), excuses: excuses, fragments: kept)
+        XCTAssertEqual(report.promises, [.init(text: "폰을 거실에", tried: 3, kept: 2)])
+        XCTAssertEqual(report.snags, [.init(snag: .phone, count: 4)])
+        XCTAssertFalse(report.isReady)
+    }
+
+    /// 한 번 통한 것이 여러 번 해 본 것보다 앞에 서지 않는다
+    func testOneLuckyNightDoesNotComeFirst() {
+        let lucky = [BedtimeExcuse(date: bed(10), reason: "", nextAction: "한 번", snag: .work)]
+        let tried = [1, 3, 5].map { BedtimeExcuse(date: bed($0), reason: "", nextAction: "세 번", snag: .phone) }
+        let kept = [2, 4, 11].map { ParchmentFragment(bedtimeDate: bed($0), burnProgress: 0.96, remainingSeconds: 600, edgePhase: 1) }
+        let report = NightReport(records: [1, 3, 5, 6, 10].map(late), excuses: lucky + tried, fragments: kept)
+        XCTAssertEqual(report.promises.map(\.text), ["세 번", "한 번"])
+        XCTAssertFalse(report.promises[1].isTelling)
+    }
+
+    func testSampleIsReadyToShow() {
+        XCTAssertTrue(NightReport.sample.isReady)
+        XCTAssertTrue(NightReport(snags: [], promises: []).snags.isEmpty)
+    }
+}
+
+// MARK: - 넘겨 탄 밤
+
+final class NightLoopTests: XCTestCase {
+    private let cal = Calendar.current
+
+    private func bed(_ day: Int, hour: Int = 23) -> Date {
+        cal.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour))!
+    }
+
+    private func plan(now: Date, promise: String? = nil, isOut: Bool = false) -> [NightNotice] {
+        NightNotice.plan(bedDate: bed(23), now: now, promise: promise, lateSeconds: 47 * 60, isOut: isOut)
+    }
+
+    func testEveningCallsThreeTimesAndKeepsGoingForThreeNights() {
+        let notices = plan(now: bed(23, hour: 12))
+        XCTAssertEqual(Set(notices.map(\.id)), Set(NightNotice.allIDs))
+        XCTAssertEqual(notices.first { $0.id == NightNotice.overID }?.date, bed(23).addingTimeInterval(600))
+        XCTAssertEqual(notices.filter(\.isQuiet).map(\.id), [NightNotice.overID])
+    }
+
+    /// 어젯밤의 약속은 오늘 밤 알림에만 실린다
+    func testPromiseComesBackOnlyTonight() {
+        let notices = plan(now: bed(23, hour: 12), promise: "폰을 거실에")
+        XCTAssertTrue(notices.first { $0.id == NightNotice.hourID }!.body.hasPrefix("폰을 거실에\n"))
+        XCTAssertFalse(notices.first { $0.id == NightNotice.hourID(night: 1) }!.body.contains("폰을 거실에"))
+    }
+
+    func testNothingMoreTonightOnceTheFireIsOut() {
+        let ids = plan(now: bed(23).addingTimeInterval(-1700), isOut: true).map(\.id)
+        XCTAssertEqual(ids, [NightNotice.hourID(night: 1), NightNotice.hourID(night: 2)])
+    }
+
+    /// 답한 밤만 구멍에 시간이 남고, 10분 안쪽은 제시간이다
+    func testSheetCountsOnlyAnsweredLateNights() {
+        func night(_ day: Int, late: TimeInterval?) -> NightRecord {
+            var n = NightRecord(bedtimeDate: bed(day), wakeDate: bed(day).addingTimeInterval(8 * 3600))
+            n.outcome = late == nil ? .unanswered : .reported
+            n.charredSeconds = late.map { n.lateSeconds(sleptAt: n.bedtimeDate.addingTimeInterval($0)) } ?? 0
+            return n
+        }
+        let sheet = NightSheet(month: bed(23), fragments: [], nights: [night(20, late: 2820), night(21, late: 300)],
+                               tonight: bed(23, hour: 0))
+        XCTAssertEqual(sheet.cell(of: 20), .late)
+        XCTAssertEqual(sheet.lateSeconds, 2820)
+        XCTAssertEqual(sheet.late.keys.sorted(), [20])
+        XCTAssertEqual(sheet.cell(of: 19), .outside)
+        XCTAssertEqual(sheet.cell(of: 22), .blank, "어땠는지 모르는 밤은 태우지 않는다")
+    }
+
+    /// 불 끄는 걸 잊고 잠든 밤은 새벽에 열어도 타 있지 않다
+    func testFireGoesOutAloneForThoseWhoFellAsleep() {
+        var n = NightRecord(bedtimeDate: bed(20), wakeDate: bed(20).addingTimeInterval(8 * 3600))
+        let dawn = bed(20).addingTimeInterval(7 * 3600)
+        XCTAssertTrue(n.wentOutAlone(now: dawn))
+        XCTAssertEqual(n.liveBurnProgress(now: dawn), 0)
+        XCTAssertFalse(n.hasAwakeTrace)
+
+        // 한 시간을 깨어 있다 잠들었으면 거기까지만 타 있다
+        n.lastAwakeAt = bed(20).addingTimeInterval(3600)
+        XCTAssertEqual(n.liveBurnProgress(now: dawn), 1.0 / 8, accuracy: 0.001)
+        XCTAssertTrue(n.hasAwakeTrace)
+
+        // 아직 깨어 있을 만한 때에는 그대로 탄다
+        XCTAssertFalse(n.wentOutAlone(now: bed(20).addingTimeInterval(7200)))
+        XCTAssertEqual(n.liveBurnProgress(now: bed(20).addingTimeInterval(7200)), 0.25, accuracy: 0.001)
+    }
+
+    /// 자다 깨서 연 것을 늦게 잔 것으로 짐작하지 않는다
+    func testWakingAtDawnIsNotSuggestedAsBedtime() {
+        let manager = NightManager()
+        let start = cal.date(from: DateComponents(year: 2031, month: 1, day: 1, hour: 23))!
+        let night = DateInterval(start: start, duration: 8 * 3600)
+        manager.noteAwake(in: night, at: start.addingTimeInterval(40 * 60))
+        manager.noteAwake(in: night, at: start.addingTimeInterval(6 * 3600))
+        XCTAssertEqual(manager.record(forBedtime: start)?.suggestedSleepAt, start.addingTimeInterval(40 * 60))
+    }
+
+    func testAnswersFromOlderVersionsStillOpen() throws {
+        let old = #"{"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF","date":0,"reason":"영상","nextAction":"","createdAt":0}"#
+        XCTAssertNil(try JSONDecoder().decode(BedtimeExcuse.self, from: Data(old.utf8)).snag)
     }
 }

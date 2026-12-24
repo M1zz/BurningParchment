@@ -53,7 +53,7 @@
       "type" : "NonConsumable"
     },
     {
-      "displayPrice" : "9.99",
+      "displayPrice" : "5.99",
       "familyShareable" : false,
       "internalID" : "AFEB19F2-9B7C-439B-BF15-5999FDD46930",
       "localizations" : [
@@ -73,7 +73,7 @@
       "type" : "Consumable"
     },
     {
-      "displayPrice" : "4.99",
+      "displayPrice" : "2.99",
       "familyShareable" : false,
       "internalID" : "AF2C0242-5371-4371-A47A-8DE2FF5F9E23",
       "localizations" : [
@@ -153,7 +153,7 @@
       "type" : "Consumable"
     },
     {
-      "displayPrice" : "3.99",
+      "displayPrice" : "0.99",
       "familyShareable" : false,
       "internalID" : "gift_plus_year",
       "localizations" : [
@@ -173,7 +173,7 @@
       "type" : "Consumable"
     },
     {
-      "displayPrice" : "7.99",
+      "displayPrice" : "2.49",
       "familyShareable" : false,
       "internalID" : "gift_pro_year",
       "localizations" : [

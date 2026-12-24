@@ -38,22 +38,24 @@ NAME_MAX, DESC_MAX = 30, 55
 B = "com.burningparchment.app"
 
 # 평생 (비소모성): 상품 → 미국 값
-LIFETIMES = {f"{B}.plus": "12.99", f"{B}.pro": "29.99"}
+# 2026-12-14 에 내렸다 (app-portfolio/scripts/asc-app-prices.py — 경쟁 앱보다 싸게).
+LIFETIMES = {f"{B}.plus": "2.99", f"{B}.pro": "5.99"}
 
 # 연 구독: 상품 → (미국 값, 그룹 단계 — 1 이 가장 높다)
-SUBSCRIPTIONS = {f"{B}.pro.yearly": ("9.99", 1), f"{B}.plus.yearly": ("4.99", 2)}
+SUBSCRIPTIONS = {f"{B}.pro.yearly": ("2.99", 1), f"{B}.plus.yearly": ("1.49", 2)}
 GROUP_NAME = "Burning Parchment Plans"
 
 # 선물 = 소모성. 사는 사람은 아무것도 열리지 않고, 앱이 App Store 오퍼 코드 한 장을 꺼내 보낼 링크로 준다.
 GIFTS = {f"{B}.gift.pro": f"{B}.pro", f"{B}.gift.plus": f"{B}.plus"}
 
-# 연 구독 첫 해 (미국 기준 값, 다른 지역은 애플의 같은 값 환산)
-FIRST_YEAR = {f"{B}.plus.yearly": "2.49", f"{B}.pro.yearly": "4.99"}
+# 연 구독 첫 해 = 정가의 반값 (미국 기준 값, 다른 지역은 애플의 같은 값 환산)
+# ⚠️ 연 구독 값을 바꾸면 이것도 같이 바꾼다. 안 바꾸면 첫 해가 정가보다 비싸진다 (2026-12-24 에 고침).
+FIRST_YEAR = {f"{B}.plus.yearly": "0.79", f"{B}.pro.yearly": "1.49"}
 
 # 평생 값 올리기: 상품 → (새 미국 값, 시작일). LeeoKit `LeeoLadderSchedule.lifetimePriceChange` 와 같은 날.
 # 선물은 그 칸 평생과 언제나 같은 값이어야 해서 함께 올린다.
-# 2026-11-08 사용자 결정으로 예정(11-17)보다 앞당겨 오늘부터 올린다.
-PRICE_CHANGES = {f"{B}.pro": ("29.99", "2026-11-08"), f"{B}.gift.pro": ("29.99", "2026-11-08")}
+# 지금은 예정된 것이 없다 (11-08 의 $29.99 는 12-14 에 $5.99 로 내렸다).
+PRICE_CHANGES = {}
 
 PLACE = "Settings (gear icon, top right) > Plans & Support"
 REVIEW_NOTES = {

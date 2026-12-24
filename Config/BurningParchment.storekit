@@ -13,7 +13,7 @@
   "nonRenewingSubscriptions" : [],
   "products" : [
     {
-      "displayPrice" : "29.99",
+      "displayPrice" : "5.99",
       "familyShareable" : false,
       "internalID" : "6758995391",
       "localizations" : [
@@ -33,7 +33,7 @@
       "type" : "NonConsumable"
     },
     {
-      "displayPrice" : "12.99",
+      "displayPrice" : "2.99",
       "familyShareable" : false,
       "internalID" : "08C27B5D-C909-49EA-BF33-44ADB696C78E",
       "localizations" : [
@@ -53,7 +53,7 @@
       "type" : "NonConsumable"
     },
     {
-      "displayPrice" : "29.99",
+      "displayPrice" : "9.99",
       "familyShareable" : false,
       "internalID" : "AFEB19F2-9B7C-439B-BF15-5999FDD46930",
       "localizations" : [
@@ -73,7 +73,7 @@
       "type" : "Consumable"
     },
     {
-      "displayPrice" : "12.99",
+      "displayPrice" : "4.99",
       "familyShareable" : false,
       "internalID" : "AF2C0242-5371-4371-A47A-8DE2FF5F9E23",
       "localizations" : [
@@ -133,7 +133,7 @@
       "type" : "Consumable"
     },
     {
-      "displayPrice" : "9.99",
+      "displayPrice" : "5.99",
       "familyShareable" : false,
       "internalID" : "640CC303-4897-426C-AF9B-BABB5CD188CD",
       "localizations" : [
@@ -210,7 +210,7 @@
         {
           "adHocOffers" : [],
           "codeOffers" : [],
-          "displayPrice" : "9.99",
+          "displayPrice" : "2.99",
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "6819BE2C-7547-433C-B137-AB7C71DA710F",
@@ -237,7 +237,7 @@
         {
           "adHocOffers" : [],
           "codeOffers" : [],
-          "displayPrice" : "4.99",
+          "displayPrice" : "1.49",
           "familyShareable" : false,
           "groupNumber" : 2,
           "internalID" : "D27AC492-9841-4F6C-A8A9-401F4C68548A",

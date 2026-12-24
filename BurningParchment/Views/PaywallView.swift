@@ -209,9 +209,9 @@ struct PaywallView: View {
 
     // MARK: - 그림 장
 
-    /// 고른 칸에서 열리는 것만. 막힌 기능이 맨 앞. 다 가진 사람에게는 전부.
-    private var showcases: [LeeoShowcase] {
-        let plus = [
+    /// Plus 가 여는 것 · Pro 가 더 여는 것. 회원 카드 화면도 같은 말을 쓴다(`StoreManager.Plan.card`).
+    fileprivate static var plusPages: [LeeoShowcase] {
+        [
             LeeoShowcase(id: "freeTime", title: String(localized: "불타는 자유시간"),
                          detail: String(localized: "일주일 중 나만의 시간이 지날 때만 양피지가 타요"), art: { FreeTimeArt() }),
             LeeoShowcase(id: "theme", title: String(localized: "양피지·불꽃 테마"),
@@ -227,7 +227,9 @@ struct PaywallView: View {
             LeeoShowcase(id: "count", title: String(localized: "인생의 시간 3개"),
                          detail: String(localized: "부모님, 아이, 여행처럼 세 가지 시간을 함께 세어요"), art: { CountThreeArt() }),
         ]
-        let pro = [
+    }
+    fileprivate static var proPages: [LeeoShowcase] {
+        [
             LeeoShowcase(id: "promises", title: String(localized: "통한 약속 찾기"),
                          detail: String(localized: "늦은 까닭마다 어떤 약속이 실제로 통했는지 보여 줘요"), systemImage: "checkmark.seal", tint: .ember),
             LeeoShowcase(id: "lifeWidget", title: String(localized: "남은 인생 위젯"),
@@ -239,6 +241,11 @@ struct PaywallView: View {
             LeeoShowcase(id: "future", title: String(localized: "앞으로의 Pro 기능"),
                          detail: String(localized: "새로 생기는 Pro 기능도 모두 포함돼요"), systemImage: "sparkles", tint: .ember),
         ]
+    }
+
+    /// 고른 칸에서 열리는 것만. 막힌 기능이 맨 앞. 다 가진 사람에게는 전부.
+    private var showcases: [LeeoShowcase] {
+        let plus = Self.plusPages, pro = Self.proPages
         // Plus 장을 하나씩 이어 붙일 때는 같은 것을 한 장에 모은 'Plus 기능 전부' 를 뺀다.
         let proWithPlus = pro.filter { $0.id != "plusAll" } + plus.filter { $0.id != "count" }
         var pages: [LeeoShowcase]
@@ -320,4 +327,23 @@ struct PaywallView: View {
 #Preview {
     PaywallView(reason: .count)
         .environmentObject(StoreManager())
+}
+
+// MARK: - 회원 카드 화면에 넘길 지금 요금제 (→ LeeoPlanLink)
+
+extension StoreManager.Plan {
+    /// 무료면 nil. 새로 열린 것부터, 아래 칸에서 열린 것까지 적는다.
+    @MainActor var card: LeeoPlan? {
+        let pages: [LeeoShowcase]
+        switch self {
+        case .free: return nil
+        case .plus: pages = PaywallView.plusPages
+        case .pro:  pages = PaywallView.proPages.filter { $0.id != "plusAll" } + PaywallView.plusPages.filter { $0.id != "count" }
+        }
+        let icons = ["freeTime": "flame", "theme": "paintpalette", "fragmentExport": "square.and.arrow.up",
+                     "bookExport": "book.closed", "insights": "chart.bar", "deadline": "flag.checkered",
+                     "count": "infinity", "promises": "checkmark.seal", "lifeWidget": "hourglass"]
+        return LeeoPlan(id: self == .pro ? "pro" : "plus", name: self == .pro ? "Pro" : "Plus",
+                        features: pages.map { .init(icon: icons[$0.id] ?? "sparkles", title: $0.title, detail: $0.detail) })
+    }
 }

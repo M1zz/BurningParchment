@@ -485,21 +485,25 @@ struct SettingsView: View {
         SettingsGroup(title: LeeoTipText.planSection,
                       footer: storeManager.hasPlus ? nil
                         : String(localized: "불타는 자유시간, 빛깔과 불꽃 종류, 조각 카드, 회고 책 PDF, 한 해의 재 흐름, 데드라인 무제한을 이용해보세요.")) {
-            // 요금제 — 화면으로 넘어간다. 이미 Pro 면 지금 자리를 보러 간다.
-            NavigationLink {
-                PaywallView(embedded: true)
-                    .environmentObject(storeManager)
-            } label: {
-                SettingsRow(icon: storeManager.hasPlus ? "checkmark.seal" : "sparkles", title: String(localized: "요금제")) {
-                    HStack(spacing: 6) {
-                        Text(planName)
-                            .scaledFont(size: 14, weight: .semibold)
-                            .foregroundColor(.ember)
-                        SettingsChevron()
+            // 산 사람은 이 자리에서 내 회원 카드로, 무료면 요금제 화면으로 간다.
+            if let plan = storeManager.plan.card {
+                MemberCardRow(plan: plan, storeManager: storeManager)
+            } else {
+                NavigationLink {
+                    PaywallView(embedded: true)
+                        .environmentObject(storeManager)
+                } label: {
+                    SettingsRow(icon: "sparkles", title: String(localized: "요금제")) {
+                        HStack(spacing: 6) {
+                            Text(planName)
+                                .scaledFont(size: 14, weight: .semibold)
+                                .foregroundColor(.ember)
+                            SettingsChevron()
+                        }
                     }
                 }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
 
             remainingCountRow
 
@@ -513,9 +517,6 @@ struct SettingsView: View {
                 }
                 .buttonStyle(.plain)
             }
-
-            // 내 회원 카드 — 등급(요금제 · 응원)이 있을 때만 선다.
-            MemberCardRow()
 
             // 개발자 응원하기(팁) — 후원 단계 배지가 줄 안에 선다. 판매 중인 팁이 있어야 선다(문구는 LeeoKit 카탈로그).
             if let tipJar = storeManager.tipJar {
@@ -685,17 +686,18 @@ private struct LeeoRowFit: ViewModifier {
 /// ⚠️ 문구는 LeeoKit 카탈로그(`LeeoGiftText`)에 있다.
 /// 설정 ▸ 내 회원 카드. 등급(요금제 · 응원)이 있을 때만 선다. 문구 · 카드 화면은 LeeoKit 것을 그대로 쓴다.
 private struct MemberCardRow: View {
+    let plan: LeeoPlan
+    @ObservedObject var storeManager: StoreManager
     @ObservedObject private var membership = LeeoMembership.shared
 
     var body: some View {
-        if let grade = membership.grade {
-            SettingsDivider()
+        if let grade = LeeoCardGrade.of(planID: plan.id, supporter: membership.supporter) {
             NavigationLink {
-                LeeoMemberCardView<BurningParchmentSpec>()
+                LeeoMemberCardView<BurningParchmentSpec>(plan) { PaywallView().environmentObject(storeManager) }
             } label: {
                 SettingsRow(icon: "creditcard.fill", title: LeeoMemberCardText.entry) {
                     HStack(spacing: 6) {
-                        Text(grade.title)
+                        Text(verbatim: plan.name)
                             .scaledFont(size: 14, weight: .semibold)
                             .foregroundColor(.ember)
                         SettingsChevron()

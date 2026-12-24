@@ -22,6 +22,7 @@ class FragmentManager: ObservableObject {
     // MARK: - Mutations
 
     func add(_ fragment: ParchmentFragment) {
+        reload()
         // 하룻밤에 조각은 하나 — 같은 밤을 다시 끄면 새 조각으로 바꾼다
         fragments.removeAll { abs($0.bedtimeDate.timeIntervalSince(fragment.bedtimeDate)) < 1 }
         fragments.insert(fragment, at: 0)
@@ -30,12 +31,14 @@ class FragmentManager: ObservableObject {
 
     /// 뒷면에 한 줄을 적는다
     func setPhrase(_ phrase: String, for id: UUID) {
+        reload()
         guard let i = fragments.firstIndex(where: { $0.id == id }) else { return }
         fragments[i].phrase = phrase.trimmingCharacters(in: .whitespacesAndNewlines)
         save()
     }
 
     func delete(_ fragment: ParchmentFragment) {
+        reload()
         fragments.removeAll { $0.id == fragment.id }
         save()
     }
@@ -50,11 +53,15 @@ class FragmentManager: ObservableObject {
         }
     }
 
+    /// 위젯이나 알림에서 끈 조각을 읽어 온다. 고치기 전에도 불러 옛 목록이 새 조각을 덮지 않게 한다.
+    func reload() { load() }
+
     private func load() {
         guard let data = sd?.data(forKey: key) else { return }
         do {
             let decoded = try JSONDecoder().decode([ParchmentFragment].self, from: data)
-            fragments = decoded.sorted { $0.bedtimeDate > $1.bedtimeDate }
+            let sorted = decoded.sorted { $0.bedtimeDate > $1.bedtimeDate }
+            if sorted != fragments { fragments = sorted }
         } catch {
             AppLog.storage.fault("조각을 읽지 못함 (\(data.count) bytes): \(error.localizedDescription, privacy: .public)")
         }

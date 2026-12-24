@@ -39,6 +39,10 @@ struct ParchmentEntry: TimelineEntry {
     let isActive: Bool
     let isBeforeWakeTime: Bool
     let remainingSeconds: TimeInterval
+    /// 여기서 바로 불을 끌 수 있다 (취침 30분 전부터)
+    var canPutOut = false
+    /// 오늘 밤 불을 껐다
+    var isOut = false
 
     var percentRemaining: Int { Int((1.0 - progress) * 100) }
 
@@ -49,12 +53,13 @@ struct ParchmentEntry: TimelineEntry {
         return h > 0 ? String(localized: "\(h)시간 \(m)분") : String(localized: "\(m)분")
     }
 
-    enum DisplayMode { case burning, sleeping, wakeUpSoon }
+    enum DisplayMode { case burning, out, sleeping, wakeUpSoon }
 
     var displayMode: DisplayMode {
         guard period == .daily else { return .burning }
+        if isBeforeWakeTime, remainingSeconds <= 1800 { return .wakeUpSoon }
+        if isOut { return .out }
         if isActive { return .burning }
-        if isBeforeWakeTime { return remainingSeconds <= 1800 ? .wakeUpSoon : .sleeping }
         return .sleeping
     }
 }
@@ -108,14 +113,17 @@ struct ParchmentProvider: TimelineProvider {
     private func calculate(for date: Date) -> ParchmentEntry {
         let bedH  = sd?.object(forKey: "bedtimeHour")   as? Int ?? 23
         let bedM  = sd?.object(forKey: "bedtimeMinute") as? Int ?? 0
-        let wakeH = sd?.object(forKey: "wakeHour")      as? Int ?? 7
-        let wakeM = sd?.object(forKey: "wakeMinute")    as? Int ?? 0
 
         let bedtimeStr = TimeFormat.short(hour: bedH, minute: bedM)
 
-        let (dailyProg, remSec, isActive, isBeforeWake, _) = dailyProgress(
-            date: date, wakeH: wakeH, wakeM: wakeM, bedH: bedH, bedM: bedM
-        )
+        // 앱과 같은 하루를 쓴다 — 자정을 넘겨 자는 사람도 취침까지는 타고 있어야 한다
+        let day = TonightFire.day(at: date, defaults: sd)
+        let isActive = day.map { date < $0.bed } ?? false
+        let isBeforeWake = !isActive
+        let dailyProg = isActive ? day?.progress(at: date) ?? 0 : 0
+        let isOut = day.map { TonightFire.isOut(bed: $0.bed) } ?? false
+        // 불을 끈 밤에는 기상까지를 센다
+        let remSec = day.map { (isActive && !isOut ? $0.bed : $0.nextWake).timeIntervalSince(date) } ?? 0
         let cal = Calendar.current
 
         var prog: Double = 0
@@ -157,29 +165,9 @@ struct ParchmentProvider: TimelineProvider {
             date: date, period: period, progress: prog,
             remainingText: remText,
             bedtimeString: bedtimeStr,
-            isActive: isActive, isBeforeWakeTime: isBeforeWake, remainingSeconds: remSec
+            isActive: isActive, isBeforeWakeTime: isBeforeWake, remainingSeconds: remSec,
+            canPutOut: period == .daily && isActive && !isOut && day?.canPutOut(at: date) == true, isOut: isOut
         )
-    }
-
-    // (progress, remainingSeconds, isActive, isBeforeWakeTime, bedDate)
-    private func dailyProgress(date: Date, wakeH: Int, wakeM: Int, bedH: Int, bedM: Int) -> (Double, TimeInterval, Bool, Bool, Date?) {
-        let cal = Calendar.current
-        var wc = cal.dateComponents([.year, .month, .day], from: date)
-        wc.hour = wakeH; wc.minute = wakeM; wc.second = 0
-        guard let todayWake = cal.date(from: wc) else { return (0, 0, false, true, nil) }
-
-        if date >= todayWake {
-            var bc = cal.dateComponents([.year, .month, .day], from: date)
-            bc.hour = bedH; bc.minute = bedM; bc.second = 0
-            guard var bed = cal.date(from: bc) else { return (0, 0, false, false, nil) }
-            if bed <= todayWake { bed = cal.date(byAdding: .day, value: 1, to: bed)! }
-            let total = bed.timeIntervalSince(todayWake)
-            let rem   = bed.timeIntervalSince(date)
-            if rem <= 0 { return (1.0, 0, false, false, nil) }
-            return (min(max(1.0 - rem / total, 0), 1), rem, true, false, bed)
-        } else {
-            return (0, todayWake.timeIntervalSince(date), false, true, nil)
-        }
     }
 
     private func formatSeconds(_ seconds: TimeInterval) -> String {
@@ -298,6 +286,45 @@ struct BurningHeartView: View {
     }
 }
 
+// MARK: - 불 끄기
+
+/// 앱을 열지 않고 끄는 단추
+struct PutOutButton: View {
+    var body: some View {
+        Button(intent: PutOutFireIntent()) {
+            Text("불 끄기")
+                .font(.body.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .foregroundColor(.black)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 7)
+                .background(Capsule().fill(.orange))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// 불을 끈 밤 — 아침까지 이대로다
+private struct FireOutContent: View {
+    var body: some View {
+        VStack(spacing: 8) {
+            Image(systemName: "moon.zzz.fill")
+                .font(.largeTitle)
+                .foregroundColor(.orange.opacity(0.8))
+            Text("불이 꺼졌어요")
+                .font(.body.weight(.medium))
+                .foregroundColor(.white)
+            Text("잘 자요")
+                .font(.body)
+                .foregroundColor(.white.opacity(0.65))
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
 // MARK: - Small Widget Content
 
 private struct SmallWidgetContent: View {
@@ -305,7 +332,7 @@ private struct SmallWidgetContent: View {
 
     var body: some View {
         GeometryReader { geo in
-            let side = min(geo.size.width, geo.size.height) * 0.55
+            let side = min(geo.size.width, geo.size.height) * (entry.canPutOut ? 0.4 : 0.55)
             VStack(spacing: 6) {
                 switch entry.displayMode {
                 case .burning:
@@ -320,13 +347,14 @@ private struct SmallWidgetContent: View {
                     .minimumScaleFactor(0.7)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity, alignment: .center)
+                    if entry.canPutOut { PutOutButton() }
                     if entry.period != .daily {
                         Text(entry.period.label)
                             .font(.system(size: 10))
                             .foregroundColor(.gray.opacity(0.6))
                     }
 
-                case .sleeping:
+                case .sleeping, .out:
                     BurningHeartView()
                         .frame(width: side, height: side)
                     Text("수면 중")
@@ -361,7 +389,7 @@ private struct MediumWidgetContent: View {
                         .frame(width: side, height: side)
                     burningInfo
 
-                case .sleeping:
+                case .sleeping, .out:
                     BurningHeartView()
                         .frame(width: side, height: side)
                     sleepInfo
@@ -401,7 +429,9 @@ private struct MediumWidgetContent: View {
 
             progressBar
 
-            if entry.period == .daily {
+            if entry.canPutOut {
+                PutOutButton()
+            } else if entry.period == .daily {
                 HStack(spacing: 4) {
                     Image(systemName: "moon.fill")
                         .font(.system(size: 10))
@@ -483,7 +513,7 @@ private struct LargeWidgetContent: View {
                         .frame(width: side, height: side)
                     burningInfo
 
-                case .sleeping:
+                case .sleeping, .out:
                     BurningHeartView()
                         .frame(width: side, height: side)
                     sleepInfo
@@ -538,7 +568,9 @@ private struct LargeWidgetContent: View {
             }
             .padding(.horizontal, 24)
 
-            if entry.period == .daily {
+            if entry.canPutOut {
+                PutOutButton()
+            } else if entry.period == .daily {
                 HStack(spacing: 6) {
                     Image(systemName: "moon.fill")
                         .font(.system(size: 12))
@@ -592,10 +624,14 @@ struct BedtimeHomeWidgetView: View {
     let entry: ParchmentEntry
 
     var body: some View {
-        switch family {
-        case .systemMedium: MediumWidgetContent(entry: entry)
-        case .systemLarge:  LargeWidgetContent(entry: entry)
-        default:            SmallWidgetContent(entry: entry)
+        if entry.displayMode == .out {
+            FireOutContent()
+        } else {
+            switch family {
+            case .systemMedium: MediumWidgetContent(entry: entry)
+            case .systemLarge:  LargeWidgetContent(entry: entry)
+            default:            SmallWidgetContent(entry: entry)
+            }
         }
     }
 }

@@ -21,7 +21,7 @@ configFiles:
 packages:
   LeeoKit:
     url: https://github.com/M1zz/LeeoKit.git
-    from: 3.96.0
+    from: 3.98.0
 
 schemes:
   BurningParchment:
@@ -93,6 +93,7 @@ targets:
         CFBundleDisplayName: "Burning Parchment"
         NSSupportsLiveActivities: true
         NSMicrophoneUsageDescription: "취침 30분 전, 양피지에 후 불어 불을 끌 때 입김의 세기만 확인합니다. 소리는 녹음하거나 저장하지 않습니다."
+        NSMotionUsageDescription: "폰이 마지막으로 움직인 시각으로 어젯밤 잠든 때를 짐작합니다. 기록은 기기 밖으로 나가지 않습니다."
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.burningparchment.app
@@ -118,6 +119,12 @@ targets:
       - path: BurningParchment/Models/Deadline.swift
       - path: BurningParchment/Models/LifeSpan.swift
       - path: BurningParchment/Models/TimeFormat.swift
+      # 위젯에서 바로 불을 끈다 (TonightFire) — 앱과 같은 기록을 남긴다
+      - path: BurningParchment/Models/TonightFire.swift
+      - path: BurningParchment/Models/FragmentManager.swift
+      - path: BurningParchment/Models/ParchmentFragment.swift
+      - path: BurningParchment/Models/NightRecord.swift
+      - path: BurningParchment/Support/AppLog.swift
       - path: BurningParchment/Views/MiniParchmentView.swift
     info:
       path: BurningParchmentWidgets/Info.plist

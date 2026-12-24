@@ -202,7 +202,7 @@ struct BlowOutView: View {
                         .monospacedDigit()
                 }
                 if detector.availability == .unavailable {
-                    // 불은 입김으로만 꺼진다 — 누르기 같은 다른 길은 두지 않는다
+                    // 이 화면의 불은 입김으로만 꺼진다 — 눌러서 끄는 길은 위젯과 알림에 있다
                     Text("입김의 세기만 확인하고 소리는 녹음하지 않아요")
                         .scaledFont(size: 11)
                         .foregroundColor(.inkMuted.opacity(0.5))

@@ -31,6 +31,9 @@ struct MorningCheckInView: View {
     @State private var sleptAt: Date
     @State private var snag: NightSnag?
     @State private var ownPromise = ""
+    /// 폰이 멈춘 때로 짐작한 잠든 시각
+    @State private var guess: Date?
+    @State private var canAskMotion = SleepMotion.canAsk
     /// 늦은 이유를 펼쳤는가
     @State private var wasLate = false
 
@@ -83,13 +86,16 @@ struct MorningCheckInView: View {
             wasLate = knownSleptAt != nil || record?.hasAwakeTrace == true
             sleptAt = min(max(guess, sleepRange.lowerBound), sleepRange.upperBound)
         }
+        .task { if SleepMotion.isAuthorized { await guessFromMotion() } }
     }
 
     // MARK: - 1. 뭐가 걸렸나
 
     private var askStep: some View {
         VStack(spacing: 28) {
-            if wasLate {
+            if let guess {
+                title("\(TimeFormat.short(guess))쯤 잠든 것 같아요. 맞나요?")
+            } else if wasLate {
                 title("어젯밤은 어땠나요?")
             } else {
                 VStack(spacing: 10) {
@@ -116,6 +122,39 @@ struct MorningCheckInView: View {
                     .foregroundColor(.inkMuted)
                     .frame(minHeight: 44)
             }
+
+            if canAskMotion { motionOffer }
+        }
+    }
+
+    /// 권한은 쓸모가 보이는 이 자리에서, 누를 때만 묻는다
+    private var motionOffer: some View {
+        VStack(spacing: 6) {
+            Button("잠든 시각을 대신 짐작해 드릴까요?") { Task { await guessFromMotion() } }
+                .font(.body.weight(.medium))
+                .foregroundColor(.ember)
+                .frame(minHeight: 44)
+            Text("폰이 마지막으로 움직인 시각만 봐요. 기록은 폰 밖으로 나가지 않아요")
+                .font(.body)
+                .foregroundColor(.inkMuted)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func guessFromMotion() async {
+        let before = sleptAt
+        let motion = await SleepMotion.sleepOnset(in: night)
+        canAskMotion = SleepMotion.canAsk
+        // 건강 앱 기록이 더 정확하고, 그새 직접 고쳤거나 답했으면 그 답이 먼저다
+        guard let motion, knownSleptAt == nil, snag == nil, sleptAt == before else { return }
+        // 이 앱을 보고 있던 때보다 이르게 짐작하지 않는다
+        let record = nightManager.record(forBedtime: night.start)
+        let slept = max(motion, record?.suggestedSleepAt ?? motion)
+        withAnimation(.easeInOut(duration: 0.25)) {
+            guess = slept
+            sleptAt = min(max(slept, sleepRange.lowerBound), sleepRange.upperBound)
+            wasLate = lateSeconds > 0
         }
     }
 

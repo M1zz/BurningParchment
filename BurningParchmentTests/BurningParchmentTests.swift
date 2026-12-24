@@ -732,3 +732,95 @@ final class NightLoopTests: XCTestCase {
         XCTAssertNil(try JSONDecoder().decode(BedtimeExcuse.self, from: Data(old.utf8)).snag)
     }
 }
+
+// MARK: - 앱을 열지 않고 불 끄기 · 잠든 시각 짐작
+
+final class TonightFireTests: XCTestCase {
+    private let cal = Calendar.current
+
+    private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
+        cal.date(from: DateComponents(year: 2031, month: 3, day: day, hour: hour, minute: minute))!
+    }
+
+    private func schedule(bed: (Int, Int)) throws -> UserDefaults {
+        let name = "tonight-fire-\(UUID().uuidString)"
+        let d = try XCTUnwrap(UserDefaults(suiteName: name))
+        addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: name) }
+        d.set(7, forKey: "wakeHour"); d.set(0, forKey: "wakeMinute")
+        d.set(bed.0, forKey: "bedtimeHour"); d.set(bed.1, forKey: "bedtimeMinute")
+        return d
+    }
+
+    /// 1시 10분에 자는 사람은 12시 40분부터 끌 수 있다. 자정을 넘겨도 아직 어제의 하루다.
+    func testLateSleeperCanPutOutAfterMidnight() throws {
+        let d = try schedule(bed: (1, 10))
+        let day = try XCTUnwrap(TonightFire.day(at: at(6, 0, 40), defaults: d))
+        XCTAssertEqual(day.wake, at(5, 7))
+        XCTAssertEqual(day.bed, at(6, 1, 10))
+        XCTAssertTrue(day.canPutOut(at: at(6, 0, 40)))
+        XCTAssertFalse(day.canPutOut(at: at(6, 0, 39)))
+        XCTAssertTrue(day.canPutOut(at: at(6, 1, 30)), "취침 뒤 알림에서 눌러도 꺼진다")
+        XCTAssertFalse(day.canPutOut(at: at(6, 6)), "아침에 남은 알림을 눌러도 아무 일이 없다")
+    }
+
+    func testEveningSleeper() throws {
+        let d = try schedule(bed: (23, 0))
+        let day = try XCTUnwrap(TonightFire.day(at: at(5, 22, 30), defaults: d))
+        XCTAssertEqual(day.bed, at(5, 23))
+        XCTAssertEqual(day.nextWake, at(6, 7))
+        XCTAssertTrue(day.canPutOut(at: at(5, 22, 30)))
+        XCTAssertFalse(day.canPutOut(at: at(5, 12)))
+    }
+
+    /// 밖에서 끈 조각을, 켜져 있던 앱의 옛 목록이 덮어 지우지 않는다
+    func testPieceFromWidgetSurvivesOpenApp() throws {
+        let d = try schedule(bed: (23, 0))
+        let openApp = FragmentManager()
+        let day = try XCTUnwrap(TonightFire.day(at: at(5, 22, 45), defaults: d))
+        TonightFire.record(day, at: at(5, 22, 45))
+        openApp.add(.fellAsleep(bedtimeDate: at(4, 23)))
+        defer { openApp.fragments.filter { $0.bedtimeDate >= at(4, 0) }.forEach(openApp.delete) }
+        let piece = try XCTUnwrap(FragmentManager().fragment(forBedtime: day.bed))
+        XCTAssertEqual(piece.remainingSeconds, 900)
+        XCTAssertNotNil(FragmentManager().fragment(forBedtime: at(4, 23)))
+    }
+
+    /// 취침 뒤에 끄면 조각이 아니라 내일의 양피지가 멈춘 자리로 남는다
+    func testAfterBedtimeStopsTomorrow() throws {
+        let d = try schedule(bed: (23, 0))
+        let day = try XCTUnwrap(TonightFire.day(at: at(9, 23, 20), defaults: d))
+        TonightFire.record(day, at: at(9, 23, 20))
+        XCTAssertEqual(NightManager().record(forBedtime: day.bed)?.extinguishedAt, at(9, 23, 20))
+        XCTAssertNil(FragmentManager().fragment(forBedtime: day.bed))
+    }
+}
+
+final class SleepMotionTests: XCTestCase {
+    private let bed = Calendar.current.date(from: DateComponents(year: 2031, month: 3, day: 5, hour: 23))!
+    private var night: DateInterval { DateInterval(start: bed, duration: 8 * 3600) }
+
+    /// 취침 시각에서 몇 분 뒤인지, 그때부터 가만히 있는지
+    private func onset(_ samples: [(Double, Bool)]) -> Double? {
+        SleepMotion.onset(samples: samples.map { .init(start: bed.addingTimeInterval($0.0 * 60), isStill: $0.1) },
+                          night: night, end: night.end).map { $0.timeIntervalSince(bed) / 60 }
+    }
+
+    func testPhonePutDownLate() { XCTAssertEqual(onset([(-60, false), (47, true)]), 47) }
+
+    func testWakingAtDawnDoesNotMoveIt() {
+        XCTAssertEqual(onset([(-30, false), (20, true), (240, false), (245, true)]), 20)
+    }
+
+    /// 초저녁에 책상에 두었던 것은 잠든 것이 아니다
+    func testEveningOnTheDeskIsNotSleep() {
+        XCTAssertEqual(onset([(-180, true), (-5, false), (65, true)]), 65)
+        XCTAssertEqual(onset([(-180, true), (30, false), (65, true)]), 65)
+    }
+
+    func testWentToBedEarly() { XCTAssertEqual(onset([(-90, false), (-40, true)]), -40) }
+
+    func testNoRecordsNoGuess() {
+        XCTAssertNil(onset([]))
+        XCTAssertNil(onset([(0, false)]))
+    }
+}

@@ -36,6 +36,7 @@ struct BurningParchmentApp: App {
         AppLaunch.begin()
         BurningFunnel.installed.reach()
         BurningTips.configure()
+        FireNotice.shared.register()
         #if DEBUG
         Self.assertSpecIsReleasable()
         DebugLaunch.applyOverrides()

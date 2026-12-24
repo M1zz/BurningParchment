@@ -13,10 +13,12 @@ struct NightNotice: Equatable {
     let title: String
     let body: String
     var isQuiet = false
+    /// 이 알림에서 바로 불을 끌 수 있는가
+    var canPutOut: Bool { id == Self.blowID || id == Self.overID }
 
     static let hourID = "bedtime-1h"
-    static let blowID = "bedtime-30m"
-    static let overID = "bedtime-over"
+    static let blowID = TonightFire.blowNoticeID
+    static let overID = TonightFire.overNoticeID
     /// 앱을 열지 않아도 1시간 전 알림이 이어지는 밤의 수. 사흘 넘게 오지 않는 사람은 더 부르지 않는다.
     static let nightsAhead = 3
 
@@ -47,7 +49,7 @@ struct NightNotice: Equatable {
         if !isOut {
             notices.append(.init(id: blowID, date: bedDate.addingTimeInterval(-1800),
                                  title: String(localized: "이제 불을 끌 수 있어요"),
-                                 body: String(localized: "30분 남았어요. 후 불어 끄면 오늘 밤 한 조각이 붙어요")))
+                                 body: String(localized: "30분 남았어요. 후 불어 끄거나, 이 알림을 길게 눌러 바로 끄세요")))
             notices.append(.init(id: overID, date: bedDate.addingTimeInterval(NightRecord.graceSeconds),
                                  title: String(localized: "아직 깨어 있나요?"),
                                  body: String(localized: "지금부터는 내일이 타요. 이미 누웠다면 그대로 주무세요, 불은 저절로 꺼져요"),

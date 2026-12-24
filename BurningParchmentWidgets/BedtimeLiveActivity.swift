@@ -41,6 +41,7 @@ struct BedtimeLiveActivity: Widget {
 
                 DynamicIslandExpandedRegion(.bottom) {
                     HStack {
+                        if Self.canPutOut(context) { PutOutButton() }
                         Spacer()
                         Text("취침 \(context.attributes.bedtimeString)")
                             .font(.system(size: 10))
@@ -61,7 +62,9 @@ struct BedtimeLiveActivity: Widget {
                 }
 
             } compactTrailing: {
-                Self.remaining(context)
+                Group {
+                    if context.isStale, Self.canPutOut(context) { Text(context.attributes.bedtimeString) } else { Self.remaining(context) }
+                }
                     .font(.system(size: 11, weight: .medium))
                     .foregroundColor(.orange)
                     .monospacedDigit()
@@ -82,11 +85,23 @@ struct BedtimeLiveActivity: Widget {
         }
     }
 
+    private static func canPutOut(_ context: ActivityViewContext<BedtimeActivityAttributes>) -> Bool {
+        let bed = context.state.bedtimeDate
+        return context.state.isOut != true && context.state.remainingSeconds > 0
+            && Date.now >= bed.addingTimeInterval(-TonightFire.window)
+            && Date.now < bed.addingTimeInterval(NightRecord.awakeWindow)
+    }
+
     /// 취침까지 남은 시간을 '1시간 23분' 처럼 쓴다. 타이머(.timer)는 '1:23:41' 같은 시계 숫자로 나와
     /// 시각으로 읽혔다. 취침이 지나면(앱이 활동을 끝내기 전 사이, staleDate 가 지난 뒤) 거꾸로 세지 않고 '수면 중'.
     @ViewBuilder
     private static func remaining(_ context: ActivityViewContext<BedtimeActivityAttributes>) -> some View {
-        if context.isStale || context.state.bedtimeDate <= .now {
+        if context.state.isOut == true {
+            Text("불이 꺼졌어요")
+        } else if canPutOut(context), context.isStale {
+            // 멈춘 화면은 다시 그려지지 않는다 — 취침 뒤 거꾸로 세어 올라가지 않게 숫자를 두지 않는다
+            Text("이제 불을 끌 수 있어요")
+        } else if context.isStale || context.state.bedtimeDate <= .now {
             Text("수면 중")
         } else {
             Text(context.state.bedtimeDate, style: .relative)
@@ -109,9 +124,11 @@ struct BedtimeLiveActivity: Widget {
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("취침까지")
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundColor(.orange.opacity(0.7))
+                if context.state.isOut != true {
+                    Text("취침까지")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundColor(.orange.opacity(0.7))
+                }
 
                 Self.remaining(context)
                     .font(.system(size: 22, weight: .light))
@@ -137,7 +154,8 @@ struct BedtimeLiveActivity: Widget {
 
             Spacer()
 
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .trailing, spacing: 6) {
+                if Self.canPutOut(context) { PutOutButton() }
                 Image(systemName: "moon.fill")
                     .font(.system(size: 14))
                     .foregroundColor(.yellow.opacity(0.6))

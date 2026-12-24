@@ -350,7 +350,7 @@ class BedtimeManager: ObservableObject {
     }
 
     /// 후 불어 불을 끌 수 있는 시간 — 취침 30분 전부터. 취침 이후에는 내일의 양피지를 끈다.
-    static let blowOutWindowSeconds: TimeInterval = 1800
+    static let blowOutWindowSeconds = TonightFire.window
 
     var isInBlowOutWindow: Bool {
         isCountdownActive && remainingSeconds > 0 && remainingSeconds <= Self.blowOutWindowSeconds
@@ -608,7 +608,9 @@ class BedtimeManager: ObservableObject {
                 scheduleNotification(bedDate: bedDate)
                 scheduledNotifBedDate = bedDate
             }
-            if !liveActivityMode.shows(remaining: remaining) {
+            if TonightFire.isOut(bed: bedDate) {
+                liveActivity = nil   // 불을 끈 밤에는 다시 띄우지 않는다
+            } else if !liveActivityMode.shows(remaining: remaining) {
                 endLiveActivity(immediately: true)
             } else if liveActivity == nil {
                 startLiveActivity(bedDate: bedDate)
@@ -685,12 +687,13 @@ class BedtimeManager: ObservableObject {
             bedDate: bedDate, now: Date(),
             promise: BedtimeExcuseManager().promise(forBedtime: bedDate),
             lateSeconds: lastNight.flatMap { NightManager().record(forBedtime: $0.start)?.charredSeconds } ?? 0,
-            isOut: UserDefaults.standard.double(forKey: Self.keyFireOut) == bedDate.timeIntervalSince1970)
+            isOut: TonightFire.isOut(bed: bedDate))
         for notice in notices {
             let content = UNMutableNotificationContent()
             content.title = notice.title
             content.body = notice.body
             content.sound = notice.isQuiet ? nil : .default
+            if notice.canPutOut { content.categoryIdentifier = FireNotice.category }
             let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: notice.date)
             let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
             center.add(UNNotificationRequest(identifier: notice.id, content: content, trigger: trigger))
@@ -703,13 +706,10 @@ class BedtimeManager: ObservableObject {
         scheduleNotification(bedDate: currentBedDate)
     }
 
-    private static let keyFireOut = "nightNotice.fireOutBedtime"
-
     /// 불을 껐다 — 오늘 밤에는 더 부르지 않는다
     func fireWentOut(bedDate: Date) {
-        UserDefaults.standard.set(bedDate.timeIntervalSince1970, forKey: Self.keyFireOut)
-        UNUserNotificationCenter.current()
-            .removePendingNotificationRequests(withIdentifiers: [NightNotice.blowID, NightNotice.overID])
+        liveActivity = nil
+        Task { await TonightFire.markOut(bed: bedDate) }
     }
 
     // MARK: - Live Activity
@@ -724,6 +724,16 @@ class BedtimeManager: ObservableObject {
         liveActivityTriedFor = bedDate
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
 
+        // 켜자마자는 떠 있던 것이 아직 안 보일 수 있다. 같은 밤의 것이 있으면 이어 쓰고, 나머지는 내린다 — 늘 하나만 뜬다
+        let shown = Activity<BedtimeActivityAttributes>.activities.filter { $0.activityState == .active || $0.activityState == .stale }
+        let mine = shown.first { $0.content.state.bedtimeDate == bedDate }
+        let others = shown.filter { $0.id != mine?.id }
+        if !others.isEmpty { Task { for activity in others { await activity.end(nil, dismissalPolicy: .immediate) } } }
+        if let mine {
+            liveActivity = mine
+            return
+        }
+
         let attrs = BedtimeActivityAttributes(bedtimeString: bedtimeString)
         let state = BedtimeActivityAttributes.ContentState(
             remainingSeconds: remainingSeconds,
@@ -734,7 +744,7 @@ class BedtimeManager: ObservableObject {
         do {
             liveActivity = try Activity<BedtimeActivityAttributes>.request(
                 attributes: attrs,
-                content: ActivityContent(state: state, staleDate: bedDate),
+                content: ActivityContent(state: state, staleDate: Self.staleDate(bedDate)),
                 pushType: nil
             )
             AppLog.liveActivity.info("실시간 현황 시작")
@@ -755,7 +765,13 @@ class BedtimeManager: ObservableObject {
             bedtimeDate: bedDate,
             showMiniParchment: true
         )
-        Task { await activity.update(ActivityContent(state: state, staleDate: bedDate)) }
+        Task { await activity.update(ActivityContent(state: state, staleDate: Self.staleDate(bedDate))) }
+    }
+
+    /// 앱이 깨어 있지 않아도 이때 화면이 한 번 바뀐다 — 불을 끌 수 있게 되는 때, 이미 그 안이면 취침 시각
+    private static func staleDate(_ bedDate: Date) -> Date {
+        let opens = bedDate.addingTimeInterval(-TonightFire.window)
+        return opens > Date() ? opens : bedDate
     }
 
     /// immediately — 설정이나 시간대 때문에 숨길 때. 이 앱이 띄운 실시간 현황을 모두 바로 내린다.
@@ -782,7 +798,7 @@ class BedtimeManager: ObservableObject {
 
     private func reconnectLiveActivity() {
         guard !AppLaunch.isSafeMode else { return }
-        liveActivity = Activity<BedtimeActivityAttributes>.activities.first
+        liveActivity = Activity<BedtimeActivityAttributes>.activities.first { $0.activityState == .active || $0.activityState == .stale }
     }
 
     deinit { timer?.invalidate() }

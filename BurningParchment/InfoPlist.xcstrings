@@ -466,6 +466,162 @@
           }
         }
       }
+    },
+    "NSMotionUsageDescription" : {
+      "comment" : "Privacy - Motion Usage Description",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُستخدم لتقدير وقت نومك بحسب آخر حركة لهاتفك. لا شيء يغادر جهازك."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slouží k odhadu času usnutí podle toho, kdy se telefon naposledy pohnul. Nic neopustí vaše zařízení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruges til at anslå, hvornår du faldt i søvn, ud fra hvornår telefonen sidst bevægede sig. Intet forlader din enhed."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Damit wird geschätzt, wann du eingeschlafen bist: anhand der letzten Bewegung deines iPhones. Nichts verlässt dein Gerät."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χρησιμοποιείται για να εκτιμηθεί πότε κοιμηθήκατε, με βάση την τελευταία κίνηση του τηλεφώνου. Τίποτα δεν φεύγει από τη συσκευή σας."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used to estimate when you fell asleep, based on when your phone last moved. Nothing leaves your device."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used to estimate when you fell asleep, based on when your phone last moved. Nothing leaves your device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se usa para calcular cuándo te dormiste según la última vez que se movió el teléfono. Nada sale de tu dispositivo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käytetään arvioimaan, milloin nukahdit, puhelimen viimeisen liikkeen perusteella. Mikään ei poistu laitteestasi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sert à estimer l’heure où vous vous êtes endormi·e, d’après le dernier mouvement du téléphone. Rien ne quitte votre appareil."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dipakai untuk memperkirakan kapan Anda tertidur berdasarkan kapan ponsel terakhir bergerak. Tidak ada yang keluar dari perangkat Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serve a stimare quando ti sei addormentato/a in base all’ultimo movimento del telefono. Nulla esce dal tuo dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneが最後に動いた時刻から、昨夜眠った時刻を推測します。記録がデバイスの外に出ることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폰이 마지막으로 움직인 시각으로 어젯밤 잠든 때를 짐작합니다. 기록은 기기 밖으로 나가지 않습니다."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brukes til å anslå når du sovnet, ut fra når telefonen sist beveget seg. Ingenting forlater enheten din."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wordt gebruikt om te schatten wanneer je in slaap viel, op basis van wanneer je telefoon voor het laatst bewoog. Er verlaat niets je apparaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Służy do oszacowania pory zaśnięcia na podstawie ostatniego ruchu telefonu. Nic nie opuszcza urządzenia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usado para estimar quando você dormiu, com base na última vez que o celular se mexeu. Nada sai do seu aparelho."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нужно, чтобы определить, когда вы уснули, по последнему движению телефона. Данные не покидают устройство."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Används för att uppskatta när du somnade, utifrån när telefonen senast rörde sig. Inget lämnar din enhet."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใช้ประเมินเวลาที่คุณหลับจากเวลาที่โทรศัพท์ขยับครั้งสุดท้าย ข้อมูลไม่ออกจากอุปกรณ์ของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefonunuzun en son hareket ettiği ana göre ne zaman uyuduğunuzu tahmin etmek için kullanılır. Hiçbir şey cihazınızdan çıkmaz."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng để ước tính lúc bạn ngủ dựa trên lần cuối điện thoại di chuyển. Không có gì rời khỏi thiết bị của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于根据手机最后一次移动的时间推测你昨晚的入睡时间。记录不会离开你的设备。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用於根據手機最後一次移動的時間推測你昨晚的入睡時間。紀錄不會離開你的裝置。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

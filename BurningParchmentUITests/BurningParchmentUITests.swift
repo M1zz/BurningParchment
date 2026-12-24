@@ -33,7 +33,11 @@ final class BurningParchmentUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["하루는 모르는 사이에 타요"].waitForExistence(timeout: 3))
         next.tap()
         let fire = app.descendants(matching: .any)["onboarding.fire"]
+        // 단추 없이 바로 마이크를 묻는다. 거절해도 길게 눌러 끌 수 있어야 한다
+        let deny = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["허용 안 함"]
+        if deny.waitForExistence(timeout: 5) { deny.tap() }
         XCTAssertTrue(fire.waitForExistence(timeout: 3))
+        XCTAssertFalse(next.isHittable)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS ', 후 불어 불을 꺼요'")).firstMatch.exists)
         fire.press(forDuration: 2.5)
         XCTAssertTrue(app.staticTexts["꺼진 불은 조각으로 남아요"].waitForExistence(timeout: 6))

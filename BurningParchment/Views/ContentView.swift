@@ -316,6 +316,9 @@ struct ContentView: View {
             if phase == .active {
                 // App Store 에서 코드를 쓰거나 다른 기기에서 산 뒤 돌아왔을 수 있다 — 권한을 다시 읽는다
                 Task { await storeManager.refresh() }
+                // 위젯 · 알림에서 불을 껐을 수 있다
+                fragmentManager.reload()
+                nightManager.reload()
                 bedtimeManager.recalculate()
                 WidgetCenter.shared.reloadAllTimelines()
                 if bedtimeManager.selectedPeriod == .deadline &&
@@ -341,6 +344,10 @@ struct ContentView: View {
             // 새 밤이 시작되면 확인받지 못한 지난 밤들은 그을음 없이 닫는다
             if NightManager.isEnabled, let night { nightManager.closeUnanswered(before: night.start) }
             noteAwakeIfNight()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: TonightFire.didPutOut)) { _ in
+            fragmentManager.reload()
+            nightManager.reload()
         }
         .onReceive(awakeTicker) { _ in
             if scenePhase == .active { noteAwakeIfNight() }

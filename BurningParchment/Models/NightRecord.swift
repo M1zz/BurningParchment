@@ -185,6 +185,7 @@ final class NightManager: ObservableObject {
     /// 확인받지 못한 채 지나간 밤들은 그을음 없이 닫는다.
     /// 새 밤이 시작됐거나 더 최근의 밤을 확인하는 중이라면 그 이전의 밤은 더 묻지 않는다.
     func closeUnanswered(before date: Date) {
+        reload()
         var changed = false
         for i in records.indices where !records[i].isResolved && records[i].bedtimeDate < date {
             records[i].outcome = .unanswered
@@ -199,6 +200,7 @@ final class NightManager: ObservableObject {
 
     @discardableResult
     private func update(_ night: DateInterval, _ body: (inout NightRecord) -> Void) -> NightRecord {
+        reload()
         let result: NightRecord
         if let i = records.firstIndex(where: { abs($0.bedtimeDate.timeIntervalSince(night.start)) < 1 }) {
             body(&records[i])
@@ -220,6 +222,9 @@ final class NightManager: ObservableObject {
         sd?.set(data, forKey: key)
     }
 
+    /// 위젯이나 알림에서 끈 밤을 읽어 온다. 고치기 전에도 불러 옛 목록이 덮지 않게 한다.
+    func reload() { load() }
+
     private func load() {
         guard let data = sd?.data(forKey: key) else { return }
         guard let decoded = try? JSONDecoder().decode([NightRecord].self, from: data) else {
@@ -227,6 +232,7 @@ final class NightManager: ObservableObject {
             sd?.set(data, forKey: key + ".unreadable")
             return
         }
-        records = decoded.sorted { $0.bedtimeDate > $1.bedtimeDate }
+        let sorted = decoded.sorted { $0.bedtimeDate > $1.bedtimeDate }
+        if sorted != records { records = sorted }
     }
 }

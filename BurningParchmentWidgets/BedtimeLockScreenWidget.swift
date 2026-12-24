@@ -35,7 +35,7 @@ struct BedtimeLockScreenWidgetView: View {
             .gaugeStyle(.accessoryCircular)
             .widgetAccentable()
 
-        case .sleeping:
+        case .sleeping, .out:
             ZStack {
                 AccessoryWidgetBackground()
                 VStack(spacing: 1) {
@@ -87,15 +87,21 @@ struct BedtimeLockScreenWidgetView: View {
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                ProgressView(value: Double(entry.percentRemaining), total: 100)
-                    .progressViewStyle(.linear)
+                if entry.canPutOut {
+                    Button(intent: PutOutFireIntent()) {
+                        Text("불 끄기").font(.body.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                    }
+                } else {
+                    ProgressView(value: Double(entry.percentRemaining), total: 100)
+                        .progressViewStyle(.linear)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-        case .sleeping:
+        case .sleeping, .out:
             VStack(alignment: .leading, spacing: 2) {
                 Label {
-                    Text("수면 중")
+                    Text(entry.isOut ? "불이 꺼졌어요" : "수면 중")
                         .font(.system(size: 12, weight: .medium))
                 } icon: {
                     Image(systemName: "moon.zzz.fill")
@@ -145,7 +151,7 @@ struct BedtimeLockScreenWidgetView: View {
         switch entry.displayMode {
         case .burning:
             Text("🔥 취침까지 \(entry.remainingText)")
-        case .sleeping:
+        case .sleeping, .out:
             Text("😴 기상까지 \(entry.shortTimeString)")
         case .wakeUpSoon:
             Text("🌅 곧 기상 · \(entry.shortTimeString)")

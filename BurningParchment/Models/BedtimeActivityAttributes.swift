@@ -10,6 +10,8 @@ struct BedtimeActivityAttributes: ActivityAttributes {
         var progress: Double
         var bedtimeDate: Date
         var showMiniParchment: Bool
+        /// 오늘 밤 불을 껐다 (예전 버전이 띄운 현황에는 없다)
+        var isOut: Bool?
 
         var remainingTimeString: String {
             let hours = Int(remainingSeconds) / 3600

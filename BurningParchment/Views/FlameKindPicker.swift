@@ -93,6 +93,15 @@ struct FlameKindPicker: View, Equatable {
                     .padding(.top, room)
                 liveFlame(kind, edge: edge, offset: offset, isLive: isLive)
                     .frame(width: size.width, height: size.height + room)
+                    // 가로로 넘기는 목록이 위를 자른다 — 연기가 거기 닿기 전에 옅어지게 한다
+                    .mask {
+                        VStack(spacing: 0) {
+                            LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: room)
+                            Color.black
+                        }
+                        .padding(.horizontal, -room)
+                        .padding(.bottom, -room)
+                    }
             }
             .frame(width: size.width, height: size.height + room)
             // 카드는 늘 어두운 바탕이라 불꽃을 어두운 쪽 합성(screen)으로 얹는다

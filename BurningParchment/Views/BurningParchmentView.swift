@@ -140,6 +140,10 @@ struct BurningParchmentView: View {
             .onAppear {
                 initParticles(pw: pw, ph: ph, ox: ox, oy: oy)
             }
+            // 처음 자리를 잡을 때 크기가 0 이면 불씨와 재가 왼쪽 위 구석에 뭉친다
+            .onChange(of: size) {
+                initParticles(pw: pw, ph: ph, ox: ox, oy: oy)
+            }
             .onChange(of: bedtimeManager.selectedPeriod) {
                 initParticles(pw: pw, ph: ph, ox: ox, oy: oy)
             }
@@ -906,7 +910,9 @@ struct BurningParchmentView: View {
     // MARK: - Particle Canvas
 
     private func particleCanvas(items: [Particle], withGlow: Bool) -> some View {
-        Canvas { ctx, _ in
+        let room = FlameView.room(1)
+        return Canvas { ctx, _ in
+            ctx.translateBy(x: room, y: room)
             for p in items {
                 if withGlow {
                     let gr = p.size * 1.8
@@ -924,6 +930,7 @@ struct BurningParchmentView: View {
                 )
             }
         }
+        .padding(-room)
         .allowsHitTesting(false)
     }
 
@@ -1035,7 +1042,9 @@ struct BurningParchmentView: View {
         let gauss  = exp(-pow(t - center, 2) / (2 * sigma * sigma))
         let lump   = fbm(t * 6.3 + 11.3, 3.7, octaves: 3)
         let maxH   = 10.0 + 30.0 * progress
-        return max(0, maxH * gauss * (1.0 + 0.35 * lump))
+        // 오른쪽 끝에서 바닥까지 잦아든다 — 종이 폭에서 절벽처럼 잘리지 않게
+        let edge = min(max((1 - t) / 0.18, 0), 1)
+        return max(0, maxH * gauss * (1.0 + 0.35 * lump)) * edge * edge * (3 - 2 * edge)
     }
 
     private func ashPileCanvas(pw: CGFloat, ph: CGFloat, ox: CGFloat, oy: CGFloat, progress: Double) -> some View {

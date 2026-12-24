@@ -5,6 +5,7 @@
 //   -seedDemo YES          기록이 하나도 없을 때만 지난 1년치 예시 회고와 조각을 채운다
 //   -debugScreen <이름>     실행하자마자 그 화면을 띄운다
 //                          paywall · settings · fragments · poster · card · book · bookExport · insights
+//   -demoBreath <0~1>       불 끄기 화면의 입김 그림을 그 세기로 고정한다 (불이 꺼지지는 않는다)
 //   -parchmentStyle <값>    classic · moonlit · celadon · dusk (@AppStorage 를 그대로 덮는다)
 //   -flameKind <값>         classic · blaze · smolder · sparkler (불꽃의 종류, 마찬가지로 덮는다)
 //   -skipNotifications YES  알림 권한 요청·예약과 실시간 현황을 건너뛴다 (스크린샷용. 새 시뮬레이터에서 멈춤도 막는다)

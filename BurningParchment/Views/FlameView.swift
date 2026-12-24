@@ -43,6 +43,10 @@ struct FlameView: View {
         }
     }
 
+    /// 번지고 솟는 것(글로우 · 연기 · 스파크)이 불꽃 자리 밖까지 나갈 여유. Canvas 는 제 자리 밖을 그리지 못해서,
+    /// 이만큼 넓히지 않으면 종이 위로 오른 연기가 자로 그은 듯 끊긴다.
+    static func room(_ scale: Double) -> CGFloat { 170 * scale }
+
     // MARK: - 촛불
 
     // 실제 종이 불처럼 — 타 들어가는 방향과 상관없이 위로 솟고, 가장자리는 숯처럼 달아오르고, 옅은 연기가 오른다.
@@ -52,26 +56,30 @@ struct FlameView: View {
         return ZStack {
             Self.glow(points, color: Color(red: 1.0, green: 0.50, blue: 0.12),
                       width: 34 * scale, radius: 18 * scale,
-                      opacity: (0.24 + 0.06 * sin(phase * 3.1) + 0.03 * sin(phase * 7.3)) * a)
+                      opacity: (0.24 + 0.06 * sin(phase * 3.1) + 0.03 * sin(phase * 7.3)) * a, scale: scale)
 
             Self.smoke(points, up: up, phase: phase, intensity: intensity, scale: scale)
 
             // 타는 경계선 — 숯불 셰이더로 얼룩덜룩 숨 쉬는 붉은 테두리
-            Self.heatMask(points, normal: normal, phase: phase * 0.4, intensity: intensity, breath: 0,
-                          scale: scale, height: 0, width: 0, band: 5)
-                .blur(radius: 1.2 * scale)
-                .layerEffect(ShaderLibrary.smolderFire(.float(shaderTime), .float2(flow.0, flow.1),
-                                                       .float(Float(scale * 0.7))),
-                             maxSampleOffset: CGSize(width: 8 * scale, height: 8 * scale))
-                .fireBlend()
+            // 불꽃은 그 위에 밝은 쪽이 남게 겹친다 — 그냥 덮으면 불꽃의 식은 테두리가 숯 위에 검은 실선으로 남는다
+            ZStack {
+                Self.heatMask(points, normal: normal, phase: phase * 0.4, intensity: intensity, breath: 0,
+                              scale: scale, height: 0, width: 0, band: 5)
+                    .blur(radius: 1.2 * scale)
+                    .layerEffect(ShaderLibrary.smolderFire(.float(shaderTime), .float2(flow.0, flow.1),
+                                                           .float(Float(scale * 0.7))),
+                                 maxSampleOffset: CGSize(width: 8 * scale, height: 8 * scale))
 
-            Self.heatMask(points, normal: up, phase: phase, intensity: intensity, breath: breath,
-                          scale: scale, height: 1.35 * flameSize.height, width: 1.3, band: 6)
-                .blur(radius: 2.2 * scale)
-                .layerEffect(ShaderLibrary.candleFire(.float(shaderTime), .float2(Float(up.dx), Float(up.dy)),
-                                                      .float(Float(scale))),
-                             maxSampleOffset: CGSize(width: 30 * scale, height: 30 * scale))
-                .fireBlend()
+                Self.heatMask(points, normal: up, phase: phase, intensity: intensity, breath: breath,
+                              scale: scale, height: 1.35 * flameSize.height, width: 1.3, band: 6)
+                    .blur(radius: 2.2 * scale)
+                    .layerEffect(ShaderLibrary.candleFire(.float(shaderTime), .float2(Float(up.dx), Float(up.dy)),
+                                                          .float(Float(scale))),
+                                 maxSampleOffset: CGSize(width: 30 * scale, height: 30 * scale))
+                    .blendMode(.lighten)
+            }
+            .compositingGroup()
+            .fireBlend()
 
             Self.sparks(points, normal: up, phase: phase, intensity: intensity * 0.45, scale: scale,
                         style: .rising)
@@ -92,6 +100,7 @@ struct FlameView: View {
     private static func smoke(_ pts: [CGPoint], up: CGVector, phase: Double,
                               intensity: Double, scale: Double) -> some View {
         Canvas { ctx, _ in
+            ctx.translateBy(x: room(scale), y: room(scale))
             guard pts.count > 1 else { return }
             ctx.addFilter(.blur(radius: 9 * scale))
             let ux = Double(up.dx), uy = Double(up.dy)
@@ -112,6 +121,7 @@ struct FlameView: View {
                          with: .color(Color(red: 0.55, green: 0.52, blue: 0.50)))
             }
         }
+        .padding(-room(scale))
     }
 
     // MARK: - 들불
@@ -120,7 +130,7 @@ struct FlameView: View {
         ZStack {
             Self.glow(points, color: Color(red: 1.0, green: 0.42, blue: 0.08),
                       width: 46 * scale, radius: 22 * scale,
-                      opacity: (0.30 + 0.08 * sin(phase * 2.3)) * min(1, intensity * 1.2))
+                      opacity: (0.30 + 0.08 * sin(phase * 2.3)) * min(1, intensity * 1.2), scale: scale)
 
             Self.heatMask(points, normal: normal, phase: phase, intensity: intensity, breath: breath,
                           scale: scale, height: 1.75 * flameSize.height, width: 2.1, band: 10)
@@ -142,7 +152,7 @@ struct FlameView: View {
         ZStack {
             Self.glow(points, color: Color(red: 0.85, green: 0.12, blue: 0.02),
                       width: 30 * scale, radius: 16 * scale,
-                      opacity: (0.32 + 0.10 * sin(phase * 1.1)) * min(1, intensity * 1.2))
+                      opacity: (0.32 + 0.10 * sin(phase * 1.1)) * min(1, intensity * 1.2), scale: scale)
 
             Self.heatMask(points, normal: normal, phase: phase * 0.4, intensity: intensity, breath: breath,
                           scale: scale, height: 0.42 * flameSize.height, width: 1.5, band: 12)
@@ -245,8 +255,9 @@ struct FlameView: View {
     // MARK: - 글로우
 
     private static func glow(_ pts: [CGPoint], color: Color, width: Double, radius: Double,
-                             opacity: Double) -> some View {
+                             opacity: Double, scale: Double) -> some View {
         Canvas { ctx, _ in
+            ctx.translateBy(x: room(scale), y: room(scale))
             var line = Path()
             line.addLines(pts)
             ctx.drawLayer { layer in
@@ -256,6 +267,7 @@ struct FlameView: View {
                              style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
             }
         }
+        .padding(-room(scale))
         .fireBlend()
     }
 
@@ -285,6 +297,7 @@ struct FlameView: View {
                                intensity: Double, scale: Double, style: SparkStyle,
                                onLight: Bool = false) -> some View {
         Canvas { ctx, _ in
+            ctx.translateBy(x: room(scale), y: room(scale))
             guard pts.count > 1 else { return }
             let nx = Double(normal.dx), ny = Double(normal.dy)
             let count = Int(Double(style.count) * min(1, intensity))
@@ -348,6 +361,7 @@ struct FlameView: View {
                          with: .color(style == .drifting ? warm : hot))
             }
         }
+        .padding(-room(scale))
         .fireBlend()
     }
 

@@ -11,6 +11,7 @@
 		0651A04A4DB4F600FE01B744 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 358CB6FF2098200B3878326E /* PaywallView.swift */; };
 		06526225458A5FDCB2B2E0EE /* FragmentScrapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC0BECB4537CE69DA09B445 /* FragmentScrapView.swift */; };
 		09B03E71B2FA0E0025F3F84B /* CycleParchment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E951F286908DB3DE5D4BE23 /* CycleParchment.swift */; };
+		0A0E5E0F828F5C132F2B8FEC /* BreathNudge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43B1217B7CE8B9AE83A3E80A /* BreathNudge.swift */; };
 		0C40EC805371D98581F949D1 /* NightReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16FBC71F705AFC6E9D7C23DB /* NightReportView.swift */; };
 		0E36C0CE01C03F1E88571145 /* BurningParchmentRoadmap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C91B1677D8FE92B34517759 /* BurningParchmentRoadmap.swift */; };
 		1176CBC4AD7E22D94D72B0A9 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E813AB837B41DC4EFA2B33 /* StoreManager.swift */; };
@@ -192,6 +193,7 @@
 		38F9A48B9CE0EF849E9418F6 /* ReflectionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReflectionManager.swift; sourceTree = "<group>"; };
 		41345BE06092DAE95A36C816 /* UrnMeaning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UrnMeaning.swift; sourceTree = "<group>"; };
 		4286C349A4EF0FB2B95814BD /* MiniParchmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniParchmentView.swift; sourceTree = "<group>"; };
+		43B1217B7CE8B9AE83A3E80A /* BreathNudge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathNudge.swift; sourceTree = "<group>"; };
 		45CC37661CC71DF47E0566F8 /* ParchmentOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParchmentOverview.swift; sourceTree = "<group>"; };
 		4CA9699F886F1BA52E55BCF8 /* AppLaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLaunch.swift; sourceTree = "<group>"; };
 		4F3809310A920A95DD9F2096 /* FragmentShareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FragmentShareView.swift; sourceTree = "<group>"; };
@@ -345,6 +347,7 @@
 				A33BBD450251BFE9984A87A4 /* AshMorningBanner.swift */,
 				BA18C9F87D3BC53327719A3C /* AshYearView.swift */,
 				24A88C8DFC794CBF1BDA5D34 /* BlowOutView.swift */,
+				43B1217B7CE8B9AE83A3E80A /* BreathNudge.swift */,
 				C772FC8BFE2A0273E79C5141 /* BurningParchmentView.swift */,
 				516DDD4AD2DA18037CEB9532 /* BurnParts.swift */,
 				36C24016F79235C3EAFE2D5F /* ContentView.swift */,
@@ -729,6 +732,7 @@
 				5BBE9589F3D41B5C48441AD0 /* BedtimeManager.swift in Sources */,
 				82D6EBE2E5072C9BA3088358 /* BlowDetector.swift in Sources */,
 				A80E6616692F3C66FAFB2CBE /* BlowOutView.swift in Sources */,
+				0A0E5E0F828F5C132F2B8FEC /* BreathNudge.swift in Sources */,
 				FEB18625FF8DE40E22EC1A83 /* BurnParts.swift in Sources */,
 				C68655E9F903282BAB6258D6 /* BurningFunnel.swift in Sources */,
 				6F0D7E8A801C4F5A7C637273 /* BurningParchmentApp.swift in Sources */,

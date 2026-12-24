@@ -57,6 +57,14 @@ struct BlowOutView: View {
         ZStack {
             Color.appBackground.ignoresSafeArea()
 
+            // 바람 줄기가 글자를 가리지 않게 뒤에 둔다
+            if stage == .blowing, detector.availability == .listening {
+                BreathNudge(breath: detector.breath)
+                    .frame(maxHeight: .infinity, alignment: .bottom)
+                    .ignoresSafeArea(edges: .bottom)
+                    .transition(.opacity)
+            }
+
             burningStage
         }
         .onAppear {
@@ -176,12 +184,13 @@ struct BlowOutView: View {
                         .padding(.horizontal, 12)
                 }
             } else {
-                Text(detector.availability == .unavailable
-                     ? "마이크를 켜야 불을 끌 수 있어요"
-                     : "화면 아래 마이크에 대고 후 불어 주세요")
-                    .scaledFont(size: 20, weight: .medium, design: .serif)
-                    .foregroundColor(.ember.opacity(0.9))
-                    .multilineTextAlignment(.center)
+                // 마이크가 켜져 있으면 말 대신 BreathNudge 가 불 자리를 보여 준다
+                if detector.availability == .unavailable {
+                    Text("마이크를 켜야 불을 끌 수 있어요")
+                        .scaledFont(size: 20, weight: .medium, design: .serif)
+                        .foregroundColor(.ember.opacity(0.9))
+                        .multilineTextAlignment(.center)
+                }
                 if night != nil {
                     Text("내일의 양피지가 타고 있어요")
                         .font(.system(.body, design: .serif))
@@ -214,7 +223,7 @@ struct BlowOutView: View {
                 }
             }
         }
-        .frame(minHeight: 150)
+        .frame(minHeight: 150, alignment: stage == .blowing ? .top : .center)
     }
 
     // MARK: - Actions
@@ -295,7 +304,9 @@ struct BlowOutView: View {
     }
 
     private var smokeCanvas: some View {
-        Canvas { ctx, _ in
+        let room = FlameView.room(1)
+        return Canvas { ctx, _ in
+            ctx.translateBy(x: room, y: room)
             ctx.addFilter(.blur(radius: 6))
             for s in smoke where s.delay == 0 {
                 ctx.opacity = s.opacity
@@ -306,6 +317,7 @@ struct BlowOutView: View {
                 )
             }
         }
+        .padding(-room)
         .allowsHitTesting(false)
     }
 }

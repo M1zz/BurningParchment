@@ -139,9 +139,8 @@ private struct ScrapShape: Shape {
         var path = Path()
         guard let first = geometry.edgePoints.first, let last = geometry.edgePoints.last else { return path }
         // 가장자리 끝(왼쪽 아래) → 테두리 꼭짓점들 → 가장자리 시작(오른쪽 위) → 가장자리를 따라 되돌아온다
-        path.move(to: last)
-        path.addLines([last] + geometry.corners + [first])
-        path.addLines(geometry.edgePoints)
+        // 한 번에 잇는다. addLines 는 부를 때마다 새 선을 시작해서, 나눠 부르면 탄 가장자리의 두 끝이 곧은 실선으로 이어진다
+        path.addLines([last] + geometry.corners + [first] + geometry.edgePoints)
         path.closeSubpath()
         return path
     }

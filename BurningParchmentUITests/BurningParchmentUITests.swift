@@ -34,6 +34,7 @@ final class BurningParchmentUITests: XCTestCase {
         next.tap()
         let fire = app.descendants(matching: .any)["onboarding.fire"]
         XCTAssertTrue(fire.waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS ', 후 불어 불을 꺼요'")).firstMatch.exists)
         fire.press(forDuration: 2.5)
         XCTAssertTrue(app.staticTexts["꺼진 불은 조각으로 남아요"].waitForExistence(timeout: 6))
         XCTAssertTrue(app.buttons["시작하기"].waitForExistence(timeout: 3))

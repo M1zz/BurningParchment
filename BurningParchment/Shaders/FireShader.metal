@@ -72,8 +72,9 @@ static half4 fireRamp(float t) {
     float3 col; float a;
     if (t < 0.14f) {
         float s = t / 0.14f;
-        col = mix(float3(0.08f,0.00f,0.00f), float3(0.52f,0.03f,0.00f), s);
-        a = s * 0.88f;
+        // 식은 끝은 검게 칠하지 않고 붉은 채로 옅어진다 — 밝은 화면에서 겹친 불 사이에 검은 실선이 끼지 않게
+        col = mix(float3(0.42f,0.03f,0.00f), float3(0.52f,0.03f,0.00f), s);
+        a = s * s * 0.88f;
     } else if (t < 0.34f) {
         float s = (t - 0.14f) / 0.20f;
         col = mix(float3(0.52f,0.03f,0.00f), float3(0.94f,0.22f,0.01f), pow(s, 0.75f));

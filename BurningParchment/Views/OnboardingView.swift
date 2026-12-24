@@ -1,6 +1,6 @@
 // OnboardingView.swift
 // 처음 연 사람이 이 앱에서 하는 일을 1분 안에 겪는다.
-//   하루를 언제 마감하는지 답하고 → 그 하루가 타는 것을 보고 → 어제의 불을 직접 끄고 → 조각이 한 달이 되는 것을 본다.
+//   하루를 언제 마감하는지 답하고 → 그 30분 전까지 하루가 타는 것을 보고 → 그 불을 직접 끄고 → 조각이 한 달이 되는 것을 본다.
 // 여기서 끈 불은 연습이라 기록에 남기지 않는다.
 // 건너뛸 수 있고, 설정 ▸ 지원 ▸ '처음 안내 다시 보기' 에서 언제든 다시 본다.
 
@@ -21,6 +21,7 @@ struct BurningOnboardingView: View {
     @State private var wake = Date()
     @State private var bed = Date()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         GeometryReader { geo in
@@ -53,6 +54,9 @@ struct BurningOnboardingView: View {
                     .frame(maxWidth: .infinity)
                 }
                 .scrollBounceBehavior(.basedOnSize)
+                // 불꽃과 연기는 위로 넘어 오르게 두고, 아래(점·단추 쪽)만 자른다
+                .scrollClipDisabled()
+                .mask { Rectangle().padding(.top, -200) }
                 .id(step)
                 .transition(.opacity)
 
@@ -61,12 +65,20 @@ struct BurningOnboardingView: View {
                         Circle().fill(s == step ? Color.ember : Color.ink.opacity(0.18)).frame(width: 8, height: 8)
                     }
                 }
+                .opacity(showsNudge ? 0 : 1)   // 부는 동안 이 자리는 바람이 흐르는 길이다
                 .accessibilityHidden(true)
 
                 button
                     .padding(.horizontal, 28)
                     .padding(.top, 16)
                     .padding(.bottom, 24)
+            }
+        }
+        .background(alignment: .bottom) {
+            if showsNudge {
+                BreathNudge(breath: detector.breath)
+                    .ignoresSafeArea(edges: .bottom)
+                    .transition(.opacity)
             }
         }
         .background(Color.appBackgroundWarm.ignoresSafeArea())
@@ -77,8 +89,23 @@ struct BurningOnboardingView: View {
             bed = Self.date(bedtimeManager.bedtimeHour, bedtimeManager.bedtimeMinute)
         }
         .onChange(of: detector.extinguish) { _, value in if value >= 1 { putOut() } }
+        .onChange(of: step) { _, step in
+            if step == .blow { Task { await detector.start() } }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            guard step == .blow, !isOut else { return }
+            // 권한 창이 떠도 .inactive 가 되므로 그때는 멈추지 않는다
+            if phase == .active { Task { await detector.start() } }
+            if phase == .background { detector.stop() }
+        }
         .onDisappear { detector.stop() }
     }
+
+    private var showsNudge: Bool { step == .blow && !isOut && detector.availability == .listening }
+
+    /// 불을 끄는 시각 — 답한 마감 시각의 30분 전. 실제 알림과 불 끄기가 열리는 때와 같다.
+    private var blowDate: Date { bed.addingTimeInterval(-BedtimeManager.blowOutWindowSeconds) }
+    private var blowTime: String { TimeFormat.short(blowDate) }
 
     // MARK: - 그림
 
@@ -86,7 +113,8 @@ struct BurningOnboardingView: View {
     private var picture: some View {
         switch step {
         case .burn:  OnboardingDay(wake: bedtimeManager.wakeHour * 60 + bedtimeManager.wakeMinute,
-                                   bed: bedtimeManager.bedtimeHour * 60 + bedtimeManager.bedtimeMinute)
+                                   blow: Calendar.current.component(.hour, from: blowDate) * 60
+                                       + Calendar.current.component(.minute, from: blowDate))
         case .blow:
             OnboardingFire(extinguish: detector.extinguish, breath: detector.breath, isHolding: isHolding, isOut: isOut,
                            onHeld: putOut)
@@ -95,7 +123,7 @@ struct BurningOnboardingView: View {
                     .onChanged { _ in if !isHolding { isHolding = true } }
                     .onEnded { _ in isHolding = false })
                 .accessibilityElement()
-                .accessibilityLabel("어제 남은 불이에요. 지금 한번 꺼 보세요")
+                .accessibilityLabel("하루를 마감할 시간이에요. 지금 한번 꺼 보세요")
                 .accessibilityAddTraits(.isButton)
                 .accessibilityAction(named: "후 불어 보기", putOut)
                 .accessibilityAction(.default, putOut)
@@ -117,9 +145,8 @@ struct BurningOnboardingView: View {
             if isOut {
                 text("불이 꺼졌어요", "쉴 자격이 충분해요")
             } else {
-                text("밤에는 후 불어 불을 꺼요",
-                     detector.availability == .listening ? "화면 아래 마이크에 대고 후 불어 주세요"
-                                                         : "어제 남은 불이에요. 지금 한번 꺼 보세요")
+                text("\(blowTime), 후 불어 불을 꺼요",
+                     "하루를 마감할 시간이에요. 지금 한번 꺼 보세요")
                 Text(detector.availability == .unknown ? "입김의 세기만 확인하고 소리는 녹음하지 않아요"
                                                        : "불을 길게 눌러도 꺼져요")
                     .font(.body)
@@ -135,7 +162,7 @@ struct BurningOnboardingView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         case .time:
-            text("하루를 보통 몇 시에 마감하세요?", "30분 전에 알려 드릴게요. 언제든 설정에서 바꿀 수 있어요")
+            text("하루를 보통 몇 시에 마감하세요?", "30분 전인 \(blowTime)에 불을 끄라고 알려 드릴게요. 언제든 설정에서 바꿀 수 있어요")
             DatePicker("하루를 보통 몇 시에 마감하세요?", selection: $bed, displayedComponents: .hourAndMinute)
                 .datePickerStyle(.wheel)
                 .labelsHidden()
@@ -165,9 +192,10 @@ struct BurningOnboardingView: View {
 
     /// 불을 끄는 장에서는 마이크를 켜면 단추가 물러난다 — 넘어가는 길은 불을 끄는 것이다
     private var button: some View {
-        let waits = step == .blow && (isOut || detector.availability != .unknown)
+        // 불 끄는 장에는 단추가 없다 — 들어서자마자 불면 된다
+        let waits = step == .blow
         return Button(action: next) {
-            Text(step == .blow ? "후 불어 보기" : step == .piece ? "시작하기" : "다음")
+            Text(step == .piece ? "시작하기" : "다음")
                 .font(.headline)
                 .foregroundColor(.onEmber)
                 .frame(maxWidth: .infinity, minHeight: 50)
@@ -182,7 +210,7 @@ struct BurningOnboardingView: View {
     private func next() {
         switch step {
         case .burn:  step = .blow
-        case .blow:  Task { await detector.start() }
+        case .blow:  break
         case .piece: finish(skipped: false)
         case .time:
             let cal = Calendar.current
@@ -220,7 +248,8 @@ struct BurningOnboardingView: View {
 /// 기상부터 취침까지를 몇 초에 태운다
 private struct OnboardingDay: View {
     let wake: Int
-    let bed: Int
+    /// 불을 끄는 시각. 종이는 여기까지만 탄다
+    let blow: Int
     private static let seconds = 7.0
     @State private var start = Date()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -257,9 +286,9 @@ private struct OnboardingDay: View {
     }
 
     private func clock(_ fraction: Double) -> String {
-        let length = (bed - wake + 1440) % 1440
-        // 10분씩 넘어간다
-        let minute = (wake + Int(Double(length) * fraction) / 10 * 10) % 1440
+        let length = (blow - wake + 1440) % 1440
+        // 10분씩 넘어가다 불을 끄는 시각에 정확히 멈춘다
+        let minute = (wake + (fraction >= 1 ? length : Int(Double(length) * fraction) / 10 * 10)) % 1440
         return TimeFormat.short(hour: minute / 60, minute: minute % 60)
     }
 }

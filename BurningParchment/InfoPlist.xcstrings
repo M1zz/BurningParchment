@@ -528,13 +528,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sert à estimer l’heure où vous vous êtes endormi·e, d’après le dernier mouvement du téléphone. Rien ne quitte votre appareil."
+            "value" : "Sert à estimer votre heure d’endormissement, d’après le dernier mouvement du téléphone. Rien ne quitte votre appareil."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dipakai untuk memperkirakan kapan Anda tertidur berdasarkan kapan ponsel terakhir bergerak. Tidak ada yang keluar dari perangkat Anda."
+            "value" : "Dipakai untuk memperkirakan kapan kamu tertidur berdasarkan kapan ponsel terakhir bergerak. Tidak ada yang keluar dari perangkatmu."
           }
         },
         "it" : {

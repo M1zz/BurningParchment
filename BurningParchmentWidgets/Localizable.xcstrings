@@ -1424,7 +1424,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Despertar pronto"
+            "value" : "Despertar en breve"
           }
         },
         "de" : {
@@ -1466,7 +1466,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acordando em breve"
+            "value" : "Quase hora de acordar"
           }
         },
         "th" : {
@@ -1496,7 +1496,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Σύντομα ξύπνημα"
+            "value" : "Ξύπνημα σε λίγο"
           }
         },
         "fi" : {
@@ -1532,7 +1532,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snart uppvaknande"
+            "value" : "Vaknar snart"
           }
         },
         "tr" : {
@@ -2298,7 +2298,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Czas do następnego terminu"
+            "value" : "Czas do najbliższego terminu"
           }
         },
         "sv" : {
@@ -2635,7 +2635,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deadline passed 🏁"
+            "value" : "Deadline reached 🏁"
           }
         },
         "ja" : {
@@ -2653,7 +2653,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deadline passed 🏁"
+            "value" : "Deadline reached 🏁"
           }
         },
         "es" : {
@@ -2683,43 +2683,43 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Срок прошёл 🏁"
+            "value" : "Дедлайн достигнут 🏁"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Échéance passée 🏁"
+            "value" : "Échéance atteinte 🏁"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scadenza passata 🏁"
+            "value" : "Scadenza raggiunta 🏁"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prazo encerrado 🏁"
+            "value" : "Chegou o prazo 🏁"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เลยกำหนด 🏁"
+            "value" : "ถึงกำหนดแล้ว 🏁"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đã qua hạn 🏁"
+            "value" : "Đã đến hạn 🏁"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Termín uplynul 🏁"
+            "value" : "Termín dosažen 🏁"
           }
         },
         "da" : {
@@ -2731,25 +2731,25 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η προθεσμία πέρασε 🏁"
+            "value" : "Η προθεσμία έφτασε 🏁"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Määräaika ohi 🏁"
+            "value" : "Määräaika koitti 🏁"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tenggat terlewati 🏁"
+            "value" : "Tenggat tercapai 🏁"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fristen er ute 🏁"
+            "value" : "Fristen er nådd 🏁"
           }
         },
         "nl" : {
@@ -2761,7 +2761,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Termin minął 🏁"
+            "value" : "Termin nadszedł 🏁"
           }
         },
         "sv" : {
@@ -2773,13 +2773,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Son tarih geçti 🏁"
+            "value" : "Son tarih geldi 🏁"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "انتهى الموعد 🏁"
+            "value" : "حلّ الموعد النهائي 🏁"
           }
         }
       }
@@ -3045,7 +3045,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nukkuu"
+            "value" : "Unessa"
           }
         },
         "id" : {
@@ -3081,13 +3081,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uyuyor"
+            "value" : "Uykuda"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نائم"
+            "value" : "أثناء النوم"
           }
         }
       }
@@ -3104,7 +3104,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一年の羊皮紙"
+            "value" : "今年の羊皮紙"
           }
         },
         "ko" : {
@@ -3391,7 +3391,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bugün uyku saatine kalan süre"
+            "value" : "Bugün yatma saatine kalan süre"
           }
         },
         "ar" : {
@@ -4714,7 +4714,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Veja quanto falta para dormir, direto na tela de bloqueio"
+            "value" : "Veja quanto falta para dormir, direto na Tela Bloqueada"
           }
         },
         "th" : {
@@ -4750,19 +4750,19 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Näe lukitusnäytöllä, kuinka paljon on nukkumaanmenoon"
+            "value" : "Näe lukitulla näytöllä, kuinka paljon on nukkumaanmenoon"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lihat sisa waktu hingga tidur langsung di Layar Kunci"
+            "value" : "Lihat sisa waktu hingga tidur langsung di Layar Terkunci"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se hvor lenge det er til leggetid, rett på låseskjermen"
+            "value" : "Se hvor lenge det er til leggetid, rett på låst skjerm"
           }
         },
         "nl" : {
@@ -4786,7 +4786,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uyku saatine ne kadar kaldığını doğrudan Kilit Ekranı’nda gör"
+            "value" : "Yatma saatine ne kadar kaldığını doğrudan kilitli ekranda gör"
           }
         },
         "ar" : {
@@ -4856,7 +4856,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Doux rêves"
+            "value" : "Faites de beaux rêves"
           }
         },
         "it" : {
@@ -4904,7 +4904,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unelmia"
+            "value" : "Kauniita unia"
           }
         },
         "id" : {
@@ -4934,7 +4934,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Söta drömmar"
+            "value" : "Dröm sött"
           }
         },
         "tr" : {
@@ -5141,7 +5141,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bett %@"
+            "value" : "Schlafen %@"
           }
         },
         "zh-Hans" : {
@@ -5195,7 +5195,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spánek %@"
+            "value" : "Usínání %@"
           }
         },
         "da" : {
@@ -5225,7 +5225,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seng %@"
+            "value" : "Leggetid %@"
           }
         },
         "nl" : {
@@ -5243,7 +5243,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sängdags %@"
+            "value" : "Läggdags %@"
           }
         },
         "tr" : {
@@ -5558,7 +5558,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uyku saatine kalan süre"
+            "value" : "Yatma saatine kalan süre"
           }
         },
         "ar" : {
@@ -5753,7 +5753,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "🌅 Despertar pronto · %@"
+            "value" : "🌅 Despertar en breve · %@"
           }
         },
         "de" : {
@@ -5795,7 +5795,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "🌅 Acordando em breve · %@"
+            "value" : "🌅 Quase hora de acordar · %@"
           }
         },
         "th" : {
@@ -5825,7 +5825,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "🌅 Σύντομα ξύπνημα · %@"
+            "value" : "🌅 Ξύπνημα σε λίγο · %@"
           }
         },
         "fi" : {
@@ -5861,7 +5861,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "🌅 Snart uppvaknande · %@"
+            "value" : "🌅 Vaknar snart · %@"
           }
         },
         "tr" : {
@@ -6578,7 +6578,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Livet, der er tilbage"
+            "value" : "Resten af livet"
           }
         },
         "nb" : {
@@ -6756,7 +6756,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Čas do tvé očekávané délky života"
+            "value" : "Čas do vaší očekávané délky života"
           }
         },
         "ru" : {
@@ -6850,7 +6850,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Désormais, tout est en bonus"
+            "value" : "Désormais, tout est du bonus"
           }
         },
         "es" : {
@@ -6904,7 +6904,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Od teraz wszystko jest w prezencie"
+            "value" : "Od teraz wszystko jest darem"
           }
         },
         "cs" : {
@@ -6968,13 +6968,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unlock with Pro"
+            "value" : "Available with Pro"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unlock with Pro"
+            "value" : "Available with Pro"
           }
         },
         "ja" : {
@@ -7052,7 +7052,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saatavilla Prossa"
+            "value" : "Saatavilla Prolla"
           }
         },
         "pl" : {
@@ -7106,7 +7106,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tersedia di Pro"
+            "value" : "Tersedia dengan Pro"
           }
         }
       }
@@ -7218,7 +7218,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Klepni a zadej svůj věk"
+            "value" : "Klepněte a zadejte svůj věk"
           }
         },
         "ru" : {
@@ -7242,7 +7242,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اضغط لإدخال عمرك"
+            "value" : "انقر لإدخال عمرك"
           }
         },
         "th" : {
@@ -7276,7 +7276,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shořelo %lld %% tvého života"
+            "value" : "Shořelo %lld %% vašeho života"
           }
         },
         "da" : {
@@ -7448,7 +7448,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Σβήσε τη φωτιά"
+            "value" : "Σβήσιμο της φωτιάς"
           }
         },
         "en" : {
@@ -7508,7 +7508,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slukk bålet"
+            "value" : "Slukk ilden"
           }
         },
         "nl" : {
@@ -7892,7 +7892,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Teď můžeš oheň uhasit"
+            "value" : "Teď můžete oheň uhasit"
           }
         },
         "da" : {
@@ -7910,7 +7910,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Τώρα μπορείς να σβήσεις τη φωτιά"
+            "value" : "Τώρα μπορείτε να σβήσετε τη φωτιά"
           }
         },
         "en" : {
@@ -7970,7 +7970,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nå kan du slukke bålet"
+            "value" : "Nå kan du slukke ilden"
           }
         },
         "nl" : {

@@ -31,7 +31,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πόσος χρόνος απομένει στο ${applicationName}"
+            "value" : "Πόσος χρόνος απομένει στη ${applicationName}"
           }
         },
         "en-GB" : {
@@ -43,13 +43,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Cuánto tiempo queda en ${applicationName}"
+            "value" : "¿Cuánto tiempo queda en ${applicationName}?"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paljonko aikaa on jäljellä ${applicationName}issa"
+            "value" : "Paljonko aikaa on jäljellä sovelluksessa ${applicationName}"
           }
         },
         "fr" : {
@@ -73,7 +73,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName}あとどれくらい？"
+            "value" : "${applicationName}であとどれくらい？"
           }
         },
         "ko" : {
@@ -156,13 +156,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} الوقت المتبقي"
+            "value" : "الوقت المتبقي في ${applicationName}"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} zbývající čas"
+            "value" : "Zbývající čas v ${applicationName}"
           }
         },
         "da" : {
@@ -192,13 +192,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} tiempo restante"
+            "value" : "Tiempo restante en ${applicationName}"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} jäljellä oleva aika"
+            "value" : "Jäljellä oleva aika sovelluksessa ${applicationName}"
           }
         },
         "fr" : {
@@ -222,7 +222,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName}残り時間"
+            "value" : "${applicationName}の残り時間"
           }
         },
         "ko" : {
@@ -304,13 +304,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "غيّر وقت نومي في ${applicationName}"
+            "value" : "غيّر موعد نومي في ${applicationName}"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Změň čas spánku v ${applicationName}"
+            "value" : "Změň čas usínání v ${applicationName}"
           }
         },
         "da" : {
@@ -328,7 +328,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Άλλαξε την ώρα ύπνου στο ${applicationName}"
+            "value" : "Άλλαξε την ώρα ύπνου στη ${applicationName}"
           }
         },
         "en-GB" : {
@@ -346,7 +346,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vaihda nukkumaanmenoaikani ${applicationName}ssa"
+            "value" : "Vaihda nukkumaanmenoaikani sovelluksessa ${applicationName}"
           }
         },
         "fr" : {
@@ -412,13 +412,13 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ändra min läggdags i ${applicationName}"
+            "value" : "Ändra min läggtid i ${applicationName}"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปลี่ยนเวลาเข้านอนใน ${applicationName}"
+            "value" : "เปลี่ยนเวลานอนใน ${applicationName}"
           }
         },
         "tr" : {
@@ -452,13 +452,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اضبط وقت النوم في ${applicationName}"
+            "value" : "اضبط موعد النوم في ${applicationName}"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nastav čas spánku v ${applicationName}"
+            "value" : "Nastav čas usínání v ${applicationName}"
           }
         },
         "da" : {
@@ -476,7 +476,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Όρισε ώρα ύπνου στο ${applicationName}"
+            "value" : "Όρισε ώρα ύπνου στη ${applicationName}"
           }
         },
         "en-GB" : {
@@ -494,7 +494,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aseta nukkumaanmenoaika ${applicationName}ssa"
+            "value" : "Aseta nukkumaanmenoaika sovelluksessa ${applicationName}"
           }
         },
         "fr" : {
@@ -566,7 +566,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ตั้งเวลาเข้านอนใน ${applicationName}"
+            "value" : "ตั้งเวลานอนใน ${applicationName}"
           }
         },
         "tr" : {
@@ -612,7 +612,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hvad er min næste deadline i ${applicationName}"
+            "value" : "Hvad er min næste frist i ${applicationName}"
           }
         },
         "de" : {
@@ -624,7 +624,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ποια είναι η επόμενη προθεσμία μου στο ${applicationName}"
+            "value" : "Ποια είναι η επόμενη προθεσμία μου στη ${applicationName}"
           }
         },
         "en-GB" : {
@@ -642,7 +642,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mikä on seuraava määräaikani ${applicationName}ssa"
+            "value" : "Mikä on seuraava määräaikani sovelluksessa ${applicationName}"
           }
         },
         "fr" : {
@@ -714,7 +714,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เดดไลน์ถัดไปใน ${applicationName} คืออะไร"
+            "value" : "กำหนดส่งถัดไปใน ${applicationName} คืออะไร"
           }
         },
         "tr" : {
@@ -748,7 +748,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName}، الموعد النهائي التالي"
+            "value" : "الموعد النهائي التالي في ${applicationName}"
           }
         },
         "cs" : {
@@ -760,7 +760,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName}, næste deadline"
+            "value" : "${applicationName}, næste frist"
           }
         },
         "de" : {
@@ -814,7 +814,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} 次の締め切り"
+            "value" : "${applicationName}の次の締め切り"
           }
         },
         "ko" : {
@@ -862,7 +862,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} เดดไลน์ถัดไป"
+            "value" : "${applicationName} กำหนดส่งถัดไป"
           }
         },
         "tr" : {
@@ -920,7 +920,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Άνοιξε ${target} στο ${applicationName}"
+            "value" : "Άνοιξε ${target} στη ${applicationName}"
           }
         },
         "en-GB" : {
@@ -938,7 +938,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa ${target} ${applicationName}ssa"
+            "value" : "Avaa ${target} sovelluksessa ${applicationName}"
           }
         },
         "fr" : {
@@ -1056,7 +1056,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vis deadlinen ${target} i ${applicationName}"
+            "value" : "Vis fristen ${target} i ${applicationName}"
           }
         },
         "de" : {
@@ -1068,7 +1068,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δείξε την προθεσμία ${target} στο ${applicationName}"
+            "value" : "Δείξε την προθεσμία ${target} στη ${applicationName}"
           }
         },
         "en-GB" : {
@@ -1086,7 +1086,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Näytä määräaika ${target} ${applicationName}ssa"
+            "value" : "Näytä määräaika ${target} sovelluksessa ${applicationName}"
           }
         },
         "fr" : {
@@ -1158,7 +1158,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แสดงเดดไลน์ ${target} ใน ${applicationName}"
+            "value" : "แสดงกำหนดส่ง ${target} ใน ${applicationName}"
           }
         },
         "tr" : {

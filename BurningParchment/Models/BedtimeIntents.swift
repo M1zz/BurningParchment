@@ -217,6 +217,7 @@ struct BurningParchmentShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: TimeUntilBedtimeIntent(),
             phrases: [
+                "How long until bedtime in \(.applicationName)",
                 "How much time is left in \(.applicationName)",
                 "\(.applicationName) time left"
             ],
@@ -226,6 +227,7 @@ struct BurningParchmentShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: SetBedtimeIntent(),
             phrases: [
+                "Set a new bedtime in \(.applicationName)",
                 "Change my bedtime in \(.applicationName)",
                 "Set bedtime in \(.applicationName)"
             ],
@@ -235,6 +237,7 @@ struct BurningParchmentShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: NextDeadlineIntent(),
             phrases: [
+                "When is my next deadline in \(.applicationName)",
                 "What’s my next deadline in \(.applicationName)",
                 "\(.applicationName) next deadline"
             ],
@@ -244,6 +247,7 @@ struct BurningParchmentShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: OpenDeadlineIntent(),
             phrases: [
+                "Show me \(\.$target) in \(.applicationName)",
                 "Open \(\.$target) in \(.applicationName)",
                 "Show the \(\.$target) deadline in \(.applicationName)"
             ],

@@ -95,7 +95,11 @@ struct PaywallView: View {
             // 페이월이 열리는 순간이 "이미 샀는데 왜 또" 를 잡을 마지막 기회다
             await storeManager.refresh()
         }
-        .onAppear { BurningFunnel.paywallSeen.reach() }
+        .onAppear {
+            BurningFunnel.paywallSeen.reach()
+            // 어느 문턱에서 열렸는지 남긴다. 설정 · 회원 카드 · 링크로 열면 "settings".
+            LeeoAnalyticsCenter.track(.paywallShown(reason: reason?.showcaseID ?? "settings"))
+        }
         .onChange(of: storeManager.plan) { old, new in
             guard new > old else { return }
             BurningFunnel.purchased.reach()
@@ -280,10 +284,18 @@ struct PaywallView: View {
     private var legal: some View {
         VStack(spacing: 8) {
             Text("평생은 한 번만 결제해요. 연 구독은 갱신일 24시간 전까지 해지하지 않으면 자동으로 갱신되고, App Store 계정 설정에서 관리할 수 있어요.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+            // 첫 구독 할인은 App Store 에 걸려 있을 때만 말한다. 값과 자격은 위의 기간 고르기(LeeoTermPicker)가 StoreKit 에서 받아 보인다.
+            if hasYearlyIntroOffer {
+                Text("처음 연 구독을 시작하면 첫 해는 할인된 값으로 결제되고, 그 뒤에는 정가로 갱신돼요.")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             HStack(spacing: 16) {
                 Link("이용약관 (EULA)",
                      destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
@@ -291,6 +303,13 @@ struct PaywallView: View {
             }
             .font(.caption2)
             .foregroundStyle(.secondary)
+        }
+    }
+
+    /// 살 수 있는 연 구독 가운데 첫 구독 할인(먼저 내는 할인가)이 걸린 것이 있는가.
+    private var hasYearlyIntroOffer: Bool {
+        purchasable.contains { plan in
+            storeManager.product(offer(plan, .yearly))?.subscription?.introductoryOffer?.paymentMode == .payUpFront
         }
     }
 

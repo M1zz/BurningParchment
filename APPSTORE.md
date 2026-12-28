@@ -48,7 +48,7 @@
 Plus와 Pro
 타오르는 양피지, 후 불어 끄는 의식, 회고, 되풀이되는 날 세기는 모두 무료입니다. 마감과 직접 세어 둘 시간은 각각 1개까지 무료입니다.
 Plus는 불타는 자유시간, 양피지와 불꽃 테마, 조각 카드와 포스터, 회고 책 PDF, 한 해의 재 흐름, 마감 무제한, 직접 세어 둘 시간 3개를 엽니다.
-Pro는 Plus의 모든 기능에 직접 세어 둘 시간 무제한과 앞으로 더해질 Pro 기능을 담습니다.
+Pro는 Plus의 모든 기능에 어떤 약속이 실제로 통했는지 보여 주는 밤 리포트, 남은 인생 위젯, 직접 세어 둘 시간 무제한과 앞으로 더해질 Pro 기능을 담습니다.
 두 가지 모두 1년 구독과 평생 한 번 구매 중에서 고를 수 있습니다. 구독은 기간이 끝나기 24시간 전까지 해지하지 않으면 자동으로 갱신되며, App Store 계정 설정에서 관리하거나 해지할 수 있습니다.
 이용약관(EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -112,7 +112,7 @@ Light and dark themes, suggested bedtimes, and only the tabs you want to see.
 PLUS AND PRO
 The burning parchment, the blow-out ritual, reflections and counting the recurring days are all free, along with one deadline and one time of your own to count.
 Plus unlocks burning free time, parchment and flame themes, fragment cards and posters, a PDF of your Reflection Book, a year of ash at a glance, unlimited deadlines and up to three times of your own.
-Pro includes everything in Plus, plus unlimited times of your own and every Pro feature added later.
+Pro includes everything in Plus, plus a report of which promises actually worked, the Life Left widget, unlimited times of your own and every Pro feature added later.
 Choose a yearly subscription or a one-time lifetime purchase for either. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period, and can be managed or cancelled in your App Store account settings.
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -176,7 +176,7 @@ https://m1zz.github.io/BurningParchment/en/
 Plus と Pro
 燃える羊皮紙、ふーっと吹いて消す儀式、振り返り、くり返す日を数える機能はすべて無料です。締め切りと自分で数える時間は、それぞれ1つまで無料です。
 Plus では、燃える自由時間、羊皮紙と炎のテーマ、かけらのカードとポスター、振り返りブックのPDF、一年の灰の流れ、締め切り無制限、自分で数える時間3つが使えます。
-Pro は Plus のすべてに、自分で数える時間の無制限と、これから加わる Pro 機能を含みます。
+Pro は Plus のすべてに、どの約束が本当に効いたかのレポート、残りの人生ウィジェット、自分で数える時間の無制限と、これから加わる Pro 機能を含みます。
 どちらも年間サブスクリプションか、買い切りの永久版から選べます。サブスクリプションは期間終了の24時間前までに解約しない限り自動更新され、App Store のアカウント設定で管理・解約できます。
 利用規約（EULA）：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -240,7 +240,7 @@ Light and dark themes, suggested bedtimes, and only the tabs you want to see.
 PLUS AND PRO
 The burning parchment, the blow-out ritual, reflections and counting the recurring days are all free, along with one deadline and one time of your own to count.
 Plus unlocks burning free time, parchment and flame themes, fragment cards and posters, a PDF of your Reflection Book, a year of ash at a glance, unlimited deadlines and up to three times of your own.
-Pro includes everything in Plus, plus unlimited times of your own and every Pro feature added later.
+Pro includes everything in Plus, plus a report of which promises actually worked, the Life Left widget, unlimited times of your own and every Pro feature added later.
 Choose a yearly subscription or a one-time lifetime purchase for either. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period, and can be managed or cancelled in your App Store account settings.
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -304,7 +304,7 @@ Incluye temas claro y oscuro, horas de dormir sugeridas y ajustes para elegir so
 Plus y Pro
 El pergamino en llamas, el ritual de soplar, las reflexiones y contar los días que se repiten son gratis, junto con una fecha límite y un tiempo propio para contar.
 Plus desbloquea el tiempo libre en llamas, temas de pergamino y llama, tarjetas y pósteres de fragmentos, el PDF de tu Libro de reflexiones, un año de ceniza de un vistazo, fechas límite ilimitadas y hasta tres tiempos propios.
-Pro incluye todo lo de Plus, además de tiempos propios ilimitados y cada función Pro que llegue después.
+Pro incluye todo lo de Plus, además del informe de qué promesas funcionaron de verdad, el widget Vida restante, tiempos propios ilimitados y cada función Pro que llegue después.
 Elige para cualquiera de los dos una suscripción anual o una compra única de por vida. Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes de que termine el periodo, y puedes gestionarlas o cancelarlas en los ajustes de tu cuenta del App Store.
 Términos de uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -368,7 +368,7 @@ Helles und dunkles Design, empfohlene Schlafenszeiten und eine Auswahl der Tabs,
 PLUS UND PRO
 Das brennende Pergament, das Auspusten, Rückblicke und das Zählen wiederkehrender Tage sind kostenlos, ebenso eine Deadline und eine eigene Zeit zum Zählen.
 Plus schaltet brennende Freizeit, Pergament- und Flammenthemen, Fragmentkarten und Poster, ein PDF deines Rückblickbuchs, ein Jahr Asche auf einen Blick, unbegrenzte Deadlines und bis zu drei eigene Zeiten frei.
-Pro enthält alles aus Plus, dazu unbegrenzt eigene Zeiten und jede später hinzukommende Pro-Funktion.
+Pro enthält alles aus Plus, dazu den Bericht, welche Vorsätze wirklich geholfen haben, das Widget „Verbleibendes Leben“, unbegrenzt eigene Zeiten und jede später hinzukommende Pro-Funktion.
 Für beide wählst du ein Jahresabo oder einen einmaligen Kauf auf Lebenszeit. Abos verlängern sich automatisch, wenn sie nicht mindestens 24 Stunden vor Ablauf gekündigt werden, und lassen sich in den Einstellungen deines App-Store-Accounts verwalten oder kündigen.
 Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -432,7 +432,7 @@ https://m1zz.github.io/BurningParchment/de/
 Plus 与 Pro
 燃烧的羊皮纸、吹熄的仪式、回顾以及计算重复的日子都免费。截止日期和自己计算的时间各可免费添加 1 个。
 Plus 解锁燃烧的自由时间、羊皮纸与火焰主题、碎片卡片与海报、回顾之书 PDF、一年的灰烬流向、无限截止日期，以及最多 3 个自己计算的时间。
-Pro 包含 Plus 的全部功能，外加无限个自己计算的时间，以及今后新增的所有 Pro 功能。
+Pro 包含 Plus 的全部功能，外加哪个约定真正管用的报告、余生小组件、无限个自己计算的时间，以及今后新增的所有 Pro 功能。
 两者都可以选择按年订阅或一次性买断。订阅会自动续期，除非在当期结束前至少 24 小时取消；可在 App Store 账户设置中管理或取消。
 使用条款（EULA）：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -496,7 +496,7 @@ https://m1zz.github.io/BurningParchment/zh-hans/
 Plus 與 Pro
 燃燒的羊皮紙、吹熄的儀式、回顧以及計算重複的日子都免費。截止日期和自己計算的時間各可免費新增 1 個。
 Plus 解鎖燃燒的自由時間、羊皮紙與火焰主題、碎片卡片與海報、回顧之書 PDF、一年的灰燼流向、無限截止日期，以及最多 3 個自己計算的時間。
-Pro 包含 Plus 的全部功能，再加上無限個自己計算的時間，以及之後新增的所有 Pro 功能。
+Pro 包含 Plus 的全部功能，再加上哪個約定真正管用的報告、餘生小工具、無限個自己計算的時間，以及之後新增的所有 Pro 功能。
 兩者都可以選擇按年訂閱或一次買斷。訂閱會自動續訂，除非在當期結束前至少 24 小時取消；可在 App Store 帳號設定中管理或取消。
 使用條款（EULA）：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -560,7 +560,7 @@ https://m1zz.github.io/BurningParchment/zh-hant/
 Plus и Pro
 Горящий пергамент, ритуал задувания, заметки о прожитом дне и подсчёт повторяющихся дней бесплатны, как и один дедлайн и одно своё время для подсчёта.
 Plus открывает горящее свободное время, темы пергамента и пламени, карточки и постеры из фрагментов, PDF книги заметок, год пепла одним взглядом, неограниченные дедлайны и до трёх своих времён.
-Pro включает всё из Plus, а также неограниченное число своих времён и все Pro-функции, которые появятся позже.
+Pro включает всё из Plus, а также отчёт о том, какие обещания правда помогли, виджет «Оставшаяся жизнь», неограниченное число своих времён и все Pro-функции, которые появятся позже.
 Для обоих можно выбрать годовую подписку или разовую покупку навсегда. Подписка продлевается автоматически, если не отменить её минимум за 24 часа до конца периода; управлять ею и отменить её можно в настройках учётной записи App Store.
 Условия использования (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -624,7 +624,7 @@ Thèmes clair et sombre, heures de coucher suggérées et choix des onglets à a
 Plus et Pro
 Le parchemin en flammes, le rituel du souffle, les réflexions et le décompte des jours qui reviennent sont gratuits, ainsi qu'une échéance et un temps personnel à compter.
 Plus débloque le temps libre qui brûle, les thèmes de parchemin et de flamme, les cartes et affiches de fragments, le PDF de votre Livre de réflexions, une année de cendres en un coup d'œil, des échéances illimitées et jusqu'à trois temps personnels.
-Pro comprend tout Plus, avec des temps personnels illimités et chaque fonction Pro ajoutée par la suite.
+Pro comprend tout Plus, avec le rapport des promesses qui ont vraiment marché, le widget Vie restante, des temps personnels illimités et chaque fonction Pro ajoutée par la suite.
 Pour l'un comme l'autre, choisissez un abonnement annuel ou un achat unique à vie. L'abonnement se renouvelle automatiquement sauf résiliation au moins 24 heures avant la fin de la période ; vous pouvez le gérer ou le résilier dans les réglages de votre compte App Store.
 Conditions d’utilisation (EULA) : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -688,7 +688,7 @@ Temi chiaro e scuro, orari di riposo suggeriti e la scelta delle schede da mostr
 Plus e Pro
 La pergamena in fiamme, il rito del soffio, le riflessioni e il conteggio dei giorni che ritornano sono gratuiti, insieme a una scadenza e a un tempo personale da contare.
 Plus sblocca il tempo libero che brucia, i temi di pergamena e fiamma, carte e poster dei frammenti, il PDF del tuo Libro delle riflessioni, un anno di cenere a colpo d'occhio, scadenze illimitate e fino a tre tempi personali.
-Pro include tutto Plus, più tempi personali illimitati e ogni funzione Pro aggiunta in futuro.
+Pro include tutto Plus, più il resoconto delle promesse che hanno funzionato davvero, il widget Vita che resta, tempi personali illimitati e ogni funzione Pro aggiunta in futuro.
 Per entrambi puoi scegliere un abbonamento annuale o un acquisto unico a vita. L'abbonamento si rinnova automaticamente se non viene disdetto almeno 24 ore prima della fine del periodo e si può gestire o disdire nelle impostazioni del tuo account App Store.
 Condizioni d’uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -752,7 +752,7 @@ Temas claro e escuro, horários de dormir sugeridos e escolha das abas que você
 Plus e Pro
 O pergaminho em chamas, o ritual de soprar, as reflexões e a contagem dos dias que se repetem são gratuitos, assim como um prazo e um tempo seu para contar.
 O Plus libera o tempo livre em chamas, temas de pergaminho e chama, cartões e pôsteres de fragmentos, o PDF do seu Livro de reflexões, um ano de cinzas num relance, prazos ilimitados e até três tempos seus.
-O Pro inclui tudo do Plus, além de tempos seus ilimitados e todos os recursos Pro que vierem depois.
+O Pro inclui tudo do Plus, além do relatório de quais promessas funcionaram de verdade, do widget Vida restante, de tempos seus ilimitados e de todos os recursos Pro que vierem depois.
 Para os dois, escolha uma assinatura anual ou uma compra única vitalícia. A assinatura é renovada automaticamente, a menos que seja cancelada pelo menos 24 horas antes do fim do período, e pode ser gerenciada ou cancelada nos ajustes da sua conta da App Store.
 Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -816,7 +816,7 @@ https://m1zz.github.io/BurningParchment/pt-br/
 Plus และ Pro
 กระดาษหนังที่ลุกไหม้ พิธีเป่าดับไฟ การทบทวน และการนับวันที่วนกลับมา ใช้ได้ฟรีทั้งหมด พร้อมเส้นตายและเวลาที่นับเอง อย่างละ 1 รายการ
 Plus ปลดล็อกเวลาว่างที่ลุกไหม้ ธีมกระดาษหนังและเปลวไฟ การ์ดและโปสเตอร์จากชิ้นส่วน หนังสือทบทวนแบบ PDF ภาพรวมเถ้าตลอดปี เส้นตายไม่จำกัด และเวลาที่นับเองได้ 3 รายการ
-Pro รวมทุกอย่างใน Plus พร้อมเวลาที่นับเองไม่จำกัด และฟีเจอร์ Pro ทั้งหมดที่จะเพิ่มในอนาคต
+Pro รวมทุกอย่างใน Plus พร้อมรายงานว่าคำสัญญาไหนได้ผลจริง วิดเจ็ตชีวิตที่เหลือ เวลาที่นับเองไม่จำกัด และฟีเจอร์ Pro ทั้งหมดที่จะเพิ่มในอนาคต
 ทั้งสองแบบเลือกได้ระหว่างการสมัครสมาชิกรายปีหรือซื้อครั้งเดียวใช้ตลอดไป การสมัครสมาชิกจะต่ออายุอัตโนมัติหากไม่ยกเลิกอย่างน้อย 24 ชั่วโมงก่อนสิ้นสุดรอบ และจัดการหรือยกเลิกได้ในการตั้งค่าบัญชี App Store
 ข้อกำหนดการใช้งาน (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -880,7 +880,7 @@ Có chủ đề sáng và tối, giờ đi ngủ gợi ý và tùy chọn tab mu
 Plus và Pro
 Tấm giấy da đang cháy, nghi thức thổi tắt, ghi chép nhìn lại và việc đếm những ngày lặp lại đều miễn phí, kèm một hạn chót và một khoảng thời gian tự đếm.
 Plus mở khóa thời gian rảnh đang cháy, chủ đề giấy da và ngọn lửa, thẻ và áp phích từ mảnh giấy, sách nhìn lại dạng PDF, dòng tro cả năm, hạn chót không giới hạn và tối đa ba khoảng thời gian tự đếm.
-Pro gồm mọi thứ trong Plus, thêm số khoảng thời gian tự đếm không giới hạn và mọi tính năng Pro ra mắt sau này.
+Pro gồm mọi thứ trong Plus, thêm báo cáo lời hứa nào thật sự hiệu quả, tiện ích Quãng đời còn lại, số khoảng thời gian tự đếm không giới hạn và mọi tính năng Pro ra mắt sau này.
 Với cả hai, bạn có thể chọn gói đăng ký năm hoặc mua một lần dùng trọn đời. Gói đăng ký tự động gia hạn trừ khi được hủy ít nhất 24 giờ trước khi kết thúc kỳ, và có thể quản lý hoặc hủy trong cài đặt tài khoản App Store.
 Điều khoản sử dụng (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -944,7 +944,7 @@ Světlý a tmavý motiv, doporučené časy usínání a výběr karet, které c
 Plus a Pro
 Hořící pergamen, rituál sfouknutí, ohlédnutí a počítání opakujících se dnů jsou zdarma, stejně jako jeden termín a jeden vlastní čas k počítání.
 Plus odemyká hořící volný čas, motivy pergamenu a plamene, karty a plakáty z útržků, PDF knihy ohlédnutí, rok popela na jeden pohled, neomezené termíny a až tři vlastní časy.
-Pro obsahuje vše z Plus a navíc neomezené vlastní časy a všechny Pro funkce, které přibudou.
+Pro obsahuje vše z Plus a navíc přehled, které sliby opravdu zabraly, widget Zbývající život, neomezené vlastní časy a všechny Pro funkce, které přibudou.
 U obou si můžete vybrat roční předplatné nebo jednorázový nákup navždy. Předplatné se automaticky obnovuje, pokud ho nezrušíte alespoň 24 hodin před koncem období; spravovat nebo zrušit ho můžete v nastavení účtu App Store.
 Podmínky použití (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -1008,7 +1008,7 @@ Lyst og mørkt tema, foreslåede sengetider og valg af de faner, du vil se.
 Plus og Pro
 Det brændende pergament, udpustningsritualet, tilbageblik og optælling af tilbagevendende dage er gratis, ligesom én deadline og én egen tid at tælle.
 Plus låser op for brændende fritid, pergament- og flammetemaer, kort og plakater af fragmenter, en PDF af din tilbageblikbog, et år med aske på én gang, ubegrænsede deadlines og op til tre egne tider.
-Pro indeholder alt i Plus samt ubegrænsede egne tider og alle Pro-funktioner, der kommer senere.
+Pro indeholder alt i Plus samt overblikket over, hvilke løfter der faktisk virkede, widgetten Resten af livet, ubegrænsede egne tider og alle Pro-funktioner, der kommer senere.
 For begge kan du vælge et årsabonnement eller et engangskøb for altid. Abonnementer fornyes automatisk, medmindre de opsiges mindst 24 timer før periodens udløb, og kan administreres eller opsiges i dine App Store-kontoindstillinger.
 Brugsvilkår (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -1072,7 +1072,7 @@ https://m1zz.github.io/BurningParchment/da/
 Plus και Pro
 Η φλεγόμενη περγαμηνή, το τελετουργικό του σβησίματος, οι αναδρομές και η μέτρηση των μερών που επαναλαμβάνονται είναι δωρεάν, μαζί με μία προθεσμία και έναν δικό σου χρόνο για μέτρηση.
 Το Plus ξεκλειδώνει τον φλεγόμενο ελεύθερο χρόνο, θέματα περγαμηνής και φλόγας, κάρτες και αφίσες από κομμάτια, το PDF του Βιβλίου αναδρομών, έναν χρόνο στάχτης με μια ματιά, απεριόριστες προθεσμίες και έως τρεις δικούς σου χρόνους.
-Το Pro περιλαμβάνει όλο το Plus, μαζί με απεριόριστους δικούς σου χρόνους και κάθε λειτουργία Pro που θα προστεθεί.
+Το Pro περιλαμβάνει όλο το Plus, μαζί με την αναφορά για το ποιες υποσχέσεις έπιασαν πραγματικά, το widget «Ζωή που απομένει», απεριόριστους δικούς σου χρόνους και κάθε λειτουργία Pro που θα προστεθεί.
 Και για τα δύο μπορείς να διαλέξεις ετήσια συνδρομή ή εφάπαξ αγορά για πάντα. Η συνδρομή ανανεώνεται αυτόματα, εκτός αν ακυρωθεί τουλάχιστον 24 ώρες πριν από το τέλος της περιόδου, και μπορείς να τη διαχειριστείς ή να την ακυρώσεις στις ρυθμίσεις του λογαριασμού σου στο App Store.
 Όροι χρήσης (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -1136,7 +1136,7 @@ Vaalea ja tumma teema, ehdotetut nukkumaanmenoajat ja valinta siitä, mitkä vä
 Plus ja Pro
 Palava pergamentti, sammuttamisen rituaali, muistiinpanot päivästä ja toistuvien päivien laskeminen ovat ilmaisia, samoin yksi määräaika ja yksi oma laskettava aika.
 Plus avaa palavan vapaa-ajan, pergamentti- ja liekkiteemat, sirpaleiden kortit ja julisteet, muistikirjan PDF:nä, vuoden tuhkan yhdellä silmäyksellä, rajattomat määräajat ja enintään kolme omaa aikaa.
-Pro sisältää kaiken Plussasta sekä rajattomasti omia aikoja ja kaikki myöhemmin tulevat Pro-ominaisuudet.
+Pro sisältää kaiken Plussasta sekä raportin siitä, mitkä lupaukset oikeasti auttoivat, Elämää jäljellä -widgetin, rajattomasti omia aikoja ja kaikki myöhemmin tulevat Pro-ominaisuudet.
 Kumpaankin voit valita vuositilauksen tai kertaostoksen pysyvästi. Tilaus uusiutuu automaattisesti, ellei sitä peruta vähintään 24 tuntia ennen jakson päättymistä, ja sitä voi hallita tai sen voi perua App Store -tilin asetuksissa.
 Käyttöehdot (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -1200,7 +1200,7 @@ Tersedia tema terang dan gelap, saran waktu tidur, dan pilihan tab yang ingin ka
 Plus dan Pro
 Perkamen yang terbakar, ritual meniup api, catatan refleksi, dan menghitung hari yang berulang semuanya gratis, termasuk satu tenggat dan satu waktu milikmu untuk dihitung.
 Plus membuka waktu luang yang terbakar, tema perkamen dan api, kartu dan poster dari serpihan, PDF Buku Refleksi, abu setahun dalam sekali lihat, tenggat tanpa batas, dan hingga tiga waktu milikmu.
-Pro mencakup semua isi Plus, ditambah waktu milikmu tanpa batas dan setiap fitur Pro yang hadir kemudian.
+Pro mencakup semua isi Plus, ditambah laporan janji mana yang benar-benar berhasil, widget Sisa hidup, waktu milikmu tanpa batas, dan setiap fitur Pro yang hadir kemudian.
 Untuk keduanya, pilih langganan tahunan atau pembelian sekali untuk selamanya. Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir, dan dapat dikelola atau dibatalkan di pengaturan akun App Store.
 Ketentuan Penggunaan (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -1264,7 +1264,7 @@ Lyst og mørkt tema, foreslåtte leggetider og valg av hvilke faner du vil se.
 Plus og Pro
 Det brennende pergamentet, utblåsingsritualet, tilbakeblikk og telling av dager som kommer igjen er gratis, sammen med én frist og én egen tid å telle.
 Plus låser opp brennende fritid, pergament- og flammetemaer, kort og plakater av fragmenter, en PDF av tilbakeblikksboken, et år med aske på ett blikk, ubegrensede frister og opptil tre egne tider.
-Pro inneholder alt i Plus, i tillegg til ubegrensede egne tider og alle Pro-funksjoner som kommer senere.
+Pro inneholder alt i Plus, i tillegg til oversikten over hvilke løfter som faktisk virket, widgeten Livet som gjenstår, ubegrensede egne tider og alle Pro-funksjoner som kommer senere.
 For begge kan du velge et årsabonnement eller et engangskjøp for alltid. Abonnementer fornyes automatisk med mindre de sies opp minst 24 timer før perioden er over, og kan administreres eller sies opp i innstillingene for App Store-kontoen.
 Brukervilkår (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -1328,7 +1328,7 @@ Licht en donker thema, voorgestelde bedtijden en de keuze welke tabbladen je wil
 Plus en Pro
 Het brandende perkament, het uitblaasritueel, terugblikken en het tellen van terugkerende dagen zijn gratis, net als één deadline en één eigen tijd om te tellen.
 Plus ontgrendelt brandende vrije tijd, perkament- en vlamthema's, kaarten en posters van fragmenten, een pdf van je terugblikboek, een jaar as in één oogopslag, onbeperkte deadlines en tot drie eigen tijden.
-Pro bevat alles van Plus, plus onbeperkt eigen tijden en elke Pro-functie die later komt.
+Pro bevat alles van Plus, plus het overzicht van welke beloftes echt hielpen, de widget Resterend leven, onbeperkt eigen tijden en elke Pro-functie die later komt.
 Kies voor allebei een jaarabonnement of een eenmalige aankoop voor altijd. Abonnementen worden automatisch verlengd tenzij ze minstens 24 uur voor het einde van de periode worden opgezegd, en zijn te beheren of op te zeggen in de instellingen van je App Store-account.
 Gebruiksvoorwaarden (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -1392,7 +1392,7 @@ Jasny i ciemny motyw, sugerowane pory snu oraz wybór kart, które chcesz widzie
 Plus i Pro
 Płonący pergamin, rytuał zdmuchiwania, podsumowania dnia i liczenie powracających dni są bezpłatne, podobnie jak jeden termin i jeden własny czas do liczenia.
 Plus odblokowuje płonący czas wolny, motywy pergaminu i płomienia, karty i plakaty z fragmentów, PDF księgi podsumowań, rok popiołu w jednym spojrzeniu, nielimitowane terminy i do trzech własnych czasów.
-Pro zawiera wszystko z Plus oraz nielimitowane własne czasy i każdą funkcję Pro dodaną w przyszłości.
+Pro zawiera wszystko z Plus oraz raport o tym, które obietnice naprawdę pomogły, widżet Pozostałe życie, nielimitowane własne czasy i każdą funkcję Pro dodaną w przyszłości.
 Dla obu możesz wybrać subskrypcję roczną albo jednorazowy zakup na zawsze. Subskrypcja odnawia się automatycznie, jeśli nie zostanie anulowana co najmniej 24 godziny przed końcem okresu; można nią zarządzać lub ją anulować w ustawieniach konta App Store.
 Warunki użytkowania (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -1456,7 +1456,7 @@ Ljust och mörkt tema, föreslagna läggtider och val av vilka flikar du vill se
 Plus och Pro
 Det brinnande pergamentet, utblåsningsritualen, tillbakablickar och räkningen av återkommande dagar är gratis, liksom en deadline och en egen tid att räkna.
 Plus låser upp brinnande fritid, pergament- och lågteman, kort och affischer av fragment, en pdf av din tillbakablicksbok, ett år av aska i en blick, obegränsade deadlines och upp till tre egna tider.
-Pro innehåller allt i Plus, plus obegränsat med egna tider och alla Pro-funktioner som kommer senare.
+Pro innehåller allt i Plus, plus översikten över vilka löften som faktiskt hjälpte, widgeten Livet som återstår, obegränsat med egna tider och alla Pro-funktioner som kommer senare.
 För båda kan du välja ett årsabonnemang eller ett engångsköp för alltid. Abonnemang förnyas automatiskt om de inte sägs upp minst 24 timmar innan perioden tar slut, och kan hanteras eller sägas upp i inställningarna för ditt App Store-konto.
 Användarvillkor (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -1520,7 +1520,7 @@ Açık ve koyu tema, önerilen uyku saatleri ve görmek istediğin sekmeleri se�
 Plus ve Pro
 Yanan parşömen, üfleyip söndürme ritüeli, günün notları ve tekrar eden günleri saymak ücretsizdir; bir son tarih ve sayacağın bir zaman da ücretsizdir.
 Plus; yanan boş zamanı, parşömen ve alev temalarını, parçalardan kart ve posterleri, Not Kitabı PDF'ini, bir yılın külünü tek bakışta, sınırsız son tarihi ve en fazla üç kendi zamanını açar.
-Pro, Plus'taki her şeyi, sınırsız kendi zamanını ve ileride eklenecek tüm Pro özelliklerini içerir.
+Pro, Plus'taki her şeyi, hangi sözün gerçekten işe yaradığını gösteren raporu, Kalan ömür araç takımını, sınırsız kendi zamanını ve ileride eklenecek tüm Pro özelliklerini içerir.
 İkisi için de yıllık abonelik ya da tek seferlik ömür boyu satın alma seçebilirsin. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse otomatik yenilenir; App Store hesap ayarlarından yönetilebilir veya iptal edilebilir.
 Kullanım Koşulları (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -1584,7 +1584,7 @@ https://m1zz.github.io/BurningParchment/tr/
 Plus وPro
 الورقة المشتعلة، وطقس النفخ لإطفائها، والتأملات، وعدّ الأيام المتكررة كلها مجانية، ومعها موعد نهائي واحد ووقت واحد تحسبه بنفسك.
 يفتح Plus وقت الفراغ المشتعل، وسمات الورقة واللهب، وبطاقات القصاصات وملصقاتها، وكتاب التأملات بصيغة PDF، ورماد العام، ومواعيد نهائية بلا حدود، وحتى ثلاثة أوقات تحسبها بنفسك.
-ويضم Pro كل ما في Plus، مع أوقات بلا حدود تحسبها بنفسك وكل ميزات Pro التي تُضاف لاحقًا.
+ويضم Pro كل ما في Plus، مع تقرير يبيّن أي الوعود نجح فعلًا، وأداة ما تبقى من العمر، وأوقات بلا حدود تحسبها بنفسك، وكل ميزات Pro التي تُضاف لاحقًا.
 يمكنك اختيار اشتراك سنوي أو شراء لمرة واحدة مدى الحياة لكل منهما. يتجدد الاشتراك تلقائيًا ما لم يُلغَ قبل نهاية المدة بأربع وعشرين ساعة على الأقل، ويمكنك إدارته أو إلغاؤه من إعدادات حسابك في App Store.
 شروط الاستخدام (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 

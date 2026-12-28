@@ -128546,6 +128546,161 @@
           }
         }
       }
+    },
+    "처음 연 구독을 시작하면 첫 해는 할인된 값으로 결제되고, 그 뒤에는 정가로 갱신돼요." : {
+      "comment" : "Paywall legal note, shown only when the yearly subscription has an introductory (pay up front) offer: first year discounted, then renews at the regular price",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عند بدء الاشتراك السنوي لأول مرة يُحتسب العام الأول بسعر مخفّض، ثم يتجدد بالسعر العادي."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Při prvním ročním předplatném se první rok účtuje za zvýhodněnou cenu, poté se obnovuje za běžnou."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ved dit første årsabonnement betales det første år til nedsat pris, derefter fornyes det til normalprisen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim ersten Jahresabo wird das erste Jahr zum reduzierten Preis berechnet, danach verlängert es sich zum regulären Preis."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στην πρώτη ετήσια συνδρομή, ο πρώτος χρόνος χρεώνεται σε μειωμένη τιμή και μετά ανανεώνεται στην κανονική."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If this is your first yearly subscription, the first year is billed at a reduced price, then it renews at the regular price."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If this is your first yearly subscription, the first year is billed at a reduced price, then it renews at the regular price."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si es tu primera suscripción anual, el primer año se cobra a precio reducido y después se renueva al precio normal."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensimmäisessä vuositilauksessa ensimmäinen vuosi veloitetaan alennettuun hintaan, sen jälkeen tilaus uusiutuu normaalihintaan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour un premier abonnement annuel, la première année est facturée à prix réduit, puis il se renouvelle au tarif normal."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk langganan tahunan pertama, tahun pertama ditagih dengan harga diskon, lalu diperpanjang dengan harga normal."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al primo abbonamento annuale, il primo anno viene addebitato a prezzo ridotto, poi si rinnova al prezzo pieno."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "初めて年間サブスクリプションを始める場合、最初の1年は割引価格で請求され、その後は通常価格で更新されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "처음 연 구독을 시작하면 첫 해는 할인된 값으로 결제되고, 그 뒤에는 정가로 갱신돼요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ved ditt første årsabonnement belastes det første året til redusert pris, deretter fornyes det til vanlig pris."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bij je eerste jaarabonnement betaal je het eerste jaar een lagere prijs, daarna wordt het verlengd tegen de normale prijs."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przy pierwszej subskrypcji rocznej pierwszy rok jest płatny po obniżonej cenie, potem odnawia się w zwykłej cenie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na primeira assinatura anual, o primeiro ano é cobrado com desconto e depois a renovação é pelo preço normal."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При первой годовой подписке первый год оплачивается по сниженной цене, затем она продлевается по обычной."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vid din första årsprenumeration debiteras första året till rabatterat pris, därefter förnyas den till ordinarie pris."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เมื่อเริ่มสมาชิกรายปีครั้งแรก ปีแรกจะเรียกเก็บในราคาพิเศษ จากนั้นจะต่ออายุในราคาปกติ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İlk yıllık aboneliğinde ilk yıl indirimli fiyattan ücretlendirilir, sonra normal fiyattan yenilenir."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi bắt đầu gói năm lần đầu, năm đầu được tính giá ưu đãi, sau đó gia hạn theo giá thường."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首次开始年订阅时，第一年按优惠价扣费，之后按原价续订。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首次開始年訂閱時，第一年以優惠價扣款，之後以原價續訂。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

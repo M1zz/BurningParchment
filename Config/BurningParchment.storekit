@@ -214,7 +214,13 @@
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "6819BE2C-7547-433C-B137-AB7C71DA710F",
-          "introductoryOffer" : null,
+          "introductoryOffer" : {
+            "displayPrice" : "1.49",
+            "internalID" : "BB329634-A900-4397-92CC-A87D9895A480",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "payUpFront",
+            "subscriptionPeriod" : "P1Y"
+          },
           "localizations" : [
             {
               "description" : "1년 동안 Pro 기능을 써요.",
@@ -241,7 +247,13 @@
           "familyShareable" : false,
           "groupNumber" : 2,
           "internalID" : "D27AC492-9841-4F6C-A8A9-401F4C68548A",
-          "introductoryOffer" : null,
+          "introductoryOffer" : {
+            "displayPrice" : "0.75",
+            "internalID" : "B7114157-1F14-4C2D-B742-C72C3BA9E9B3",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "payUpFront",
+            "subscriptionPeriod" : "P1Y"
+          },
           "localizations" : [
             {
               "description" : "1년 동안 Plus 기능을 써요.",

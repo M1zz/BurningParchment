@@ -1,5 +1,157 @@
 # 릴리즈 노트
 
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+Siri에게 더 편한 말로 부탁할 수 있어요
+구매한 분은 설정에서 회원 카드를 볼 수 있어요
+문구를 더 자연스럽게 다듬었어요
+
+### App Store (en)
+
+Ask Siri in more natural ways
+Buyers can view a member card in Settings
+Wording reads more naturally throughout
+
+### App Store (ja)
+
+Siriにもっと自然な言い方で頼めます
+購入した方は設定で会員カードを見られます
+表示の言葉をより自然に整えました
+
+### App Store (en-GB)
+
+Ask Siri in more natural ways
+Buyers can view a member card in Settings
+Wording reads more naturally throughout
+
+### App Store (Spanish)
+
+Pídeselo a Siri con frases más naturales
+Si compraste, verás tu tarjeta de miembro
+Los textos ahora suenan más naturales
+
+### App Store (German)
+
+Bitte Siri mit natürlicheren Sätzen
+Nach dem Kauf: Mitgliedskarte ansehen
+Texte in der App klingen jetzt natürlicher
+
+### App Store (zh-Hans)
+
+可以用更自然的说法让 Siri 帮忙
+已购买的用户可在设置中查看会员卡
+界面文字更自然、更好读
+
+### App Store (zh-Hant)
+
+可以用更自然的說法請 Siri 幫忙
+已購買的使用者可在設定中查看會員卡
+介面文字更自然、更好讀
+
+### App Store (Russian)
+
+Просите Siri более естественными фразами
+Карта участника в настройках для купивших
+Тексты в приложении стали естественнее
+
+### App Store (French)
+
+Parlez à Siri plus naturellement
+Après achat, voyez votre carte de membre
+Des textes plus naturels dans toute l'app
+
+### App Store (Italian)
+
+Chiedi a Siri con frasi più naturali
+Dopo l'acquisto vedi la tessera socio
+Testi più naturali in tutta l'app
+
+### App Store (pt-BR)
+
+Peça à Siri com frases mais naturais
+Comprou? Veja seu cartão de membro
+Textos mais naturais em todo o app
+
+### App Store (Thai)
+
+สั่ง Siri ด้วยคำพูดที่เป็นธรรมชาติขึ้น
+ผู้ที่ซื้อแล้วดูบัตรสมาชิกได้ในการตั้งค่า
+ปรับข้อความในแอปให้อ่านเป็นธรรมชาติขึ้น
+
+### App Store (Vietnamese)
+
+Nhờ Siri bằng những câu nói tự nhiên hơn
+Người đã mua xem được thẻ thành viên
+Câu chữ trong ứng dụng tự nhiên hơn
+
+### App Store (Czech)
+
+Řekněte si Siri přirozenějšími větami
+Po nákupu uvidíte členskou kartu
+Texty v aplikaci znějí přirozeněji
+
+### App Store (Danish)
+
+Spørg Siri med mere naturlige sætninger
+Efter køb kan du se dit medlemskort
+Teksterne i appen lyder mere naturlige
+
+### App Store (Greek)
+
+Μιλήστε στο Siri με πιο φυσικές φράσεις
+Μετά την αγορά, δείτε την κάρτα μέλους
+Πιο φυσικά κείμενα σε όλη την εφαρμογή
+
+### App Store (Finnish)
+
+Pyydä Siriltä luontevammilla lauseilla
+Oston jälkeen näet jäsenkorttisi
+Sovelluksen tekstit ovat luontevampia
+
+### App Store (Indonesian)
+
+Minta ke Siri dengan kalimat lebih alami
+Setelah membeli, lihat kartu anggota Anda
+Teks di aplikasi kini terasa lebih alami
+
+### App Store (Norwegian Bokmål)
+
+Spør Siri med mer naturlige setninger
+Etter kjøp kan du se medlemskortet ditt
+Tekstene i appen er mer naturlige
+
+### App Store (Dutch)
+
+Vraag het Siri met natuurlijkere zinnen
+Na aankoop zie je je lidmaatschapskaart
+Teksten in de app lezen nu natuurlijker
+
+### App Store (Polish)
+
+Poproś Siri bardziej naturalnymi słowami
+Po zakupie zobaczysz kartę członkowską
+Teksty w aplikacji brzmią naturalniej
+
+### App Store (Swedish)
+
+Be Siri med mer naturliga fraser
+Efter köp kan du se ditt medlemskort
+Texterna i appen låter mer naturliga
+
+### App Store (Turkish)
+
+Siri'den daha doğal cümlelerle isteyin
+Satın alanlar üye kartını görebilir
+Uygulamadaki metinler artık daha doğal
+
+### App Store (Arabic)
+
+اطلب من Siri بعبارات أكثر طبيعية
+بعد الشراء يمكنك عرض بطاقة العضوية
+نصوص التطبيق أصبحت أكثر سلاسة
+
 ## 2026.52.2
 
 ### 앱스토어 (한국어)

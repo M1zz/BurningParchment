@@ -19,7 +19,7 @@ struct NightReportView: View {
             VStack(alignment: .leading, spacing: 32) {
                 if isSample { sampleNote }
                 snags
-                promises
+                promises.leeoStagger(2)
             }
             .padding(24)
             .frame(maxWidth: 560)
@@ -64,10 +64,12 @@ struct NightReportView: View {
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityElement(children: .combine)
+                .leeoStagger(0)
 
                 VStack(spacing: 14) {
                     ForEach(report.snags) { bar($0, of: top.count) }
                 }
+                .leeoStagger(1)
             }
         }
     }

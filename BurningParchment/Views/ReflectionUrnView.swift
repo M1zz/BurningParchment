@@ -26,6 +26,7 @@ struct ReflectionUrnView: View {
 
     var autoOpenInput: Bool = false
 
+    @Namespace private var camera
     @State private var showInput = false
     @State private var editing: DayReflection? = nil
     @State private var meaningTarget: UrnPeriod? = nil
@@ -362,8 +363,10 @@ struct ReflectionUrnView: View {
                 UrnDetailView(period: period)
                     .environmentObject(reflectionManager)
                     .environmentObject(storeManager)
+                    .leeoPushIn(id: period.id, in: camera)
             } label: {
                 urnRowLabel(period)
+                    .leeoPushInSource(id: period.id, in: camera)
             }
             .buttonStyle(.plain)
         }
@@ -392,8 +395,10 @@ struct ReflectionUrnView: View {
             UrnDetailView(period: month)
                 .environmentObject(reflectionManager)
                 .environmentObject(storeManager)
+                .leeoPushIn(id: month.id, in: camera)
         } label: {
             urnRowLabel(month)
+                .leeoPushInSource(id: month.id, in: camera)
         }
         .buttonStyle(.plain)
     }

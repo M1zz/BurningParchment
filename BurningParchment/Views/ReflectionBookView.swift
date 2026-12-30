@@ -48,6 +48,7 @@ struct ReflectionBookView: View {
                 }
             }
         }
+        .leeoDepth(showExport || showPaywall || editing != nil)
         .navigationTitle("회고 책")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

@@ -62,6 +62,7 @@ struct FragmentCollectionView: View {
                     }
                 }
             }
+            .leeoDepth(sharing != nil || showPaywall)
             .navigationTitle("이어 붙인 밤")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -2,6 +2,7 @@
 // 데드라인 상세 — 타오르는 양피지 효과로 마감까지 남은 시간 표시
 
 import SwiftUI
+import LeeoKit
 import Combine
 
 struct DeadlineDetailView: View {
@@ -120,6 +121,7 @@ struct DeadlineDetailView: View {
             Text("\(Int((1.0 - currentProgress) * 100))% 남음")
                 .scaledFont(size: 12, weight: .medium, design: .serif)
                 .foregroundColor(.inkMuted.opacity(0.6))
+                .leeoRolling(Int((1.0 - currentProgress) * 100))
 
             HStack(spacing: 6) {
                 Text(deadline.startDateString)

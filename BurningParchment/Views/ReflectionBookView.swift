@@ -3,6 +3,7 @@
 // 좌→우 스와이프로 과거↔현재 이동. 최신 일자가 마지막 페이지.
 
 import SwiftUI
+import LeeoKit
 
 struct ReflectionBookView: View {
     @EnvironmentObject var reflectionManager: ReflectionManager
@@ -56,6 +57,7 @@ struct ReflectionBookView: View {
                         Text("\(currentPage + 1) / \(pages.count)")
                             .scaledFont(size: 12, design: .digits)
                             .foregroundColor(.ember)
+                            .leeoRolling(currentPage)
                         Button {
                             if storeManager.hasPlus { showExport = true } else { showPaywall = true }
                         } label: {

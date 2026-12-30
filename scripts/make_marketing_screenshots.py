@@ -31,8 +31,8 @@ BEZEL,  BEZEL_EDGE          = "#17140f", "#3b332a"
 # 차지한다. 위쪽만 잘라 크게 보여주고 아랫단은 캔버스 밖으로 흘려보낸다.
 SHOTS = {
  "ko": [
-  ("01-week-dark.png",     "hero-bleed",  False, "남은 시간이<br>눈앞에서 타들어갑니다", "하루 · 한 주 · 한 달 · 한 해",        None),
-  ("02-month-light.png",   "hero-bleed",  True,  "라이트도, 다크도",                     "기기 설정을 따르거나 직접 고르세요",  None),
+  ("01-week-dark.png",     "hero-bleed",  False, "취침까지 남은 시간이<br>타들어갑니다", "폰을 열면 오늘이 얼마나 남았는지 바로 보여요",        None),
+  ("02-blowout-dark.png",  "close-up",     True,  "자기 전에 후,<br>하루를 불어 끄세요", "다 타지 않은 조각은 달력에 남아요",  None),
   ("03-urn-dark.png",      "left-text",   False, "하루의 끝은<br>재로 남습니다",         "적어 둔 것들이 그 주 항아리에 쌓여요", None),
   ("04-flow-light.png",    "hero-bleed",  True,  "시간을 어디에 썼는지",                 "분포 그래프와 잔불 달력으로 한눈에",  None),
   ("05-book-dark.png",     "top-crop",    False, "지난 재를 다시 읽어보세요",            "양피지 위에 남긴 한 줄들",            0.58),
@@ -44,8 +44,8 @@ SHOTS = {
   ("10-book-pdf.png",      "pages",       False, "회고를<br>책 한 권으로",              "프로 · 날짜별 쪽으로 묶은 PDF",         None),
  ],
  "en": [
-  ("01-week-dark.png",     "hero-bleed",  False, "Watch your time<br>burn away", "Day, week, month, year",                      None),
-  ("02-month-light.png",   "hero-bleed",  True,  "Light or dark",                "Follow your device, or choose your own",       None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Bedtime is<br>burning closer", "See how much of today is left",                      None),
+  ("02-blowout-dark.png",  "close-up",     True,  "Before bed,<br>blow out your day", "The piece that did not burn is yours to keep",       None),
   ("03-urn-dark.png",      "left-text",   False, "Every day ends<br>as ash",     "What you write settles into that week's urn",  None),
   ("04-flow-light.png",    "hero-bleed",  True,  "See where<br>your time went",  "A distribution graph and an ember calendar",   None),
   ("05-book-dark.png",     "top-crop",    False, "Read your ashes again",        "The lines you left on the parchment",          0.58),
@@ -57,8 +57,8 @@ SHOTS = {
   ("10-book-pdf.png",      "pages",       False, "Your reflections,<br>bound as a book", "Pro exports a PDF, a page for every day", None),
  ],
  "ja": [
-  ("01-week-dark.png",     "hero-bleed",  False, "残り時間が<br>目の前で燃えていく", "一日・一週間・一か月・一年",              None),
-  ("02-month-light.png",   "hero-bleed",  True,  "ライトも、ダークも",               "端末の設定に合わせるか、自分で選べます",  None),
+  ("01-week-dark.png",     "hero-bleed",  False, "寝るまでの時間が<br>燃えていく", "今日があとどれくらいか、ひと目でわかる",              None),
+  ("02-blowout-dark.png",  "close-up",     True,  "寝る前に、ふーっと<br>一日を吹き消す", "燃え残ったかけらは手元に残ります",  None),
   ("03-urn-dark.png",      "left-text",   False, "一日の終わりは<br>灰になって残る", "書いたことはその週の壺に積もります",      None),
   ("04-flow-light.png",    "hero-bleed",  True,  "時間を何に<br>使ったのか",         "分布グラフと火種カレンダーでひと目で",    None),
   ("05-book-dark.png",     "top-crop",    False, "残した灰を読み返す",               "羊皮紙に残したひとことたち",              0.58),
@@ -70,8 +70,8 @@ SHOTS = {
   ("10-book-pdf.png",      "pages",       False, "ふりかえりを<br>一冊の本に",       "Pro・日付ごとのページでPDFに",            None),
  ],
  "en-GB": [
-  ("01-week-dark.png",     "hero-bleed",  False, "Watch your time<br>burn away", "Day, week, month, year",                      None),
-  ("02-month-light.png",   "hero-bleed",  True,  "Light or dark",                "Follow your device, or choose your own",       None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Bedtime is<br>burning closer", "See how much of today is left", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Before bed,<br>blow out your day", "The piece that did not burn is yours to keep", None),
   ("03-urn-dark.png",      "left-text",   False, "Every day ends<br>as ash",     "What you write settles into that week's urn",  None),
   ("04-flow-light.png",    "hero-bleed",  True,  "See where<br>your time went",  "A distribution graph and an ember calendar",   None),
   ("05-book-dark.png",     "top-crop",    False, "Read your ashes again",        "The lines you left on the parchment",          0.58),
@@ -82,8 +82,8 @@ SHOTS = {
   ("10-book-pdf.png",      "pages",       False, "Your reflections,<br>bound as a book", "Pro exports a PDF, a page for every day", None),
  ],
  "es": [
-  ("01-week-dark.png", "hero-bleed", False, "Mira cómo tu tiempo<br>se consume", "Día, semana, mes y año", None),
-  ("02-month-light.png", "hero-bleed", True, "Claro u oscuro", "Como tu dispositivo o a tu elección", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "La hora de dormir<br>se acerca ardiendo", "Mira cuánto queda de hoy", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Antes de dormir,<br>apaga el día de un soplo", "El trozo que no ardió se queda contigo", None),
   ("03-urn-dark.png", "left-text", False, "Cada día acaba<br>en ceniza", "Lo que escribes va a la urna de esa semana", None),
   ("04-flow-light.png", "hero-bleed", True, "Adónde se fue<br>tu tiempo", "Un gráfico y un calendario de brasas", None),
   ("05-book-dark.png", "top-crop", False, "Relee tus cenizas", "Las líneas que dejaste en el pergamino", 0.58),
@@ -94,8 +94,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Tus reflexiones<br>en un libro", "Pro: un PDF con una página por día", None),
  ],
  "de": [
-  ("01-week-dark.png", "hero-bleed", False, "Sieh zu, wie<br>deine Zeit verbrennt", "Tag, Woche, Monat, Jahr", None),
-  ("02-month-light.png", "hero-bleed", True, "Hell oder dunkel", "Wie dein Gerät oder ganz nach Wahl", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Die Zeit bis<br>zum Schlafen verbrennt", "Sieh, wie viel von heute noch bleibt", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Vor dem Schlafen<br>den Tag auspusten", "Das unverbrannte Stück bleibt dir erhalten", None),
   ("03-urn-dark.png", "left-text", False, "Jeder Tag endet<br>als Asche", "Was du schreibst, landet in der Urne der Woche", None),
   ("04-flow-light.png", "hero-bleed", True, "Wohin ist<br>deine Zeit?", "Verteilungsgrafik und Glutkalender", None),
   ("05-book-dark.png", "top-crop", False, "Lies deine Asche neu", "Die Zeilen auf deinem Pergament", 0.58),
@@ -106,8 +106,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Deine Rückblicke<br>als Buch", "Pro: ein PDF, eine Seite pro Tag", None),
  ],
  "zh-Hans": [
-  ("01-week-dark.png",     "hero-bleed",  False, "剩下的时间<br>在眼前燃烧", "一天、一周、一个月、一年",            None),
-  ("02-month-light.png",   "hero-bleed",  True,  "浅色或深色",               "跟随设备设置，或自己选择",            None),
+  ("01-week-dark.png",     "hero-bleed",  False, "睡前的时间<br>正在燃烧", "今天还剩多少，一眼就知道", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "睡前吹一口气<br>熄灭这一天", "没烧完的那一片会为你留下", None),
   ("03-urn-dark.png",      "left-text",   False, "每一天的尽头<br>都化为灰烬", "写下的内容会落进当周的灰罐",        None),
   ("04-flow-light.png",    "hero-bleed",  True,  "时间都花在<br>哪里了",       "分布图和余烬日历，一目了然",        None),
   ("05-book-dark.png",     "top-crop",    False, "重读你留下的灰烬",           "那些留在羊皮纸上的字句",            0.58),
@@ -118,8 +118,8 @@ SHOTS = {
   ("10-book-pdf.png",      "pages",       False, "把回顾<br>装订成一本书",     "Pro・按日期逐页导出 PDF",           None),
  ],
  "zh-Hant": [
-  ("01-week-dark.png",     "hero-bleed",  False, "剩餘的時間<br>在眼前燃燒", "一天、一週、一個月、一年",                  None),
-  ("02-month-light.png",   "hero-bleed",  True,  "淺色或深色",               "跟隨裝置設定，或自己挑選",                  None),
+  ("01-week-dark.png",     "hero-bleed",  False, "睡前的時間<br>正在燃燒", "今天還剩多少，一眼就知道", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "睡前吹一口氣<br>熄滅這一天", "沒燒完的那一片會為你留下", None),
   ("03-urn-dark.png",      "left-text",   False, "每一天的盡頭<br>都化為灰燼", "寫下的內容會落進當週的灰罐",              None),
   ("04-flow-light.png",    "hero-bleed",  True,  "時間都花在<br>哪裡了",       "分布圖與餘燼月曆，一目瞭然",              None),
   ("05-book-dark.png",     "top-crop",    False, "重讀你留下的灰燼",           "那些留在羊皮紙上的字句",                  0.58),
@@ -131,8 +131,8 @@ SHOTS = {
   ("10-book-pdf.png",      "pages",       False, "把回顧<br>裝訂成一本書",     "Pro・依日期逐頁匯出 PDF",                 None),
  ],
  "ru": [
-  ("01-week-dark.png", "hero-bleed", False, "Время сгорает<br>на ваших глазах", "День, неделя, месяц, год", None),
-  ("02-month-light.png", "hero-bleed", True, "Светлая или тёмная", "По настройке устройства или на ваш выбор", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Время до сна<br>сгорает", "Видно, сколько осталось от сегодня", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Перед сном<br>задуйте свой день", "Несгоревший кусочек останется у вас", None),
   ("03-urn-dark.png", "left-text", False, "Каждый день<br>становится пеплом", "Написанное оседает в урне этой недели", None),
   ("04-flow-light.png", "hero-bleed", True, "Куда ушло<br>ваше время", "График распределения и календарь углей", None),
   ("05-book-dark.png", "top-crop", False, "Перечитайте свой пепел", "Строки, оставленные на пергаменте", 0.58),
@@ -144,8 +144,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Ваши записи<br>книгой", "Pro: PDF по странице на каждый день", None),
  ],
  "fr": [
-  ("01-week-dark.png", "hero-bleed", False, "Regardez votre temps<br>se consumer", "Jour, semaine, mois, année", None),
-  ("02-month-light.png", "hero-bleed", True, "Clair ou sombre", "Suivez votre appareil ou choisissez", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "L’heure du coucher<br>approche en brûlant", "Voyez ce qu’il reste d’aujourd’hui", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Avant de dormir,<br>soufflez votre journée", "Le morceau qui n’a pas brûlé reste à vous", None),
   ("03-urn-dark.png", "left-text", False, "Chaque jour finit<br>en cendres", "Ce que vous écrivez rejoint l’urne de la semaine", None),
   ("04-flow-light.png", "hero-bleed", True, "Où est passé<br>votre temps", "Un graphique et un calendrier des braises", None),
   ("05-book-dark.png", "top-crop", False, "Relisez vos cendres", "Les lignes laissées sur le parchemin", 0.58),
@@ -157,8 +157,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Vos bilans<br>reliés en livre", "Pro : un PDF, une page par jour", None),
  ],
  "it": [
-  ("01-week-dark.png", "hero-bleed", False, "Guarda il tuo tempo<br>consumarsi", "Giorno, settimana, mese, anno", None),
-  ("02-month-light.png", "hero-bleed", True, "Chiaro o scuro", "Segui il dispositivo o scegli tu", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Il tempo prima<br>di dormire brucia", "Guarda quanto resta di oggi", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Prima di dormire,<br>soffia via la giornata", "Il pezzo che non è bruciato resta a te", None),
   ("03-urn-dark.png", "left-text", False, "Ogni giorno finisce<br>in cenere", "Ciò che scrivi si deposita nell’urna della settimana", None),
   ("04-flow-light.png", "hero-bleed", True, "Dove è andato<br>il tuo tempo", "Un grafico e un calendario delle braci", None),
   ("05-book-dark.png", "top-crop", False, "Rileggi la tua cenere", "Le righe lasciate sulla pergamena", 0.58),
@@ -170,8 +170,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Le tue riflessioni<br>in un libro", "Pro: un PDF, una pagina al giorno", None),
  ],
  "pt-BR": [
-  ("01-week-dark.png", "hero-bleed", False, "Veja o seu tempo<br>queimar", "Dia, semana, mês, ano", None),
-  ("02-month-light.png", "hero-bleed", True, "Claro ou escuro", "Siga o aparelho ou escolha o seu", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "A hora de dormir<br>chega queimando", "Veja quanto ainda resta de hoje", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Antes de dormir,<br>sopre e apague o dia", "O pedaço que não queimou fica com você", None),
   ("03-urn-dark.png", "left-text", False, "Cada dia termina<br>em cinzas", "O que você escreve vai para a urna da semana", None),
   ("04-flow-light.png", "hero-bleed", True, "Para onde foi<br>o seu tempo", "Um gráfico e um calendário de brasas", None),
   ("05-book-dark.png", "top-crop", False, "Releia suas cinzas", "As linhas que você deixou no pergaminho", 0.58),
@@ -183,8 +183,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Suas reflexões<br>em um livro", "Pro: um PDF, uma página por dia", None),
  ],
  "th": [
-  ("01-week-dark.png", "hero-bleed", False, "เวลาที่เหลือ<br>กำลังไหม้ตรงหน้า", "วัน สัปดาห์ เดือน ปี", None),
-  ("02-month-light.png", "hero-bleed", True, "สว่างหรือมืด", "ตามอุปกรณ์ หรือเลือกเอง", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "เวลาก่อนนอน<br>กำลังมอดไหม้", "ดูได้ทันทีว่าวันนี้เหลืออีกเท่าไร", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "ก่อนนอน<br>เป่าดับวันนี้", "ชิ้นที่ยังไม่ไหม้จะถูกเก็บไว้ให้คุณ", None),
   ("03-urn-dark.png", "left-text", False, "ทุกวันจบลง<br>เป็นเถ้า", "สิ่งที่เขียนจะตกลงในโถของสัปดาห์นั้น", None),
   ("04-flow-light.png", "hero-bleed", True, "เวลาของคุณ<br>ไปอยู่ที่ไหน", "กราฟการกระจายและปฏิทินถ่านไฟ", None),
   ("05-book-dark.png", "top-crop", False, "อ่านเถ้าของคุณอีกครั้ง", "บรรทัดที่คุณทิ้งไว้บนกระดาษหนัง", 0.58),
@@ -196,8 +196,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "บันทึกทบทวน<br>เป็นสมุดเล่มเดียว", "Pro: PDF หนึ่งหน้าต่อวัน", None),
  ],
  "vi": [
-  ("01-week-dark.png", "hero-bleed", False, "Xem thời gian<br>cháy trước mắt", "Ngày, tuần, tháng, năm", None),
-  ("02-month-light.png", "hero-bleed", True, "Sáng hay tối", "Theo thiết bị hoặc tự chọn", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Thời gian trước giờ ngủ<br>đang cháy dần", "Xem hôm nay còn lại bao nhiêu", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Trước khi ngủ,<br>thổi tắt một ngày", "Mảnh chưa cháy sẽ được giữ lại cho bạn", None),
   ("03-urn-dark.png", "left-text", False, "Mỗi ngày kết thúc<br>bằng tro", "Điều bạn viết lắng vào bình của tuần", None),
   ("04-flow-light.png", "hero-bleed", True, "Thời gian của bạn<br>đã đi đâu", "Biểu đồ phân bố và lịch than hồng", None),
   ("05-book-dark.png", "top-crop", False, "Đọc lại đống tro", "Những dòng bạn để lại trên giấy da", 0.58),
@@ -209,8 +209,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Bản nhìn lại<br>thành một cuốn sổ", "Pro: PDF, mỗi ngày một trang", None),
  ],
  "cs": [
-  ("01-week-dark.png", "hero-bleed", False, "Sledujte, jak váš čas<br>hoří", "Den, týden, měsíc, rok", None),
-  ("02-month-light.png", "hero-bleed", True, "Světlý nebo tmavý", "Podle zařízení, nebo si vyberte", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Čas do spaní<br>hoří", "Hned vidíte, kolik z dneška zbývá", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Před spaním<br>sfoukněte svůj den", "Kousek, který neshořel, vám zůstane", None),
   ("03-urn-dark.png", "left-text", False, "Každý den skončí<br>popelem", "Co napíšete, se usadí v urně týdne", None),
   ("04-flow-light.png", "hero-bleed", True, "Kam váš čas<br>odešel", "Graf rozložení a kalendář uhlíků", None),
   ("05-book-dark.png", "top-crop", False, "Přečtěte si svůj popel", "Řádky, které jste zanechali na pergamenu", 0.58),
@@ -222,8 +222,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Vaše ohlédnutí<br>jako kniha", "Pro: PDF, jedna stránka na den", None),
  ],
  "da": [
-  ("01-week-dark.png", "hero-bleed", False, "Se din tid<br>brænde ned", "Dag, uge, måned, år", None),
-  ("02-month-light.png", "hero-bleed", True, "Lyst eller mørkt", "Følg din enhed, eller vælg selv", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Tiden til sengetid<br>brænder ned", "Se, hvor meget der er tilbage af i dag", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Pust dagen ud,<br>før du sover", "Stykket, der ikke brændte, er dit", None),
   ("03-urn-dark.png", "left-text", False, "Hver dag ender<br>som aske", "Det, du skriver, lægger sig i ugens urne", None),
   ("04-flow-light.png", "hero-bleed", True, "Hvor blev din tid<br>af", "En fordelingsgraf og en glødekalender", None),
   ("05-book-dark.png", "top-crop", False, "Læs din aske igen", "De linjer, du efterlod på pergamentet", 0.58),
@@ -235,8 +235,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Dine refleksioner<br>som en bog", "Pro: en PDF, en side pr. dag", None),
  ],
  "el": [
-  ("01-week-dark.png", "hero-bleed", False, "Δείτε τον χρόνο σας<br>να καίγεται", "Ημέρα, εβδομάδα, μήνας, έτος", None),
-  ("02-month-light.png", "hero-bleed", True, "Φωτεινό ή σκοτεινό", "Ακολουθήστε τη συσκευή ή επιλέξτε", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Ο χρόνος ως τον ύπνο<br>καίγεται", "Δείτε πόσο μένει από το σήμερα", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Πριν κοιμηθείτε,<br>φυσήξτε, σβήστε τη μέρα", "Το κομμάτι που δεν κάηκε μένει σε εσάς", None),
   ("03-urn-dark.png", "left-text", False, "Κάθε μέρα τελειώνει<br>σε στάχτη", "Όσα γράφετε κατακάθονται στο τεφροδοχείο", None),
   ("04-flow-light.png", "hero-bleed", True, "Πού πήγε<br>ο χρόνος σας", "Γράφημα κατανομής και ημερολόγιο κάρβουνων", None),
   ("05-book-dark.png", "top-crop", False, "Διαβάστε ξανά τη στάχτη σας", "Οι γραμμές που αφήσατε στην περγαμηνή", 0.58),
@@ -248,8 +248,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Οι απολογισμοί σας<br>σε ένα βιβλίο", "Pro: PDF, μία σελίδα ανά ημέρα", None),
  ],
  "fi": [
-  ("01-week-dark.png", "hero-bleed", False, "Katso aikasi<br>palavan", "Päivä, viikko, kuukausi, vuosi", None),
-  ("02-month-light.png", "hero-bleed", True, "Vaalea tai tumma", "Seuraa laitetta tai valitse itse", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Aika nukkumaanmenoon<br>palaa", "Näet, paljonko tästä päivästä on jäljellä", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Puhalla päivä sammuksiin<br>ennen nukkumaanmenoa", "Palamaton pala jää sinulle", None),
   ("03-urn-dark.png", "left-text", False, "Jokainen päivä<br>päättyy tuhkaan", "Kirjoittamasi laskeutuu viikon uurnaan", None),
   ("04-flow-light.png", "hero-bleed", True, "Minne aikasi<br>meni", "Jakaumakaavio ja hiilikalenteri", None),
   ("05-book-dark.png", "top-crop", False, "Lue tuhkasi uudelleen", "Rivit, jotka jätit pergamentille", 0.58),
@@ -261,8 +261,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Pohdintasi<br>kirjaksi", "Pro: PDF, yksi sivu päivässä", None),
  ],
  "id": [
-  ("01-week-dark.png", "hero-bleed", False, "Lihat waktumu<br>terbakar", "Hari, minggu, bulan, tahun", None),
-  ("02-month-light.png", "hero-bleed", True, "Terang atau gelap", "Ikuti perangkat atau pilih sendiri", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Waktu menuju tidur<br>terus terbakar", "Lihat berapa sisa hari ini", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Sebelum tidur,<br>tiup padam harimu", "Potongan yang tak terbakar tetap milikmu", None),
   ("03-urn-dark.png", "left-text", False, "Setiap hari berakhir<br>menjadi abu", "Yang kamu tulis mengendap di guci minggu itu", None),
   ("04-flow-light.png", "hero-bleed", True, "Ke mana waktumu<br>pergi", "Grafik sebaran dan kalender bara", None),
   ("05-book-dark.png", "top-crop", False, "Baca lagi abumu", "Baris-baris yang kamu tinggalkan di perkamen", 0.58),
@@ -274,8 +274,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Refleksimu<br>menjadi buku", "Pro: PDF, satu halaman per hari", None),
  ],
  "nb": [
-  ("01-week-dark.png", "hero-bleed", False, "Se tiden din<br>brenne ned", "Dag, uke, måned, år", None),
-  ("02-month-light.png", "hero-bleed", True, "Lyst eller mørkt", "Følg enheten, eller velg selv", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Tiden til leggetid<br>brenner ned", "Se hvor mye som er igjen av dagen", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Blås ut dagen<br>før du sover", "Biten som ikke brant, er din", None),
   ("03-urn-dark.png", "left-text", False, "Hver dag ender<br>som aske", "Det du skriver, legger seg i ukens urne", None),
   ("04-flow-light.png", "hero-bleed", True, "Hvor ble tiden din<br>av", "En fordelingsgraf og en glødkalender", None),
   ("05-book-dark.png", "top-crop", False, "Les asken din igjen", "Linjene du la igjen på pergamentet", 0.58),
@@ -287,8 +287,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Refleksjonene dine<br>som en bok", "Pro: en PDF, én side per dag", None),
  ],
  "nl": [
-  ("01-week-dark.png", "hero-bleed", False, "Zie je tijd<br>opbranden", "Dag, week, maand, jaar", None),
-  ("02-month-light.png", "hero-bleed", True, "Licht of donker", "Volg je apparaat of kies zelf", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "De tijd tot bedtijd<br>brandt op", "Zie hoeveel er van vandaag over is", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Blaas je dag uit<br>voor het slapen", "Het stukje dat niet verbrandde blijft van jou", None),
   ("03-urn-dark.png", "left-text", False, "Elke dag eindigt<br>als as", "Wat je schrijft daalt neer in de urn van de week", None),
   ("04-flow-light.png", "hero-bleed", True, "Waar ging je tijd<br>heen", "Een verdelingsgrafiek en een gloeikalender", None),
   ("05-book-dark.png", "top-crop", False, "Lees je as terug", "De regels die je op het perkament achterliet", 0.58),
@@ -300,8 +300,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Je reflecties<br>als boek", "Pro: een pdf, een pagina per dag", None),
  ],
  "pl": [
-  ("01-week-dark.png", "hero-bleed", False, "Zobacz, jak twój czas<br>się spala", "Dzień, tydzień, miesiąc, rok", None),
-  ("02-month-light.png", "hero-bleed", True, "Jasny lub ciemny", "Według urządzenia albo własny wybór", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Czas do snu<br>się spala", "Zobacz, ile zostało z dzisiaj", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Przed snem<br>zdmuchnij swój dzień", "Kawałek, który nie spłonął, zostaje z tobą", None),
   ("03-urn-dark.png", "left-text", False, "Każdy dzień kończy się<br>popiołem", "Co napiszesz, osiada w urnie tygodnia", None),
   ("04-flow-light.png", "hero-bleed", True, "Dokąd poszedł<br>twój czas", "Wykres rozkładu i kalendarz żaru", None),
   ("05-book-dark.png", "top-crop", False, "Przeczytaj swój popiół", "Linijki zostawione na pergaminie", 0.58),
@@ -313,8 +313,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Twoje refleksje<br>jako książka", "Pro: PDF, jedna strona na dzień", None),
  ],
  "sv": [
-  ("01-week-dark.png", "hero-bleed", False, "Se din tid<br>brinna ner", "Dag, vecka, månad, år", None),
-  ("02-month-light.png", "hero-bleed", True, "Ljust eller mörkt", "Följ enheten eller välj själv", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Tiden till läggdags<br>brinner ner", "Se hur mycket som är kvar av dagen", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Blås ut dagen<br>innan du somnar", "Biten som inte brann är din att behålla", None),
   ("03-urn-dark.png", "left-text", False, "Varje dag slutar<br>som aska", "Det du skriver lägger sig i veckans urna", None),
   ("04-flow-light.png", "hero-bleed", True, "Vart tog din tid<br>vägen", "Ett fördelningsdiagram och en glödkalender", None),
   ("05-book-dark.png", "top-crop", False, "Läs din aska igen", "Raderna du lämnade på pergamentet", 0.58),
@@ -326,8 +326,8 @@ SHOTS = {
   ("10-book-pdf.png", "pages", False, "Dina reflektioner<br>som en bok", "Pro: en PDF, en sida per dag", None),
  ],
  "tr": [
-  ("01-week-dark.png", "hero-bleed", False, "Zamanının yanışını<br>izle", "Gün, hafta, ay, yıl", None),
-  ("02-month-light.png", "hero-bleed", True, "Açık ya da koyu", "Cihazını izle ya da kendin seç", None),
+  ("01-week-dark.png",     "hero-bleed",  False, "Uykuya kalan süre<br>yanıyor", "Bugünden ne kadar kaldığını gör", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "Uyumadan önce<br>gününü üfleyip söndür", "Yanmayan parça sende kalır", None),
   ("03-urn-dark.png", "left-text", False, "Her gün külle<br>biter", "Yazdıkların haftanın kavanozuna çöker", None),
   ("04-flow-light.png", "hero-bleed", True, "Zamanın nereye<br>gitti", "Dağılım grafiği ve köz takvimi", None),
   ("05-book-dark.png", "top-crop", False, "Küllerini yeniden oku", "Parşömende bıraktığın satırlar", 0.58),
@@ -340,8 +340,8 @@ SHOTS = {
  ],
  # 아랍어는 오른쪽에서 왼쪽으로 놓는다(RTL_CSS). 테마 · 포스터 · 한 해 · PDF 는 Plus 부터 열린다.
  "ar": [
-  ("01-week-dark.png",     "hero-bleed",  False, "ما تبقى من وقتك<br>يحترق أمامك",  "اليوم والأسبوع والشهر والعام",        None),
-  ("02-month-light.png",   "hero-bleed",  True,  "فاتح أو داكن",                    "اتبع إعداد جهازك أو اختر بنفسك",        None),
+  ("01-week-dark.png",     "hero-bleed",  False, "الوقت حتى النوم<br>يحترق", "اعرف كم بقي من يومك", None),
+  ("02-blowout-dark.png",  "close-up",    True,  "قبل النوم<br>انفخ وأطفئ يومك", "القطعة التي لم تحترق تبقى لك", None),
   ("03-urn-dark.png",      "left-text",   False, "كل يوم ينتهي<br>رمادًا",           "ما تكتبه يستقر في جرّة أسبوعه",          None),
   ("04-flow-light.png",    "hero-bleed",  True,  "أين ذهب<br>وقتك",                 "رسم للتوزيع وتقويم للجمر",              None),
   ("05-book-dark.png",     "top-crop",    False, "اقرأ رمادك من جديد",              "السطور التي تركتها على الورقة",          0.58),
@@ -409,6 +409,14 @@ LAYOUTS = {
 .sub { text-align:center; margin-top:46px; padding:0 70px; }
 .wrap { display:flex; justify-content:center; margin-top:130px; }
 .phone { width:900px; }
+""",
+    # 화면을 크게 당겨 아랫단을 캔버스 밖으로 흘린다. 원본 맨 아래의 "취침까지 6시간" 줄은
+    # "취침 30분 전부터" 라는 규칙과 어긋나 보여서 화면 밖에 둔다.
+    "close-up": """
+.headline { text-align:center; margin-top:200px; padding:0 70px; }
+.sub { text-align:center; margin-top:40px; padding:0 70px; }
+.wrap { position:absolute; left:81px; top:737px; }
+.phone { width:1080px; }
 """,
     "left-text": """
 .headline { text-align:left; margin:260px 0 0 100px; }
@@ -493,6 +501,8 @@ def main(lang, only=None):
         if only and fname != only:
             continue
         shot = src / fname
+        if not shot.exists():      # 02-blowout-dark.png → raw 의 blowout-dark.png (번호는 스토어 순서일 뿐)
+            shot = src / fname.split("-", 1)[1]
         if crop:
             from PIL import Image
             im = Image.open(shot)

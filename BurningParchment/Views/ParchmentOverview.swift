@@ -3,6 +3,7 @@
 // 한 줄을 누르면 그 양피지의 큰 화면으로 돌아간다.
 
 import SwiftUI
+import LeeoKit
 
 /// 메인 화면을 큰 양피지로 볼지, 모두 한눈에 볼지. 고른 것을 기억한다.
 enum MainLayout {
@@ -66,6 +67,7 @@ struct ParchmentOverview: View {
                 Text("\(Int((1.0 - progress) * 100))% 남음")
                     .font(.system(.subheadline, design: .serif).weight(.semibold))
                     .foregroundColor(.ember.opacity(0.75))
+                    .leeoRolling(Int((1.0 - progress) * 100))
                     .lineLimit(1)
                     .fixedSize()
             }

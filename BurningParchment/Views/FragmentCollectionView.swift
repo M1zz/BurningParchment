@@ -2,6 +2,7 @@
 // 이어 붙인 밤 — 불을 끈 밤의 조각을 달마다 한 장의 양피지로 잇는다. 조각을 누르면 그날의 한 줄이 나온다.
 
 import SwiftUI
+import LeeoKit
 
 struct FragmentCollectionView: View {
     @EnvironmentObject var fragmentManager: FragmentManager
@@ -140,6 +141,7 @@ struct FragmentCollectionView: View {
             Text("\(sheet.keptCount)번의 밤을 이어 붙였어요")
                 .font(.system(.title2, design: .serif).weight(.semibold))
                 .foregroundColor(.ember)
+                .leeoRolling(sheet.keptCount)
             Group {
                 if let gain = monthGain(sheet) {
                     Text("지난달 이맘때보다 \(gain)번 많아요")

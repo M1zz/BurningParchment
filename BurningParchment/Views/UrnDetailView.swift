@@ -173,6 +173,7 @@ struct UrnDetailView: View {
                     Text("\(counts[cat] ?? 0)")
                         .scaledFont(size: 14, weight: .semibold, design: .digits)
                         .foregroundColor(.ember.opacity(hasMeaning ? 0.85 : 0.45))
+                        .leeoRolling(counts[cat] ?? 0)
                     Text(cat.shortLabel)
                         .scaledFont(size: 10)
                         .foregroundColor(.inkSoft)

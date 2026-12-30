@@ -6,6 +6,7 @@
 // 그래서 패턴을 구간으로 나눠 셈한다. 자유시간도 같은 방식으로 세는 한 종류다.
 
 import SwiftUI
+import LeeoKit
 import os
 
 // MARK: - 모델
@@ -247,7 +248,7 @@ struct CountSetupForm: View {
         Text("\(n)년")
             .font(.system(.title3, design: .serif).weight(.semibold))
             .foregroundColor(.ember)
-            .monospacedDigit()
+            .leeoRolling(n)
     }
 
     private var nameCard: some View {

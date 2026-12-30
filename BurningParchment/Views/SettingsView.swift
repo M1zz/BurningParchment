@@ -540,7 +540,7 @@ struct SettingsView: View {
                     }
                 } label: {
                     SettingsRow(icon: "arrow.clockwise", title: String(localized: "구매 복원")) {
-                        if storeManager.purchaseInProgress { ProgressView() }
+                        LeeoPhaseIcon(storeManager.purchaseInProgress ? .loading : .idle)
                     }
                 }
                 .buttonStyle(.plain)

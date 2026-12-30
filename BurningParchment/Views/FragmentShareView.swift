@@ -5,6 +5,7 @@
 // 이미지는 화면의 라이트/다크와 상관없이 고른 바탕으로 그린다 — 밖으로 나가는 그림은 늘 같아야 한다.
 
 import SwiftUI
+import LeeoKit
 
 // MARK: - 바탕
 
@@ -177,6 +178,7 @@ struct FragmentShareSheet: View {
                 VStack(spacing: 20) {
                     preview
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .animation(.easeOut(duration: 0.45), value: rendered == nil)
 
                     Picker("바탕", selection: $backdrop) {
                         ForEach(FragmentBackdrop.allCases) { Text($0.label).tag($0) }
@@ -227,6 +229,7 @@ struct FragmentShareSheet: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .shadow(color: .appShadow.opacity(0.4), radius: 12, y: 6)
                 .accessibilityLabel(shareTitle)
+                .transition(.leeoBlur)
         } else {
             Color.clear
         }

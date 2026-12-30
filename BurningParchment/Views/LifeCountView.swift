@@ -6,6 +6,7 @@
 // 바로 다음 하나는 밝게 그린다. 기대 수명은 짐작일 뿐이라 숫자를 단정하지 않고 "다음 한 번" 으로 시선을 돌린다.
 
 import SwiftUI
+import LeeoKit
 
 // MARK: - 셀 거리
 
@@ -339,7 +340,7 @@ struct LifeInputForm: View {
                 Text("\(value.wrappedValue)년")
                     .font(.system(.title3, design: .serif).weight(.semibold))
                     .foregroundColor(.ember)
-                    .monospacedDigit()
+                    .leeoRolling(value.wrappedValue)
             }
             Text(hint)
                 .font(.system(.body, design: .serif))

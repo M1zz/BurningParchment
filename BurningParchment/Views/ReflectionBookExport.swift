@@ -6,6 +6,7 @@
 // 날짜 머리는 그날의 첫 회고와 같은 쪽에 붙어 다닌다.
 
 import SwiftUI
+import LeeoKit
 
 // MARK: - 내보낼 범위
 
@@ -350,6 +351,7 @@ struct BookExportSheet: View {
                     Text("재 \(count)톨 · A5 크기")
                         .font(.system(size: 13, design: .serif))
                         .foregroundColor(.inkMuted.opacity(0.7))
+                        .leeoRolling(count)
 
                     Spacer()
 

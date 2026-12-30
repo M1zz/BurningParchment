@@ -120,6 +120,7 @@ struct PaywallView: View {
                     Task { await purchase(product) }
                 }
                 .disabled(storeManager.purchaseInProgress || storeManager.product(product) == nil)
+                .leeoShake(trigger: errorMessage, when: errorMessage != nil)
             }
         } details: {
             VStack(spacing: 20) {

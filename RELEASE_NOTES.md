@@ -1,5 +1,107 @@
 # 릴리즈 노트
 
+## 2026.53.2
+
+### 앱스토어 (한국어)
+
+알림을 눌러도 앱이 꺼지지 않아요
+
+### App Store (Arabic)
+
+لم يعد التطبيق يُغلق عند فتح إشعار
+
+### App Store (en)
+
+Tapping a notification no longer crashes
+
+### App Store (en-GB)
+
+Tapping a notification no longer crashes
+
+### App Store (zh-Hans)
+
+修复了点按通知后闪退的问题
+
+### App Store (zh-Hant)
+
+修正點按通知後閃退的問題
+
+### App Store (ja)
+
+通知をタップすると落ちる問題を直しました
+
+### App Store (Russian)
+
+Уведомления больше не вызывают сбой
+
+### App Store (Spanish)
+
+Tocar un aviso ya no cierra la app
+
+### App Store (German)
+
+Tippen auf Mitteilungen ohne Absturz
+
+### App Store (French)
+
+Plus de plantage en ouvrant une alerte
+
+### App Store (Italian)
+
+Le notifiche non chiudono più l’app
+
+### App Store (pt-BR)
+
+Notificações não fecham mais o app
+
+### App Store (Thai)
+
+แตะการแจ้งเตือนแล้วแอปไม่ปิดเองอีก
+
+### App Store (Vietnamese)
+
+Chạm thông báo không còn làm thoát app
+
+### App Store (Czech)
+
+Klepnutí na oznámení už aplikaci neshodí
+
+### App Store (Danish)
+
+Notifikationer lukker ikke længere appen
+
+### App Store (Greek)
+
+Οι ειδοποιήσεις δεν κλείνουν πια το app
+
+### App Store (Finnish)
+
+Ilmoituksen napautus ei enää kaada appia
+
+### App Store (Indonesian)
+
+Mengetuk notifikasi tak lagi menutup app
+
+### App Store (Norwegian Bokmål)
+
+Trykk på varsel lukker ikke appen
+
+### App Store (Dutch)
+
+Een melding sluit de app niet meer af
+
+### App Store (Polish)
+
+Powiadomienia nie zamykają już aplikacji
+
+### App Store (Swedish)
+
+Notiser kraschar inte längre appen
+
+### App Store (Turkish)
+
+Bildirimler uygulamayı artık kapatmıyor
+
 ## 2026.53.1
 
 ### 앱스토어 (한국어)
